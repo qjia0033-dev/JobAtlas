@@ -1,3 +1,4 @@
+import { atlas, mountAtlas } from './atlas.js'
 // Keep the original text in the inspector. The graph labels only identify each point.
 const kinds = {
   job: '岗位',
@@ -40,103 +41,90 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
   <aside id="graphInspector" aria-live="polite"></aside>
   </div>`
   }
+
+  let dispose
+  const point = (node, center = false) => ({
+    id: node.id,
+    kind: node.type,
+    label: label(node),
+    title: node.title,
+    selected: center,
+    action: center ? 'mapOpen' : 'map:' + node.id,
+    subtitle: node.need && !node.need.sourceIds.length ? '待补充' : node.drill && node.answer ? '已练习' : '',
+  })
   function network() {
     const rows = graph.neighbors('role').filter((x) => x.node.type === 'requirement')
     const limit = 4
     const chunk = rows.slice(page * limit, (page + 1) * limit)
-    const sources = new Map(),
-      topics = [],
-      paths = []
-    for (const { node, link } of chunk) {
-      paths.push(link)
+    const visible = new Set(['role'])
+    for (const { node } of chunk) {
+      visible.add(node.id)
       const topic = graph.neighbors(node.id).find((x) => x.node.type === 'roleQuestion')
       if (!topic) throw Error('岗位要求没有对应的练习题。')
-      topics.push(topic.node)
-      paths.push(topic.link)
-      for (const fact of graph.neighbors(topic.node.id)) {
-        if (fact.node.type !== 'experience') continue
-        sources.set(fact.node.id, fact.node)
-        paths.push(fact.link)
-      }
+      visible.add(topic.node.id)
+      for (const { node: source } of graph.neighbors(topic.node.id))
+        if (source.type === 'experience') {
+          visible.add(source.id)
+          for (const { node: detail } of graph.neighbors(source.id)) {
+            if (['probe', 'note', 'gap'].includes(detail.type)) visible.add(detail.id)
+          }
+        }
     }
-    const columns = [[byId('role')], chunk.map((x) => x.node), topics, [...sources.values()]]
-    const points = new Map()
-    const legend = ['应聘岗位', '岗位要求', '专属面试题', '简历依据']
-    const headers = columns
-      .map((column, index) => {
-        const x = [10, 35, 62, 88][index]
-        column.forEach((node, i) => points.set(node.id, { node, x, y: 45 + (i - (column.length - 1) / 2) * 22 }))
-        return `<small class="level" style="left:${x}%">${legend[index]}</small>`
-      })
-      .join('')
-    overviewEdges = paths
-    const lines = paths.map((path, i) => {
-      const a = points.get(path.a),
-        b = points.get(path.b)
-      const mx = (a.x + b.x) / 2
-      return `<path data-act="overviewLink:${i}" class="${path.status === 'unknown' ? 'maybe' : ''}" d="M ${a.x} ${a.y} C ${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}" vector-effect="non-scaling-stroke"/>`
-    })
-    const buttons = [...points.values()].map(
-      ({ node, x, y }) =>
-        `<button type="button" class="point ${node.type === 'job' ? 'center' : ''}" style="left:${x}%;top:${y}%" data-kind="${node.type}" data-act="map:${node.id}" title="${e(node.title)}"><span class="orb"></span><span class="nodeLabel"><b>${e(short(label(node), 20))}</b>${node.need && !node.need.sourceIds.length ? '<small>待补充</small>' : node.drill && node.answer ? '<small>已练习</small>' : ''}</span></button>`,
+    overviewEdges = []
+    const material = [...visible].map(byId)
+    for (const node of material)
+      for (const { link } of graph.neighbors(node.id)) {
+        if (node.id === link.a && visible.has(link.b)) overviewEdges.push(link)
+      }
+    const legend = [
+      ['job', '岗位'],
+      ['requirement', '岗位要求'],
+      ['roleQuestion', '面试题'],
+      ['experience', '简历'],
+      ['probe', '追问'],
+      ['gap', '待澄清'],
+      ['note', '已确认'],
+    ]
+    return atlas(
+      {
+        nodes: material.map((n) => point(n, n.id === 'role')),
+        edges: overviewEdges.map((p, i) => ({ ...p, action: 'overviewLink:' + i })),
+        mode: 'network',
+        legend: legend.filter(([key]) => material.some((n) => n.type === key)),
+        foot: '点连线看依据 · 虚线待核对',
+        actions:
+          rows.length > limit
+            ? btn('nextNetwork', '下一组要求 ' + (page + 1) + ' / ' + Math.ceil(rows.length / limit), 'text')
+            : '',
+      },
+      e,
     )
-    return `<div class="overview"><div class="network"><svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">${lines.join('')}</svg>${headers}${buttons.join('')}<div class="mapFoot"><span>虚线表示待核对</span>${rows.length > limit ? btn('nextNetwork', '下一组要求 ' + (page + 1) + ' / ' + Math.ceil(rows.length / limit), 'text') : ''}</div></div></div>`
   }
   function draw() {
-    $('#graphCanvas').hidden = false
-    const focus = byId(selected)
-    const links = related()
+    const canvas = $('#graphCanvas')
+    canvas.hidden = false
+    const focus = byId(selected),
+      links = related()
     const pages = Math.ceil(links.length / 6)
     const visible = links.slice(page * 6, page * 6 + 6)
-    const positions = [
-      [],
-      [[83, 44]],
-      [
-        [15, 43],
-        [85, 43],
-      ],
-      [
-        [15, 23],
-        [15, 68],
-        [85, 44],
-      ],
-      [
-        [18, 19],
-        [18, 69],
-        [82, 19],
-        [82, 69],
-      ],
-      [
-        [15, 16],
-        [12, 44],
-        [15, 73],
-        [83, 23],
-        [83, 66],
-      ],
-      [
-        [15, 16],
-        [12, 44],
-        [15, 73],
-        [85, 16],
-        [88, 44],
-        [85, 73],
-      ],
-    ][visible.length]
-    const dot = (item, x, y, center = false) =>
-      `<button type="button" class="point ${center ? 'center' : ''}" style="left:${x}%;top:${y}%" data-kind="${item.type}" data-act="${center ? 'mapOpen' : 'map:' + item.id}" title="${e(item.title)}"><span class="orb"></span><span class="nodeLabel"><small>${kinds[item.type]}</small><b>${e(short(label(item), center ? 19 : 21))}</b></span></button>`
-    const edges = visible.map(({ link }, i) => {
-      const [x, y] = positions[i]
-      return `<line class="${link.status === 'unknown' ? 'maybe' : ''}" x1="50%" y1="44%" x2="${x}%" y2="${y}%" data-act="link:${page * 6 + i}"/>`
-    })
-    const labels = visible.map(({ link }, i) => {
-      const [x, y] = positions[i]
-      return `<button class="mapEdge" style="left:${(x + 50) / 2}%;top:${(y + 44) / 2}%" data-act="link:${page * 6 + i}" aria-label="查看关系 ${e(link.label)}">${e(link.label)}</button>`
-    })
-    $('#graphCanvas').innerHTML = overview
+    dispose?.()
+    canvas.innerHTML = overview
       ? network()
-      : `<svg width="100%" height="100%" aria-hidden="true">${edges.join('')}</svg>
-    ${labels.join('')}${dot(focus, 50, 44, true)}${visible.map(({ node }, i) => dot(node, ...positions[i])).join('')}
-    <div class="mapFoot"><span>${links.length} 条关联</span>${pages > 1 ? btn('mapPage', '下一组　' + (page + 1) + ' / ' + pages, 'text') : ''}</div>`
+      : atlas(
+          {
+            mode: 'neighborhood',
+            nodes: [point(focus, true), ...visible.map((x) => point(x.node))],
+            edges: visible.map(({ link }, i) => ({ ...link, action: 'link:' + (page * 6 + i) })),
+            legend: Array.from(new Set([focus.type, ...visible.map((x) => x.node.type)])).map((k) => [
+              k,
+              kinds[k],
+            ]),
+            foot: links.length + ' 条关联 · 拖动节点整理关系',
+            actions: pages > 1 ? btn('mapPage', '下一组 ' + (page + 1) + ' / ' + pages, 'text') : '',
+          },
+          e,
+        )
+    dispose = mountAtlas(canvas.firstElementChild)
     $('[data-act="mapBack"]').disabled = trail.length === 0
     const box = $('#graphInspector')
     box.innerHTML = `<div class="inspectorHead" data-kind="${focus.type}"><small>${kinds[focus.type]}</small><h2>${e(focus.title)}</h2></div>
@@ -284,5 +272,5 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
         )
     }
   }
-  return { markup, draw, select, search, action, graph, focus: () => selected }
+  return { markup, draw, dispose: () => dispose?.(), select, search, action, graph, focus: () => selected }
 }

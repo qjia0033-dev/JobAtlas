@@ -11,6 +11,9 @@ import { questions } from './questions.js'
 
 // Literal selections in the fictional fixture. Imported resumes have no preselected passage.
 const samples = {
+  kb: { kind: '数字', line: 0, anchor: '200 条历史工单' },
+  discovery: { kind: '数字', line: 0, anchor: '8 位客服' },
+  'refund-flow': { kind: '职责', line: 0, anchor: '反馈错误' },
   funnel: { kind: '数字', line: 2, anchor: '12 座展柜' },
   store: { kind: '职责', line: 0, anchor: '断电演练' },
   research: { kind: '项目', line: 0, anchor: '参与恒温库搬迁' },

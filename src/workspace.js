@@ -14,8 +14,8 @@ import { emptyInterview } from './core/library.js'
 import { redact } from './core/redact.js'
 import { questions } from './questions.js'
 
-import { cv, jobs } from './demo-case.js'
-export { cv, jobs }
+import { cv, jobs, aiCv, productJobs, catalog, sampleVersion } from './demo-case.js'
+export { cv, jobs, aiCv, productJobs, catalog, sampleVersion }
 export function source(job) {
   const r = resumeSource(job, null)
   if (job.task.submitted && r.kind !== 'submitted') throw Error('投递时的简历缺失，已停止。')
@@ -50,23 +50,32 @@ export function addJob(state, item, version) {
   state.current = app.id
   return app
 }
-export function initial() {
-  const data = { apps: [], resumes: [structuredClone(cv)], sessions: [] }
-  const first = addJob(data, jobs[0], cv)
-  advance(addJob(data, jobs[1], cv), '已投递')
-  advance(addJob(data, jobs[2], cv), '面试')
+export function initial(scenario = 'product') {
+  const roles = scenario === 'museum' ? jobs : productJobs
+  const resume = sampleVersion(roles[0])
+  const data = { apps: [], resumes: [structuredClone(resume)], sessions: [] }
+  const first = addJob(data, roles[0], resume)
+  advance(addJob(data, roles[1], resume), '已投递')
+  advance(addJob(data, roles[2], resume), '面试')
   data.current = first.id
   return data
 }
+export function addExample(s, role) {
+  const version = sampleVersion(role)
+  if (!s.resumes.some((v) => v.versionId === version.versionId)) s.resumes.push(structuredClone(version))
+  return addJob(s, role, version)
+}
 export function getFixture(job) {
-  if (canonical((job.task.submitted ?? job.task.resume).snapshot) !== canonical(cv)) return undefined
-  return jobs.find(
-    (j) =>
-      j.position === job.position &&
-      j.company === job.company &&
-      j.jdText === jdText(job) &&
-      source(job).versionId === cv.versionId,
+  const fixture = catalog.find(
+    (j) => j.position === job.position && j.company === job.company && j.jdText === jdText(job),
   )
+  if (!fixture) return
+  const version = sampleVersion(fixture)
+  if (
+    source(job).versionId === version.versionId &&
+    canonical((job.task.submitted ?? job.task.resume).snapshot) === canonical(version)
+  )
+    return fixture
 }
 export function matches(job) {
   const { facts } = source(job),
@@ -151,7 +160,47 @@ export function context(job, q, history = []) {
   })
 }
 export const demoQuestion = questions.find((q) => q.id === 'data-solve')
+export function supportsReplay(job) {
+  return [jobs[0], productJobs[0]].includes(getFixture(job))
+}
 export function replay(job) {
+  if (getFixture(job) === productJobs[0]) {
+    const ctx = context(job, demoQuestion)
+    const answer = '我用 200 条历史工单评估检索效果。上线后客服解决率从 71% 升至 84%。'
+    const reference = validateTrainingReference(
+      {
+        answer:
+          '我用 200 条历史工单做离线评估，按制度生效日期过滤过期条款。前五条命中率从 71% 升至 84%，没有评估线上解决率。',
+        points: [
+          { id: 'p1', text: '评估样本', factId: 'kb', quote: '200 条历史工单' },
+          { id: 'p2', text: '检索改动', factId: 'kb', quote: '按制度生效日期过滤过期条款' },
+          { id: 'p3', text: '指标边界', factId: 'kb', quote: '仅做离线评估，未测线上解决率' },
+        ],
+      },
+      ctx,
+    )
+    const result = validateTrainingCoach(
+      {
+        score: 72,
+        good: [{ text: '交代了样本数量。', evidence: '200 条历史工单' }],
+        missing: [{ pointId: 'p2', reason: '补充检索规则是怎样调整的。' }],
+        corrections: [
+          {
+            quote: '上线后客服解决率从 71% 升至 84%。',
+            kind: 'conflict',
+            reason: '这两个数字衡量前五条结果能否找到正确依据。是否解决了用户问题，还要看真实服务记录。',
+            factId: 'kb',
+            sourceQuote: '仅做离线评估，未测线上解决率',
+          },
+        ],
+        rewrite: reference.answer,
+        followUp: '如果要验证线上解决率，你会怎样定义一次解决？',
+      },
+      { context: ctx, reference, answer },
+    )
+    return { answer, reference, result }
+  }
+
   if (getFixture(job) !== jobs[0]) throw Error('该示例仅适用于栖光展陈的现场交付工程师和沈砚秋的现场交付版简历。')
   const ctx = context(job, demoQuestion)
   const answer =

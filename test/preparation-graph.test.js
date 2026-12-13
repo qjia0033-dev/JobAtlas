@@ -1,10 +1,20 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { makeProbe, preparationGraph } from '../src/preparation.js'
-import { addJob, advance, attach, cv, initial, jobs, preparation, source } from '../src/workspace.js'
+import {
+  addJob,
+  advance,
+  attach,
+  cv,
+  initial,
+  catalog,
+  sampleVersion,
+  preparation,
+  source,
+} from '../src/workspace.js'
 import { setAnswer, upsertStory } from '../src/core/library.js'
 
-const sample = () => initial().apps[0]
+const sample = () => initial('museum').apps[0]
 const version = (versionId, ...lines) => ({
   versionId,
   versionName: '测试简历 ' + versionId,
@@ -41,11 +51,11 @@ test('按原文查找并双向核对来源，只展开直接相邻的节点', ()
   assert.throws(() => graph.neighbors('removed-source'), /没有这项材料/)
 })
 
-test('六个示例岗位各自的要求、主问题和追问顺序相符', () => {
+test('九个示例岗位各自的要求、主问题和追问顺序相符', () => {
   const seen = new Set()
-  assert.equal(jobs.length, 6)
-  for (const role of jobs) {
-    const job = addJob({ apps: [] }, role, cv)
+  assert.equal(catalog.length, 9)
+  for (const role of catalog) {
+    const job = addJob({ apps: [] }, role, sampleVersion(role))
     const graph = preparationGraph(job)
     const requirements = neighbors(graph, graph.role, 'requirement')
     assert.equal(requirements.length, role.needs.length)
@@ -121,7 +131,7 @@ test('岗位题主答与追问按实际绑定的要求保存，重选原文后�
 })
 
 test('练习、追问、答案和故事只属于当前公司与简历版本，不能成为简历证据', () => {
-  const state = initial()
+  const state = initial('museum')
   const job = state.apps[0]
   const other = addJob(state, { company: '另一家展馆', position: job.position, jdText: '探头同点比对' }, cv)
   const sameVersion = cv.versionId

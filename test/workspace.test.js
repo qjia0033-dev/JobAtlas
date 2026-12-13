@@ -8,7 +8,7 @@ import { questions } from '../src/questions.js'
 import { setAnswer, rateCard, practiceQueue } from '../src/core/library.js'
 import { dimensionsOf } from '../src/core/interview-rubric.js'
 
-const first = () => W.initial().apps[0]
+const first = () => W.initial('museum').apps[0]
 test('the museum case uses the same source record for role matching, diagnosis and review', () => {
   const job = first()
   assert.equal(job.company, '栖光展陈')
@@ -42,7 +42,7 @@ test('weighted fit, must vs preferred and gate override', () => {
   assert.equal(summarizeFit({ ...fit, gates: [{ verdict: 'fail' }] }).level, '硬性条件不符')
 })
 test('no duplicate applications', () => {
-  const s = W.initial()
+  const s = W.initial('museum')
   assert.throws(() => W.addJob(s, W.jobs[0], W.cv), /已在看板/)
   assert.throws(() => W.addJob(s, { ...W.jobs[4], jdText: '  ' }, W.cv))
   assert.equal(s.apps.length, 3)
@@ -62,7 +62,7 @@ test('preserve snapshot throughout the interview process', () => {
   assert.equal(W.source(j).kind, 'submitted')
 })
 test('missing submission facts are an explicit error', () => {
-  const j = W.initial().apps[1]
+  const j = W.initial('museum').apps[1]
   delete j.task.submitted.snapshot
   assert.throws(() => W.source(j), /缺失/)
 })
@@ -85,7 +85,7 @@ test('only selected wording changes, old source used for stale detection', () =>
 })
 test('personal job has real retrieval, separate evidence and no demo verdict', () => {
   const j = W.addJob(
-    W.initial(),
+    W.initial('museum'),
     { company: '青墟展馆', position: '展陈助理', jdText: '探头同点比对\n编目' },
     W.cv,
   )
@@ -101,7 +101,7 @@ test('personal job has real retrieval, separate evidence and no demo verdict', (
   assert.equal(W.matches(j).requirements[0].status, 'met')
 })
 test('question selection depends on the job and rotates', () => {
-  const [a, b] = W.initial().apps
+  const [a, b] = W.initial('museum').apps
   const ids = W.suggested(a).map((q) => q.id)
   assert.notDeepEqual(
     ids,
@@ -133,7 +133,7 @@ test('context identity changes with target and excludes contact details', async 
   assert.notEqual(await trainingContextKey(a), await trainingContextKey(b))
 })
 test('review schedule and answers belong to that job and version', () => {
-  const [a, b] = W.initial().apps
+  const [a, b] = W.initial('museum').apps
   const prep = W.preparation(a)
   prep.library = setAnswer(prep.library, W.demoQuestion.id, { text: 'test' })
   assert.equal(practiceQueue(prep.library, questions).total, 1)
@@ -144,4 +144,19 @@ test('review schedule and answers belong to that job and version', () => {
   assert.deepEqual(W.preparation(a).library.answers, {})
   W.attach(a, W.cv)
   assert.equal(W.preparation(a).library.answers[W.demoQuestion.id].text, 'test')
+})
+
+test('AI 产品经理用虚构工单区分离线命中率和实际解决率', () => {
+  const state = W.initial()
+  const job = state.apps[0]
+  assert.equal(job.position, 'AI 产品经理')
+  const { result, answer } = W.replay(job)
+  assert.match(answer, /解决率从 71%/)
+  assert.equal(result.corrections[0].sourceQuote, '仅做离线评估，未测线上解决率')
+  const museum = W.addExample(state, W.jobs[0])
+  assert.equal(W.getFixture(museum), W.jobs[0])
+  assert.notEqual(W.source(museum).versionId, W.source(job).versionId)
+  W.attach(job, W.cv)
+  assert.equal(W.getFixture(job), undefined)
+  assert.equal(W.supportsReplay(job), false)
 })

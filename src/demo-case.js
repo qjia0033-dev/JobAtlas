@@ -1,3 +1,4 @@
+import ai from './ai-examples.json' with { type: 'json' }
 import interviews from './role-examples.json' with { type: 'json' }
 // Fictional museum case. Each interview set follows its own posting, in requirement order.
 const fact = (id, title, subtitle, ...bullets) => ({ id, title, subtitle, bullets })
@@ -24,15 +25,15 @@ export const cv = {
     fact('research', '恒温库搬迁交接', '点位复核', '参与恒温库搬迁，负责传感器编号、拍照和交接签认。'),
   ],
 }
-function role(n, company, city, needs, scores) {
-  const { role: position, qs: roleQuestions } = interviews[n]
+function role(n, company, city, needs, scores, catalog = interviews, industry = '文博展陈') {
+  const { role: position, qs: roleQuestions } = catalog[n]
   if (needs.length !== roleQuestions.length) throw Error('每一条岗位要求都需要对应的主问题和追问。')
   return {
     company,
     position,
     city,
     cities: [city],
-    industry: '文博展陈',
+    industry,
     kind: 'pos',
     type: '社招',
     needs,
@@ -115,3 +116,72 @@ export const jobs = [
     [77, 71, 82],
   ),
 ]
+
+export const aiCv = {
+  versionId: 'product-pilot-v1',
+  versionName: '周宁 · AI 产品版',
+  facts: [
+    fact('education', '信息管理与信息系统', '南澜大学 · 本科', '主修产品设计、数据库和统计分析。'),
+    fact(
+      'kb',
+      '客服知识库检索评估',
+      'AI 产品实习生 · 企业服务',
+      '选取 200 条历史工单，在同一批问题上对照检索结果，逐条核验正确的制度依据。',
+      '按制度生效日期过滤过期条款，前五条结果命中正确依据的工单从 142 条增至 168 条。',
+      '前五条命中率从 71% 升至 84%。仅做离线评估，未测线上解决率。',
+    ),
+    fact(
+      'discovery',
+      '一线客服需求访谈',
+      '用户研究 · 售后服务',
+      '访谈 8 位客服，发现处理退款例外时查找制度依据耗时，整理高频问题和例外规则。',
+      '设计带原文引用的回答原型。依据不足时，建议转人工处理。',
+    ),
+    fact('refund-flow', '退款例外流程', '原型设计', '设计查看引用、反馈错误和转人工的交互流程。'),
+  ],
+}
+const productRole = (n, company, city, needs, scores) => role(n, company, city, needs, scores, ai, '人工智能')
+export const productJobs = [
+  productRole(
+    0,
+    '澄屿科技',
+    '上海',
+    [
+      ['识别客服的高频需求', 'discovery', 0, 'met'],
+      ['设计回答引用和转人工流程', 'discovery', 1, 'met'],
+      ['评估知识库的线上解决率', 'kb', 2, 'partial', 'data-solve'],
+      ['独立推进灰度上线', null, 0, 'gap'],
+    ],
+    [84, 73, 87],
+  ),
+  productRole(
+    1,
+    '棱镜云',
+    '深圳',
+    [
+      ['访谈一线业务团队', 'discovery', 0, 'met'],
+      ['定义客户验收指标', 'kb', 2, 'partial', 'data-solve'],
+      ['定位检索失败原因', 'kb', 1, 'met'],
+      ['推动多团队试点落地', null, 0, 'gap'],
+    ],
+    [80, 72, 84],
+  ),
+  productRole(
+    2,
+    '向量工坊',
+    '杭州',
+    [
+      ['构建检索评测集', 'kb', 0, 'met'],
+      ['评估检索优化效果', 'kb', 2, 'met'],
+      ['处理过期的制度条款', 'kb', 1, 'met'],
+      ['优化在线推理性能', null, 0, 'gap'],
+    ],
+    [78, 68, 85],
+  ),
+]
+export const catalog = [...jobs, ...productJobs]
+export function sampleVersion(job) {
+  if (productJobs.includes(job)) return aiCv
+  if (jobs.includes(job)) return cv
+  throw Error('找不到该岗位的示例简历。')
+}

@@ -1,11 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { cleanCues, recallItems } from '../src/core/recall.js'
+import { cleanCues, memoryNetwork, recallItems } from '../src/core/recall.js'
 import { dayKey, review } from '../src/core/review.js'
-import { initial, source, attach, cv, advance } from '../src/workspace.js'
+import { initial, source, attach, cv, advance, jobs } from '../src/workspace.js'
 import { questions } from '../src/questions.js'
+import { preview } from '../src/recall-view.js'
 
-const sample = () => initial().apps[0]
+const sample = () => initial('museum').apps[0]
 const question = questions.find((q) => q.id === 'data-solve')
 const entry = (job, overrides = {}) => ({
   job: job.id,
@@ -157,4 +158,75 @@ test('旧版缺少提示的岗位题不会泄露私有题面、回答或追问�
   assert.deepEqual(item.cues, ['岗位专题'])
   assert.equal(item.topic, '岗位专题')
   assert.throws(() => recallItems([entry(job, { qid: 'no-such-id' })], job), /编号/)
+})
+
+test('同名题保留各自节点，共用记忆点按关联题数计重，位置指向首次出现的原题', () => {
+  const job = sample()
+  const list = [
+    {
+      entry: entry(job, { question: '如何校验？' }),
+      topic: '复核',
+      count: 3,
+      card: review(null, 5),
+      cues: ['读数', '读数', '记录'],
+    },
+    {
+      entry: entry(job, { question: '如何追溯？' }),
+      topic: '复核',
+      count: 1,
+      card: review(null, 3),
+      cues: ['记录'],
+    },
+    { entry: entry(job, { question: '如何验收？' }), topic: '验收', count: 2, card: review(null, 1), cues: [] },
+  ]
+  const before = structuredClone(list)
+  assert.deepEqual(memoryNetwork(list), {
+    nodes: [
+      { id: 'q0', kind: 'known', label: '复核', title: '如何校验？', weight: 3, index: 0 },
+      { id: 'q1', kind: 'fuzzy', label: '复核', title: '如何追溯？', weight: 1, index: 1 },
+      { id: 'q2', kind: 'forgot', label: '验收', title: '如何验收？', weight: 2, index: 2 },
+      { id: 'c0', kind: 'cue', label: '读数', title: '读数', weight: 1, index: 0, cueIndex: 0 },
+      { id: 'c1', kind: 'cue', label: '记录', title: '记录', weight: 2, index: 0, cueIndex: 2 },
+    ],
+    edges: [
+      { a: 'q0', b: 'c0' },
+      { a: 'q0', b: 'c1' },
+      { a: 'q1', b: 'c1' },
+    ],
+  })
+  assert.deepEqual(list, before)
+  assert.throws(() => memoryNetwork([{ ...list[0], card: { grade: 4 } }]), /复习等级/)
+})
+
+test('示例图不生成自评，不携带作答或追问回复', () => {
+  assert.deepEqual(memoryNetwork([]), { nodes: [], edges: [] })
+  for (const job of jobs) {
+    const rows = preview(job)
+    const graph = memoryNetwork(rows)
+    const questions = graph.nodes.filter((node) => node.kind !== 'cue')
+    assert.deepEqual(
+      questions.map((node) => node.kind),
+      rows.map(() => 'fresh'),
+    )
+    const serialized = JSON.stringify(graph)
+    for (const { entry } of rows) {
+      assert.equal(serialized.includes(entry.answer), false)
+      assert.equal(serialized.includes(entry.history[0].answer), false)
+    }
+  }
+})
+
+test('保留全部题与记忆点，重复练习取最近一次自评与累计次数', () => {
+  const job = sample()
+  const sessions = Array.from({ length: 200 }, (_, i) =>
+    entry(job, { roleKey: 'role' + i, ts: i + 1, cues: ['共同线索', '线索' + i] }),
+  )
+  sessions.push({ ...sessions[0], ts: 500, recallCard: review(null, 3) })
+  const graph = memoryNetwork(recallItems(sessions, job))
+  assert.equal(graph.nodes.length, 401)
+  assert.equal(graph.edges.length, 400)
+  assert.equal(graph.nodes.find((node) => node.label === '共同线索').weight, 200)
+  assert.equal(graph.nodes.find((node) => node.kind === 'fuzzy').weight, 2)
+  assert.equal(graph.nodes.filter((node) => node.kind === 'fresh').length, 199)
+  assert.doesNotMatch(JSON.stringify(graph), /Secret/)
 })

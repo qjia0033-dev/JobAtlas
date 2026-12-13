@@ -18,7 +18,7 @@ try {
   })
   page.setDefaultTimeout(3000)
   await mkdir('dist', { recursive: true })
-  await page.goto(new URL('../demo/JobAtlas.html', import.meta.url).href)
+  await page.goto(new URL('../demo/JobAtlas.html?example=museum', import.meta.url).href)
   const at = (s) => page.locator(s).first()
   const act = (id) => at('[data-act="' + id + '"]:visible').click()
   const submit = (id) => at('#' + id + ' [type=submit]').click()
@@ -37,7 +37,7 @@ try {
   await act('map:role')
   await check('.network', '岗位要求')
   await page.mouse.move(0, 0)
-  await page.screenshot({ path: 'docs/images/network.png' })
+  await page.screenshot({ path: 'dist/museum-network.png' })
   assert.equal(await page.locator('.network [data-kind="roleQuestion"]').count(), 4)
   total++
   await at('.network [data-act="map:d2"]').click()

@@ -1,4 +1,4 @@
-import { getFixture, jobs, source } from './workspace.js'
+import { getFixture, jobs, productJobs, source } from './workspace.js'
 import { checkResumeRules } from './core/resume-rules.js'
 
 const examples = [
@@ -19,7 +19,26 @@ export function suggestions(job) {
   const r = source(job)
   if (job.task.submitted) throw Error('已投递版本不能修改。')
   const checks = checkResumeRules(r)
-  const drafts = getFixture(job) === jobs[0] ? examples : []
+  const fixture = getFixture(job)
+  const drafts =
+    fixture === productJobs[0]
+      ? [
+          [
+            'kb',
+            2,
+            '说明分母和评估场景，避免把检索命中率写成客服解决率。',
+            '在 200 条历史工单上，前五条命中率从 71% 升至 84%。仅做离线评估，未测线上解决率。',
+          ],
+          [
+            'discovery',
+            0,
+            '先说明客服遇到的具体问题，再交代访谈范围。',
+            '针对退款例外处理时查找依据耗时的问题，访谈 8 位客服并梳理例外规则。',
+          ],
+        ]
+      : fixture === jobs[0]
+        ? examples
+        : []
   return r.facts.flatMap((f) =>
     f.bullets.map((original, index) => {
       const example = drafts.find(([id, n]) => f.id === id && index === n)

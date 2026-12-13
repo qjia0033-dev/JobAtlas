@@ -16,13 +16,16 @@
     "showcase": "npm run demo && node scripts/showcase.js",
     "test:site": "npm run showcase && node scripts/site-test.js",
     "test:graph": "npm run demo && node scripts/graph-test.js",
-    "test:recall": "npm run demo && node scripts/recall-test.js"
+    "test:recall": "npm run demo && node scripts/recall-test.js",
+    "test:atlas": "npm run demo && node scripts/atlas-test.js",
+    "test:ai": "npm run demo && node scripts/ai-test.js"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
     "playwright": "1.63.0"
   },
   "dependencies": {
+    "d3-force": "3.0.0",
     "lucide": "0.468.0",
     "pdfjs-dist": "4.10.38"
   }

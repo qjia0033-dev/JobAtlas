@@ -7,56 +7,46 @@
 </head>
 <body>
   <section class="page">
-    <header><b>江倩</b><span>独立项目</span></header>
+    <header><b>江倩</b><span>个人项目　面试准备工具</span></header>
     <h1>JobAtlas <span>岗位题图</span></h1>
-    <p class="byline">我独立完成岗位拆解、交互设计、客户端开发和测试。</p>
-    <p class="lead">「青铜厅 12 座展柜完成了试点，可以直接签收全馆 26 个展厅吗？」我把岗位要求、练习题和投递时的简历连在一张图里，让求职者能回到原文核对交付范围。</p>
-
-    <figure class="workspace">
-      <img src="images/network.png" alt="JobAtlas 岗位全貌图，展示岗位要求、简历经历和关联练习">
-      <figcaption>虚构案例。沈砚秋应聘栖光展陈的博物馆现场交付工程师。展柜告警系统只在青铜厅试点，尚未全馆上线。</figcaption>
+    <p class="byline">我独立完成产品设计、界面与交互设计、开发和测试。</p>
+    <p class="lead">虚构案例中，周宁应聘澄屿科技 AI 产品经理。企业客服知识库的离线命中率从 71% 升至 84%，线上解决率也提高了吗？简历原文写明项目尚未上线，因此无法判断线上效果。</p>
+    <figure>
+      <img src="images/network.png" alt="AI 产品经理岗位图，展示企业客服知识库的评估问题和简历依据">
+      <figcaption>我用可拖拽、缩放的力导向图，把岗位要求、练习题和投递简历「周宁 · AI 产品版」中的原文连在一起。</figcaption>
     </figure>
-
     <div class="decisions">
       <article>
-        <h2>投递时保留一份简历</h2>
-        <p>我在浏览器端实现了 PDF、DOCX 和 TXT 解析。记录投递时，程序单独保存这份简历，之后为其他岗位改稿也能查回原文。</p>
+        <h2>练习时用投递的那一版</h2>
+        <p>我让浏览器在本机解析 PDF、DOCX 和 TXT 简历。记录投递时，系统单独保存一份副本。后来为其他岗位改稿，也能找回这份原文。</p>
       </article>
       <article>
-        <h2>每条要求配一道题和追问</h2>
-        <p>我为 6 个示例岗位设计了定制题。用户也可以填写任意职位，程序按行拆开岗位要求，结合原文和核对状态出题。</p>
+        <h2>为什么要让本人核对</h2>
+        <p>我用 4 份虚构简历和 32 条岗位要求测试 BM25 检索。8 条缺少依据的要求中，4 条仍返回了候选经历。我把候选经历标为「待核对」。</p>
       </article>
     </div>
-    <footer><a href="https://jobatlas-jq.furryarch128.chatgpt.site" style="color:inherit">JobAtlas 项目页</a><span>01 / 02</span></footer>
+    <footer><span>6 个示例岗位配有定制题。自填岗位按每行要求和核对状态生成一道题和一个追问。</span><span>01 / 02</span></footer>
   </section>
 
   <section class="page">
-    <header><b>江倩</b><span>检索与测试</span></header>
-    <h1>找到相同的词，能证明做过吗？</h1>
-    <p class="lead">岗位要求「负责搜索页面的前端开发」。排在检索结果第一位的经历是用 Figma 设计搜索页面原型。两者都有「搜索页面」，简历却没提到写过代码。</p>
-
-    <div class="study">
-      <figure>
-        <img src="images/evaluation.png" alt="本机检索评估，展示搜索页面原型被误选为前端开发依据的案例">
-      </figure>
-      <div class="results">
-        <h2>我怎样测试检索</h2>
-        <p>我给 4 份虚构简历对应的 32 条岗位要求标注依据，再用工作区的 BM25 关键词检索逐条核对。</p>
-        <p class="ratio"><b>16</b> / 24</p>
-        <p>有依据的 24 条要求中，正确经历排在首位的有 16 条。</p>
-        <dl>
-          <div><dt>直接使用原词</dt><dd>12 / 12</dd></div>
-          <div><dt>换一种中文说法</dt><dd>4 / 12</dd></div>
-        </dl>
-        <p>另有 8 条要求缺少依据，其中 4 条仍返回了候选经历。</p>
-      </div>
+    <header><b>江倩</b><span>JobAtlas　记忆图谱</span></header>
+    <h1>先看记忆点，再看自己的回答</h1>
+    <p class="lead">周宁先凭「200 条工单」「前五条命中」「线上解决率」回想，再展开回答核对。在同一批 200 条历史工单中，能从前五条检索结果找到正确依据的工单从 142 条增至 168 条。</p>
+    <figure>
+      <img src="images/recall.png" alt="记忆图谱按共同提示连接练习题，题目颜色显示最近一次自评">
+      <figcaption>题目颜色表示最近一次自评。用户可选「记得」「有点忘」或「忘了」，还没评过的题标为「未自评」。</figcaption>
+    </figure>
+    <div class="decisions">
+      <article>
+        <h2>用一个提示串起多道题</h2>
+        <p>每题可编辑最多 3 个记忆点。我让多道题共用同一个记忆点，点击它就能找到相关题目。练习记录按岗位和简历版本分开保存。</p>
+      </article>
+      <article>
+        <h2>根据自评安排下次复习</h2>
+        <p>第一次选「记得」，3 天后再练。选「有点忘」或「忘了」，次日再练。同一道题练了几次，复习时先看最近一次作答，历史回答仍可查阅。</p>
+      </article>
     </div>
-
-    <article class="conclusion">
-      <h2>让求职者确认交付范围</h2>
-      <p>我用虚线标出待核对的关联。回到展柜案例，搜索「探头」能找到同点比对的原句。用户可以核对试点范围、另选依据，或把缺少证据的要求标为「待补充」。</p>
-    </article>
-    <footer><span>复测命令　<code>node eval/run.js</code></span><span>02 / 02</span></footer>
+    <footer><span>图中岗位、简历和作答均为虚构示例。</span><span>02 / 02</span></footer>
   </section>
 </body>
 </html>

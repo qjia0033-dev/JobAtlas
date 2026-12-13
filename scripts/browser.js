@@ -24,7 +24,7 @@ const check = async (s, sub) => {
   count++
 }
 const scope = '试点只覆盖青铜厅 12 座展柜，未在全馆 26 个展厅上线。'
-const snap = (name) => p.screenshot({ path: 'docs/images/' + name + '.png' })
+const snap = (name) => p.screenshot({ path: 'dist/museum-' + name + '.png' })
 const fits = async () => {
   const width = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   assert.equal(width, 0, 'Horizontal overflow')
@@ -32,7 +32,7 @@ const fits = async () => {
 }
 try {
   await mkdir('docs/images', { recursive: true })
-  await p.goto(pathToFileURL('demo/JobAtlas.html').href)
+  await p.goto(pathToFileURL('demo/JobAtlas.html').href + '?example=museum')
   await check('.scoreNumber', '82')
   await check('#top', 'JobAtlas')
   await check('.jobHead', '栖光展陈')
@@ -73,7 +73,7 @@ try {
   await act('locate:2')
   await act('replay')
   await check('dialog', '未在全馆')
-  await at('dialog').screenshot({ path: 'docs/images/review.png' })
+  await at('dialog').screenshot({ path: 'dist/museum-review.png' })
   await click('dialog[open] [data-act="train:data-solve"]')
   await fill('answer', '我把探头与参考仪器放在同一位置比对，试点仅覆盖青铜厅的 12 座展柜。')
   await submit('train')

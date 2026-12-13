@@ -14,83 +14,33 @@
   color: var(--muted);
   margin-top: 7px;
 }
+
 .memoryMap {
-  position: relative;
-  height: 290px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 14px 0 12px;
-  isolation: isolate;
-  background: var(--side);
-  padding: 0 2.5%;
+  height: clamp(370px, 45dvh, 560px);
+  margin: 11px 0 10px;
 }
-.memoryMap svg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.memoryMap path {
-  stroke: var(--control);
-  stroke-width: 1.4;
-  fill: none;
-}
-.memoryMap .dim {
-  stroke: var(--line);
-  stroke-dasharray: 4 4;
-}
-.memTopics,
 .memCues {
   display: flex;
-  width: 28%;
-  flex-direction: column;
-  gap: 26px;
-  align-items: stretch;
-}
-.memoryMap button {
-  height: 64px;
-  background: var(--page);
-  border: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.4;
-  padding: 4px 6px;
-  overflow-wrap: anywhere;
-  flex-direction: column;
-  gap: 1px;
-}
-.memoryMap button:hover {
-  border-color: var(--accent);
-}
-.memTopics [aria-pressed='true'] {
-  background: var(--brand);
-  color: var(--onBrand);
-  border-color: var(--brand);
+  gap: 4px 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 9px 0;
 }
 .memCues button {
-  font-weight: 550;
-}
-.memHub {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  text-align: center;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.45;
+  padding: 3px 7px;
   background: var(--side);
-  padding: 7px 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
-.memHub span {
-  display: block;
-  margin: 0 auto 10px;
-  background: #25765f;
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 4px var(--side),
-    0 0 0 5px #25765f;
+.memCues button:hover {
+  background: var(--soft);
+  text-decoration: underline;
+}
+.memCues small {
+  color: var(--green);
 }
 #recallAnswer {
   border: 0;
@@ -104,33 +54,13 @@
   text-underline-offset: 4px;
 }
 @container (max-width:545px) {
-  .memoryMap {
-    height: 340px;
-  }
-  .memTopics,
-  .memCues {
-    width: 35%;
-    gap: 9px;
-  }
-  .memoryMap button {
-    height: 96px;
-    font-size: 12px;
-    padding: 4px;
-    overflow: auto;
-  }
-  .memHub {
-    font-size: 12px;
-    padding-inline: 2px;
-  }
-  .memHub span {
-    width: 20px;
-    height: 20px;
+  .memory .memoryMap:not(.atlasLarge) {
+    height: 500px;
   }
   .memStatus .row {
     gap: 6px;
   }
 }
-
 .recallIndex {
   border-top: 1px solid var(--line);
   margin: 16px 0;

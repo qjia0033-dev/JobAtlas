@@ -9,54 +9,44 @@
   <section class="page">
     <header><b>Qian Jiang</b><span>Independent project</span></header>
     <h1>JobAtlas <span>Interview preparation by role</span></h1>
-    <p class="byline">I designed the workflow and interface, built the browser app and wrote the tests.</p>
-    <p class="lead">“Does a pilot on 12 display cases in the Bronze Gallery justify signing off on all 26 galleries?” I linked the job requirements, practice questions and submitted résumé in one map so applicants could check the scope of their work.</p>
-
-    <figure class="workspace">
-      <img src="images/network.png" alt="JobAtlas map linking requirements, résumé entries and practice questions">
-      <figcaption>Fictional case. Shen Yanqiu applied to Qiguang Exhibitions as a museum field engineer. Only the Bronze Gallery went live.</figcaption>
+    <p class="byline">I designed the product and interface, built the browser app and wrote the tests.</p>
+    <p class="lead">Zhou Ning applies for an AI product manager role at Chengyu Technology. The support knowledge base’s offline hit rate rose from 71% to 84%. It never went live, so the test cannot show whether more tickets were resolved.</p>
+    <figure>
+      <img src="images/network.png" alt="AI product manager role map linking a question about knowledge base evaluation to Zhou Ning’s résumé">
+      <figcaption>Fictional case. Drag or zoom the force-directed map to trace each question back to Zhou’s submitted résumé.</figcaption>
     </figure>
-
     <div class="decisions">
       <article>
-        <h2>Preserve the submitted résumé</h2>
-        <p>I built in-browser parsing for PDF, DOCX and TXT files. When an applicant records a submission, JobAtlas saves a copy that later edits leave intact.</p>
+        <h2>Keep the submitted version</h2>
+        <p>I built local parsing for PDF, DOCX and TXT files. When applicants record a submission, JobAtlas saves a separate copy of the résumé. Later edits leave that copy intact.</p>
       </article>
       <article>
-        <h2>Practice each requirement</h2>
-        <p>I wrote custom questions for six sample roles. Users can enter any job title. Each line of the description gets a question and a follow-up based on its wording and review status.</p>
+        <h2>Let applicants verify matches</h2>
+        <p>I tested BM25 on 32 requirements and four fictional résumés. Eight requirements lacked evidence, yet four returned a match. I left suggested passages open for review.</p>
       </article>
     </div>
-    <footer><a href="https://jobatlas-jq.furryarch128.chatgpt.site" style="color:inherit">JobAtlas project page</a><span>01 / 02</span></footer>
+    <footer><span>Six demo roles have custom questions. Each new requirement gets a question and a follow-up.</span><span>01 / 02</span></footer>
   </section>
 
   <section class="page">
-    <header><b>Qian Jiang</b><span>Retrieval testing</span></header>
-    <h1>What counts as evidence?</h1>
-    <p class="lead">In a separate test, one job required coding a search page. My search ranked a Figma prototype first. Both mentioned a search page, yet the prototype showed only design work.</p>
-
-    <div class="study">
-      <figure>
-        <img src="images/evaluation.png" alt="Local retrieval test showing a design prototype suggested for a coding requirement">
-      </figure>
-      <div class="results">
-        <h2>How I tested retrieval</h2>
-        <p>I labeled 32 job requirements across four fictional Chinese résumés, then ran the same BM25 search used in JobAtlas.</p>
-        <p class="ratio"><b>16</b> / 24</p>
-        <p>Of 24 requirements with evidence, 16 returned the right passage first.</p>
-        <dl>
-          <div><dt>Direct terms</dt><dd>12 / 12</dd></div>
-          <div><dt>Paraphrased requirements</dt><dd>4 / 12</dd></div>
-        </dl>
-        <p>Of the eight requirements without evidence, four still returned a candidate passage.</p>
-      </div>
+    <header><b>Qian Jiang</b><span>JobAtlas · Review map</span></header>
+    <h1>Recall the answer before reading it</h1>
+    <p class="lead">Zhou recalls the test using “200 tickets,” “top-five hit” and “live resolution rate,” then checks the saved answer. Of the same 200 historical tickets, the number with a correct source in the top five results rose from 142 to 168.</p>
+    <figure>
+      <img src="images/recall.png" alt="Review map linking questions through shared cues and showing the most recent self-rating for each question">
+      <figcaption>Question colors show the last self-rating (“Remembered,” “Unsure” or “Forgot”) or “Unrated.”</figcaption>
+    </figure>
+    <div class="decisions">
+      <article>
+        <h2>Link questions by shared cues</h2>
+        <p>Applicants can edit up to three cues per question. I made identical cues share one node. Selecting it reveals the related questions for that job and résumé version.</p>
+      </article>
+      <article>
+        <h2>Schedule the next review</h2>
+        <p>A first rating of “Remembered” schedules a review in three days. “Unsure” or “Forgot” brings it back tomorrow. Each question opens on the latest attempt and keeps earlier answers in the history.</p>
+      </article>
     </div>
-
-    <article class="conclusion">
-      <h2>Let applicants verify the scope</h2>
-      <p>I used dashed lines for links that need review. In the museum example, searching for 探头 (probe) leads to the sensor comparison. Applicants can check the pilot's scope, select another passage or flag a gap.</p>
-    </article>
-    <footer><span>Reproduce with　<code>node eval/run.js</code></span><span>02 / 02</span></footer>
+    <footer><span>The roles, résumés and answers shown here are fictional.</span><span>02 / 02</span></footer>
   </section>
 </body>
 </html>

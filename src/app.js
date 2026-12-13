@@ -1,3 +1,5 @@
+import { mountAtlas } from './atlas.js'
+let disposeMemory
 import { recallIndex, recallView, preview as memoryPreview } from './recall-view.js'
 import { recallItems, cleanCues } from './core/recall.js'
 import { review as gradeRecall } from './core/review.js'
@@ -99,6 +101,7 @@ const $ = (s) => document.querySelector(s)
 const btn = (action, label, cl = '', ico = '') =>
   `<button type="button" class="${cl}" data-act="${e(action)}">${ico ? icon(ico, 16) : ''}${label}</button>`
 // Keep the original storage namespace for existing local users.
+const scenario = new URLSearchParams(location.search).get('example') === 'museum' ? 'museum' : 'product'
 const key = 'workshop-jq-v2'
 const libOf = (s) => W.preparation(s.apps.find((a) => a.id === s.current)).library
 let state,
@@ -224,6 +227,8 @@ function restoreDraft() {
 function render() {
   const job = current()
   topbar()
+  mapView?.dispose()
+  disposeMemory?.()
   mapView = null
   $('#analysis').replaceChildren()
   assistant(job)
@@ -241,6 +246,7 @@ function render() {
   $('#main').dataset.view = screen
   placeReview()
   mapView?.draw()
+  disposeMemory = mountAtlas($('.memoryMap'))
   restoreDraft()
   showLine(0, false)
   const selected = $('#workflow [aria-current]')
@@ -335,17 +341,21 @@ function noteButtons(refs) {
 function paper(j, links) {
   const r = W.source(j)
   const sections = {
+    education: '教育经历',
+    kb: '项目经历',
+    discovery: '调研经历',
+    'refund-flow': '产品设计',
     school: '教育经历',
     funnel: '项目经历',
     store: '工作经历',
     research: '其他项目',
   }
-  const sample = r.facts.some((f) => f.id === 'school')
+  const sample = r.facts.find((f) => ['school', 'education'].includes(f.id))
   return `<section class="document">
  <div class="paperTop between"><span class="meta">${icon('FileText', 16)} ${e(r.versionName)}</span>${btn('print', '打印简历', 'text', 'Printer')}</div>
  <article class="ws-resume-paper">
- <header class="rt-head"><h2>${sample ? '沈砚秋' : e(r.versionName)}</h2>
- <p class="resume-contact"><span>意向岗位　${e(j.position)}</span>${sample ? '<span>测控技术与仪器 · 本科</span>' : ''}</p></header>
+ <header class="rt-head"><h2>${sample ? (sample.id === 'education' ? '周宁' : '沈砚秋') : e(r.versionName)}</h2>
+ <p class="resume-contact"><span>意向岗位　${e(j.position)}</span>${sample ? '<span>' + e(sample.title) + ' · 本科</span>' : ''}</p></header>
  ${r.facts
    .map((f) => {
      const section = Object.hasOwn(sections, f.id) ? sections[f.id] : null
@@ -417,7 +427,7 @@ function home(j) {
   const score = fit.summary
     ? `<details class="rating"><summary>示例评分 <strong class="scoreNumber">${fit.summary.total}</strong> / 100 ${icon('ChevronDown', 14)}</summary><p>技能 ${fit.scores.skills}　经历 ${fit.scores.experience}　教育 ${fit.scores.education}</p></details>`
     : `<div class="rating"><strong class="scoreNumber">${count} / ${fit.requirements.length}</strong> 条已核对</div>`
-  const example = W.getFixture(j) === W.jobs[0] ? btn('replay', '查看纠错示例', 'text') : ''
+  const example = W.supportsReplay(j) ? btn('replay', '查看纠错示例', 'text') : ''
   const annotations = `<div class="need"><div class="between"><h2>岗位要求</h2>${btn('bind', r.kind === 'submitted' ? '查看投递版' : '切换简历', 'text')}</div>${evidence(j, fit)}</div>
   <div class="between resultLine">${score}${example}</div>
   <div class="progressRow between"><span>${j.task.submitted ? '投递版本已锁定' : '尚未记录投递'}</span>${btn('stage:' + state.apps.indexOf(j), '更新状态', 'outline')}</div>`
@@ -480,14 +490,14 @@ function setPaperView(mode) {
 
 function finder() {
   const list = filter
-    ? recommend(W.jobs, { position: filter }, { today: today(), apps: state.apps }).map((x) => x.row)
-    : W.jobs
+    ? recommend(W.catalog, { position: filter }, { today: today(), apps: state.apps }).map((x) => x.row)
+    : W.catalog
   return (
     intro('找岗位', '虚构岗位用于体验。你也可以粘贴自己的岗位描述。') +
     `<form class="search" id="search"><input name="query" placeholder="搜索岗位名称或行业" value="${e(filter)}"><button class="primary">搜索</button>${filter ? btn('nav:jobs', '全部岗位', 'outline') : ''}</form><div class="tiles">${
       list
         .map((j) => {
-          const i = W.jobs.indexOf(j),
+          const i = W.catalog.indexOf(j),
             idx = state.apps.indexOf(findTask(state.apps, j))
           return `<section class="card"><div class="row">${mark(i)}${j.company} ${tag(j.city)}</div><h2>${j.position}</h2><p class="pre">${e(j.jdText)}</p>${btn(idx >= 0 ? 'focus:' + idx : 'take:' + i, idx >= 0 ? '进入工作区' : '准备申请', 'outline')}</section>`
         })
@@ -565,9 +575,13 @@ function field(label, name, value = '', max = 140, lines = 0, optional = false) 
   return `<label>${e(label)}${lines ? `<textarea ${attr} rows="${lines}">${e(value)}</textarea>` : `<input ${attr} value="${e(value)}">`}</label>`
 }
 const submit = (t) => `<button class="primary" type="submit">${t}${icon('ArrowRight', 16)}</button>`
-function versions() {
+function versions(role) {
   const id = W.source(current()).versionId
-  return `<label>使用简历<select name="version">${state.resumes.map((v, i) => `<option value="${i}" ${v.versionId === id ? 'selected' : ''}>${e(v.versionName)}</option>`).join('')}</select></label>`
+  const extra =
+    role && !state.resumes.some((v) => v.versionId === W.sampleVersion(role).versionId)
+      ? '<option value="sample" selected>' + e(W.sampleVersion(role).versionName) + ' · 岗位示例</option>'
+      : ''
+  return `<label>使用简历<select name="version">${extra}${state.resumes.map((v, i) => `<option value="${i}" ${!extra && v.versionId === id ? 'selected' : ''}>${e(v.versionName)}</option>`).join('')}</select></label>`
 }
 function resumeForm(v) {
   pop(
@@ -586,7 +600,7 @@ function rolePicker(job) {
     (a, n) =>
       `<option value="saved:${n}" ${a === job ? 'selected' : ''}>${e(a.position)} · ${e(a.company)}</option>`,
   )
-  const examples = W.jobs
+  const examples = W.catalog
     .map((a, n) =>
       findTask(state.apps, a) ? '' : `<option value="sample:${n}">${e(a.position)} · ${e(a.company)}</option>`,
     )
@@ -648,7 +662,7 @@ function practice(j) {
       : intro(
           '面试准备',
           j.company + ' · ' + j.position + '　/　' + r.versionName,
-          W.getFixture(j) === W.jobs[0]
+          W.supportsReplay(j)
             ? btn('replay', '查看纠错示例', 'outline', 'Play')
             : btn('detail', '查看岗位要求', 'outline'),
         )) +
@@ -748,7 +762,11 @@ function recallTarget(job, key) {
 }
 function records(job) {
   const rows = recallItems(state.sessions, job)
-  $('#analysis').innerHTML = recallIndex(rows, memoryKey, { e })
+  const sample = W.getFixture(job)
+  $('#analysis').innerHTML = recallIndex(rows.length ? rows : memoryPreview(sample), memoryKey, {
+    e,
+    preview: !rows.length,
+  })
   $('#findRecall')?.addEventListener('input', (ev) => {
     const term = ev.target.value.trim().toLowerCase()
     const panel = $('.recallIndex')
@@ -762,7 +780,7 @@ function records(job) {
       job.company + ' · ' + job.position + '　/　' + W.source(job).versionName,
       btn('nav:practice', '继续练习', 'primary', 'Play'),
     ) +
-    recallView(rows, memoryKey, { e, btn, icon, fixture: W.getFixture(job) }) +
+    recallView(rows, memoryKey, { e, btn, icon, fixture: sample }) +
     (list.length
       ? `<section class="card"><h2>全部作答</h2>${list.map((t) => `<button class="record" data-act="record:${t.key}"><div>${e(t.question)}<small>${e(t.name)} · ${new Date(t.ts).toLocaleString('zh-CN')} · ${t.history.length} 次追问</small></div>${icon('ChevronRight')}</button>`).join('')}</section>`
       : '')
@@ -951,11 +969,12 @@ function act(action) {
       $('#workspaceProducts').scrollTop = 0
       window.scrollTo(0, 0)
       return
+    case 'memoryCue':
     case 'clue': {
       const rows = recallItems(state.sessions, j)
       const list = rows.length ? rows : memoryPreview(W.getFixture(j))
       const selected = list.find((x) => x.entry.key === memoryKey) ?? list[0]
-      const cue = selected.cues[i]
+      const cue = t === 'memoryCue' ? list[i].cues[Number(g)] : selected.cues[i]
       const matches = list.filter((x) => x.cues.includes(cue))
       return pop(
         '记忆点 · ' + cue,
@@ -1034,14 +1053,15 @@ function act(action) {
     case 'about':
       return pop(
         '使用与隐私',
-        `<p>首次打开会载入沈砚秋的示例简历与虚构岗位。参考分和纠错示例使用预设资料。</p>
+        `<p>示例人物、简历和岗位均为虚构。参考分和纠错示例使用预设资料。</p>
       <p>导入自己的简历后，可以在本机检索、核对经历和练习。这里不会调用在线模型、发送申请或上传文件。</p>
       <p>记录以明文保存在当前浏览器。请使用脱敏资料，重置后将清空所有个人记录。</p>
       ${actions(btn('tour', '查看纠错示例', 'outline') + btn('reset', '重置工作区', 'outline', 'RotateCcw'))}`,
       )
     case 'tour': {
-      const k = state.apps.findIndex((a) => W.getFixture(a) === W.jobs[0])
-      if (k < 0) return replay(W.initial().apps[0])
+      if (W.supportsReplay(j)) return replay(j)
+      const k = state.apps.findIndex((a) => W.supportsReplay(a))
+      if (k < 0) return replay(W.initial(scenario).apps[0])
       chooseJob(k)
       return replay()
     }
@@ -1052,7 +1072,7 @@ function act(action) {
           btn('clear', '清除并恢复示例', 'primary'),
       )
     case 'clear':
-      persist(W.initial())
+      persist(W.initial(scenario))
       drafts.clear()
       modal.replaceChildren()
       return go('home')
@@ -1070,7 +1090,7 @@ function act(action) {
     case 'take':
       return pop(
         '准备申请',
-        `<h3>${e(W.jobs[i].company + ' · ' + W.jobs[i].position)}</h3><p class="pre">${e(W.jobs[i].jdText)}</p><form id="take" data-id="${i}">${versions()}${submit('加入工作区')}</form>`,
+        `<h3>${e(W.catalog[i].company + ' · ' + W.catalog[i].position)}</h3><p class="pre">${e(W.catalog[i].jdText)}</p><form id="take" data-id="${i}">${versions(W.catalog[i])}${submit('加入工作区')}</form>`,
       )
     case 'add':
       return pop(
@@ -1266,10 +1286,10 @@ document.addEventListener('change', (event) => {
       const [type, id] = event.target.value.split(':')
       if (type === 'saved') chooseJob(Number(id))
       else if (type === 'sample') {
-        save((s) => W.addJob(s, W.jobs[Number(id)], W.cv))
+        save((s) => W.addExample(s, W.catalog[Number(id)]))
         go('practice', 'graph')
       } else throw Error('请选择有效岗位。')
-      if (desktop.matches) mapView.select('role', true)
+      mapView.select('role', true)
     } catch (error) {
       showError(error)
     }
@@ -1413,7 +1433,11 @@ document.addEventListener('submit', async (ev) => {
       case 'take':
       case 'add': {
         const fromGraph = !!mapView
-        save((s) => W.addJob(s, form.id === 'take' ? W.jobs[id] : fields, s.resumes[fields.version]))
+        save((s) =>
+          form.id === 'take' && fields.version === 'sample'
+            ? W.addExample(s, W.catalog[id])
+            : W.addJob(s, form.id === 'take' ? W.catalog[id] : fields, s.resumes[fields.version]),
+        )
         if (fromGraph) {
           go('practice', 'graph')
           return mapView.select('role', true)
@@ -1554,7 +1578,7 @@ try {
     themeChoice || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
 
   stored = localStorage.getItem(key)
-  if (stored === null) persist(W.initial())
+  if (stored === null) persist(W.initial(scenario))
   else state = JSON.parse(stored)
   const routeWindow = location.href === 'about:srcdoc' ? window.parent : window
   const initialRoute = routeWindow.location.hash
@@ -1565,13 +1589,13 @@ try {
     active = 'graph'
   }
   render()
-  if (mapView && desktop.matches) mapView.select('role', true)
+  if (mapView) mapView.select('role', true)
   routeWindow.addEventListener('hashchange', () => {
     const hash = routeWindow.location.hash
     if (hash === '#memory') go('records')
     else if (hash === '#preparation' || !hash) {
       go('practice', 'graph')
-      if (desktop.matches) mapView.select('role', true)
+      mapView.select('role', true)
     }
   })
   window.addEventListener('storage', (ev) => {

@@ -16,6 +16,11 @@ const [pdfModule, workerModule, files, html, css, paper, graph, memory, license,
     read(base + 'cmaps/LICENSE'),
     read('node_modules/lucide/LICENSE'),
   ])
+const forceLicenses = await Promise.all(
+  ['d3-force', 'd3-timer', 'd3-quadtree', 'd3-dispatch'].map(
+    async (name) => name + '\n' + (await read('node_modules/' + name + '/LICENSE')),
+  ),
+)
 const entries = await Promise.all(
   files
     .filter((n) => n.endsWith('.bcmap'))
@@ -54,7 +59,16 @@ await writeFile(
     '</body>',
     () =>
       '<template id="licenses">' +
-      ('PDF.js 4.10.38 · Mozilla\n' + license + '\n' + cmapLicense + '\nLucide\n' + icons)
+      (
+        'PDF.js 4.10.38 · Mozilla\n' +
+        license +
+        '\n' +
+        cmapLicense +
+        '\nLucide\n' +
+        icons +
+        '\n' +
+        forceLicenses.join('\n')
+      )
         .replace(/[ \t]+$/gm, '')
         .replaceAll('&', '&amp;')
         .replaceAll('<', '&lt;') +

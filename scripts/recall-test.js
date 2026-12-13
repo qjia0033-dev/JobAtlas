@@ -25,7 +25,7 @@ try {
     if (/^https?:/.test(r.url())) errors.push('remote')
   })
   page.setDefaultTimeout(3500)
-  await page.goto(new URL('../demo/JobAtlas.html', import.meta.url).href)
+  await page.goto(new URL('../demo/JobAtlas.html?example=museum', import.meta.url).href)
   const at = (s) => page.locator(s).first()
   const act = (id) => at('[data-act="' + id + '"]:visible').click()
   const submit = (id) => at('#' + id + ' [type=submit]').click()
@@ -67,7 +67,7 @@ try {
         .count(),
       0,
     )
-    for (const index of [2, 0, 1]) {
+    for (const index of [2, 0, 1, 3]) {
       const q = qs[index]
       same(await at('.memTopics [aria-pressed=true]').innerText(), q.label)
       same(await at('.memory > h3').innerText(), q.text)
@@ -84,7 +84,7 @@ try {
         q.preview.answer,
         q.preview.follow,
       ])
-      if (index !== 1) await at('.memStatus button').click()
+      if (index !== 3) await at('.memStatus button').click()
     }
   }
   same(interviews.length, 6)
@@ -116,7 +116,6 @@ try {
   await at('#toast').waitFor({ state: 'hidden' })
   await page.mouse.move(0, 0)
   await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: 'docs/images/recall.png' })
 
   await reveal(2)
   await edit(['试点范围', '同点比对', '试点范围'])
@@ -182,13 +181,24 @@ try {
       'page overflow ' + width,
     )
     same(
-      await at('.memoryMap').evaluate(
-        (el) =>
+      await at('.memoryMap').evaluate(async (el) => {
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        const viewport = el.querySelector('.atlasPan').getBoundingClientRect()
+        const markers = [...el.querySelectorAll('.pointLabel,.orb')].map((b) => b.getBoundingClientRect())
+        return (
           el.scrollWidth <= el.clientWidth &&
-          [...el.querySelectorAll('button')].every(
-            (b) => b.scrollWidth <= b.clientWidth && b.scrollHeight <= b.clientHeight,
-          ),
-      ),
+          markers.every(
+            (b, i) =>
+              b.left >= viewport.left &&
+              b.right <= viewport.right &&
+              b.top >= viewport.top &&
+              b.bottom <= viewport.bottom &&
+              markers
+                .slice(i + 1)
+                .every((m) => m.left >= b.right || b.left >= m.right || m.top >= b.bottom || b.top >= m.bottom),
+          )
+        )
+      }),
       true,
       'map overflow ' + width,
     )
@@ -208,6 +218,32 @@ try {
   await check('.memory', '3 题 · 1 题待复习')
   await topic(0)
   await check('.memStatus', '下次复习 ' + tomorrow)
+  // Capture the submitted version with the same four topics as the read-only preview.
+  await page.setViewportSize({ width: 1440, height: 980 })
+  for (const i of [1, 2]) {
+    await topic(i)
+    await edit(questions[i].cues)
+  }
+  await topic(1)
+  await at('#recallAnswer summary').click()
+  await at('#recallAnswer [data-act$=":3"]').click()
+  await act('nav:practice')
+  await act('map:role')
+  await at('.network [data-act="map:d3"]').click()
+  await act('roleTrain:d3')
+  const fourth = interviews[0].qs[3].preview
+  await at('#rolePractice [name=answer]').fill(fourth.answer)
+  await at('#roleFollow summary').click()
+  await at('#rolePractice [name=follow]').fill(fourth.follow)
+  await submit('rolePractice')
+  await act('nav:records')
+  await topic(2)
+  for (const state of ['known', 'fuzzy', 'forgot', 'fresh'])
+    same(await page.locator('.memoryMap .point[data-kind="' + state + '"]').count(), 1)
+  same(await page.locator('.memoryMap .point[data-kind="shared"]').count(), 3)
+  await page.mouse.move(0, 0)
+  await at('#toast').waitFor({ state: 'hidden' })
+  await page.screenshot({ path: 'dist/museum-recall.png' })
   same(errors, [])
   console.log('通过 ' + total + '，失败 0')
 } catch (error) {

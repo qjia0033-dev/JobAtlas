@@ -74,3 +74,34 @@ export function recallItems(sessions, job) {
     })
     .sort((a, b) => Number(b.due) - Number(a.due) || b.entry.ts - a.entry.ts)
 }
+
+const grades = new Map([
+  [5, 'known'],
+  [3, 'fuzzy'],
+  [1, 'forgot'],
+])
+
+export function memoryNetwork(list) {
+  const points = new Map()
+  const edges = []
+  const nodes = list.map(({ entry, topic, count, card, cues }, index) => {
+    const id = 'q' + index
+    const kind = card?.grade == null ? 'fresh' : grades.get(card.grade)
+    if (!kind) throw new TypeError('复习等级无效。')
+    const seen = new Set()
+    for (const [cueIndex, text] of cues.entries()) {
+      if (seen.has(text)) continue
+      seen.add(text)
+      // 同一记忆点只保留首次出现的位置，方便点击后定位回原题。
+      let point = points.get(text)
+      if (!point) {
+        point = { id: 'c' + points.size, kind: 'cue', label: text, title: text, weight: 0, index, cueIndex }
+        points.set(text, point)
+      }
+      point.weight++
+      edges.push({ a: id, b: point.id })
+    }
+    return { id, kind, label: topic, title: entry.question, weight: count, index }
+  })
+  return { nodes: [...nodes, ...points.values()], edges }
+}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
-const url = new URL('../demo/JobAtlas.html', import.meta.url).href
+const url = new URL('../demo/JobAtlas.html?example=museum', import.meta.url).href
 const browser = await chromium.launch()
 let passed = 0
 let failed = 0
