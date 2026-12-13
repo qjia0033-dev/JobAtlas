@@ -7,7 +7,8 @@ import assert from 'node:assert/strict'
 const browser = await chromium.launch()
 let count = 0
 const errors = []
-const p = await browser.newPage({ viewport: { width: 1440, height: 1020 } })
+const context = await browser.newContext({ viewport: { width: 1440, height: 1020 }, colorScheme: 'light' })
+const p = await context.newPage()
 p.on('pageerror', (e) => errors.push(e.message.slice(0, 200)))
 p.on('request', (r) => {
   if (/^https?:/.test(r.url())) errors.push('Network request')
@@ -30,14 +31,37 @@ const fits = async () => {
 }
 try {
   await mkdir('docs/images', { recursive: true })
-  await p.goto(pathToFileURL('demo/Workshop.html').href)
-  await check('.ring', '82')
+  await p.goto(pathToFileURL('demo/RoleTrace.html').href)
+  await check('.scoreNumber', '82')
   await fits()
   await snap('workspace')
+  await p.emulateMedia({ media: 'print' })
+  await check('.document', '门店经营周报')
+  assert.equal(await at('.match').isVisible(), false)
+  count++
+  await p.emulateMedia({ media: 'screen' })
+  await act('theme')
+  await snap('dark')
+  await act('theme')
+  await act('evaluation')
+  await check('.evaluation', '32 条岗位要求')
+  await check('.evaluation', '无法证明候选人写过前端代码')
+  await at('.evaluation details[open] .quote').waitFor({ state: 'visible' })
+  await at('dialog').screenshot({ path: 'docs/images/evaluation.png' })
+  await act('close')
+  await click('[data-act="note:2"]')
+  await at('#note-2[open] .proof').waitFor({ state: 'visible' })
+  await check('#note-2', '未做随机对照实验')
+  await check('li.lit', '未做随机对照实验')
+  await at('#note-2 .proof').evaluate((el) =>
+    Promise.all(el.parentElement.getAnimations({ subtree: true }).map((a) => a.finished)),
+  )
+  await snap('evidence')
+  await act('locate:2')
   await act('replay')
   await check('dialog', '未做随机对照实验')
   await at('dialog').screenshot({ path: 'docs/images/review.png' })
-  await act('train:data-solve')
+  await click('dialog[open] [data-act="train:data-solve"]')
   await fill('answer', '我用 SQL 对照设备类型，核对了手机端报名漏斗。')
   await submit('train')
   await fill('answer', '报名记录来自模拟数据。')
@@ -60,6 +84,7 @@ try {
   await act('tab:main')
   await act('more')
   await click('.question summary')
+  await at('.question[open] .inside').waitFor({ state: 'visible' })
   await check('#main', '常见误区')
   await act('nav:records')
   await check('#main', '1 次追问')
@@ -69,9 +94,21 @@ try {
   await check('#main', '答案库 · 0')
   await act('focus:0')
   await act('tailor')
-  await check('dialog', '2 条建议')
-  await at('dialog').screenshot({ path: 'docs/images/tailor.png' })
+  await at('.change[open] input').waitFor({ state: 'visible' })
+  await check('#tailor', '2 条建议')
+  await snap('tailor')
+  const editText = await at('.change[open] textarea').inputValue()
+  await at('.change[open] textarea').fill(editText + '（核对后保留）')
   await click('.change[open] input')
+  await at('#tailor input[name="name"]').fill('数据分析师版 · 核对')
+  await act('nav:practice')
+  await act('nav:diagnose')
+  assert.equal(await at('.change[open] textarea').inputValue(), editText + '（核对后保留）')
+  count++
+  assert.ok(await at('.change[open] input').isChecked())
+  count++
+  assert.equal(await at('#tailor input[name="name"]').inputValue(), '数据分析师版 · 核对')
+  count++
   await submit('tailor')
   await check('.meta', '数据分析师版')
   await check('.match', '0 / 4')
@@ -80,7 +117,7 @@ try {
   await act('nav:home')
   await act('bind')
   await act('attach:0')
-  await check('.ring', '82')
+  await check('.scoreNumber', '82')
   await act('nav:board')
   await snap('board')
   await act('tabBoard:list')
@@ -102,13 +139,13 @@ try {
   await click('#main [data-act="nav:jobs"]')
   await act('take:3')
   await submit('take')
-  await check('.hero', '商业分析师')
+  await check('.jobHead', '商业分析师')
   await act('add')
   await fill('company', '示例 <社团>')
   await fill('position', '数据实习生')
   await fill('jdText', 'SQL 统计用户行为\n设计对照实验')
   await submit('add')
-  await check('.hero', '示例 <社团>')
+  await check('.jobHead', '示例 <社团>')
   const text = '项目经历｜使用 SQL 对照每周的用户流失记录，交付门店数据周报。'
   const tmp = await browser.newPage()
   await tmp.setContent('<p>' + text + '</p>')
@@ -145,27 +182,70 @@ try {
   assert.equal(download.suggestedFilename(), '我的简历.txt')
   count++
   await act('nav:home')
-  await at('#ask input').fill('SQL')
-  await click('#ask button')
-  await check('dialog', '门店数据周报')
-  await act('close')
+  await at('#assistantInput').fill('SQL')
+  await click('#assistantSend')
+  await check('.lookup', '门店数据周报')
   await act('about')
   await act('tour')
   await check('dialog', '示例评分')
   await act('close')
+  await act('about')
+  const other = await p.context().newPage()
+  await other.goto(p.url())
+  assert.ok((await other.locator('#advice').innerText()).includes('数据实习生'))
+  count++
   await act('reset')
   await act('clear')
-  await check('.ring', '82')
+  await other.waitForFunction(
+    () =>
+      document.querySelector('#advice .application') &&
+      !document.querySelector('#advice').innerText.includes('数据实习生'),
+    undefined,
+    { timeout: 4000 },
+  )
+  await other.locator('[data-act="focus:1"]').first().click()
+  await p.waitForFunction(() => document.querySelector('h1')?.textContent === '产品经理')
+  assert.ok(!(await at('#advice').innerText()).includes('数据实习生'))
+  count++
+  await other.close()
+  await act('focus:0')
+  await check('.scoreNumber', '82')
   await p.setViewportSize({ width: 390, height: 844 })
   await snap('mobile')
+  await act('view:paper')
+  await check('.document', '报名完成率')
+  await click('[data-act="note:2"]')
+  await at('#note-2[open] .proof').waitFor({ state: 'visible' })
+  await check('#note-2', '未做随机对照实验')
+  const annotation = await at('#note-2 summary').boundingBox()
+  const top = await at('.steps').boundingBox()
+  assert.ok(annotation.y >= top.y + top.height - 1)
+  count++
+  await act('menu')
+  await at('#assistantInput').fill('SQL')
+  await act('clearSearch')
+  await act('panel')
+  await act('nav:library')
+  await check('#main', '全部题库 · 100')
   for (const width of [320, 390, 768, 1024]) {
     await p.setViewportSize({ width, height: 844 })
     for (const page of ['jobs', 'cv', 'practice', 'board', 'records', 'home']) {
-      if (width <= 970) await act('menu')
       await act('nav:' + page)
       await fits()
     }
   }
+  const denied = await browser.newPage()
+  await denied.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Blocked', 'SecurityError')
+      },
+    }),
+  )
+  await denied.goto(p.url())
+  assert.match(await denied.locator('#error').innerText(), /本机存储/)
+  count++
+  await denied.close()
   assert.deepEqual(errors, [])
   count++
   console.log('通过 ' + count + '，失败 0')

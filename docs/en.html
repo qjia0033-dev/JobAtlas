@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RoleTrace | Product engineering case study</title><link rel="stylesheet" href="portfolio.css"></head>
+<body>
+<section class="page">
+<header><b>RoleTrace</b><span>PRODUCT ENGINEERING　 /　 INDEPENDENT PROJECT</span></header>
+<div class="eyebrow">01　 /　 APPLICATION WORKSPACE</div>
+<h1>Which résumé did I send?</h1>
+<p class="lead">An applicant can revise their résumé several times before the first interview. I built a workspace that keeps each job description, its supporting evidence and the submitted document together.</p>
+<figure><img src="images/evidence.png" alt="A numbered annotation links an experiment requirement to a résumé passage"><figcaption><b>FIG. 01　 /　 SOURCE REVIEW</b><span>Note 3 links the experiment requirement to the original passage. Completion rose from 62% to 76%, but the candidate ran no randomized test. This example uses fictional data.</span></figcaption></figure>
+<div class="cols">
+<article><h2>Review in context</h2><p>I put the source document and numbered annotations side by side. Applicants can follow a claim back to its source, accept one edit and save a version for a specific role.</p></article>
+<article><h2>Preserve the submission</h2><p>When an applicant records a submission, the system copies the résumé into that application. Interview prep reads the copy. If it is missing, the system stops and explains why.</p></article>
+</div>
+<footer><span>My role　 /　 Product design, UI/UX, frontend, backend and testing</span><span>ROLETRACE　 /　 01</span></footer>
+</section>
+<section class="page">
+<header><b>RoleTrace</b><span>RETRIEVAL EVALUATION　 /　 DESIGN DECISIONS</span></header>
+<div class="eyebrow">02　 /　 A FALSE POSITIVE</div>
+<h1>Does a prototype prove coding experience?</h1>
+<p class="lead">In one test, the search engine surfaced a Figma project for a frontend role. The résumé mentioned the right screen, but gave no evidence that the applicant wrote its code.</p>
+<div class="pair">
+<div><b>JOB REQUIREMENT</b><p>Implement the frontend for a search page.</p></div>
+<div><b>TOP RESULT　 /　 TRANSLATED</b><p>Connected the search, filter and reset interactions in a Figma prototype.</p></div>
+</div>
+<div class="chart">
+<h2>What the retriever found across 32 requirements</h2>
+<div class="bar">Direct terms · correct first<span><i style="width:100%"></i></span><strong>12 / 12</strong></div>
+<div class="bar">Paraphrases · correct first<span><i style="width:33.333%"></i></span><strong>4 / 12</strong></div>
+<div class="bar">No evidence · result shown<span><i style="width:50%"></i></span><strong>4 / 8</strong></div>
+<p>I labeled four fictional Chinese résumés covering analytics, product design, supply chain operations and solutions engineering. I then ran the workspace’s BM25 retriever. The first two rows count correct top results. The third measures the risk of misleading suggestions.</p>
+</div>
+<div class="eyebrow">03　 /　 IMPLEMENTATION AND VERIFICATION</div>
+<div class="logic"><b>Review gate</b><p>Of 24 supported requirements, 16 returned the right passage first. The sharp drop on paraphrases is why the user can choose a different source or flag a gap. All 32 results stayed pending until a user made a decision.</p></div>
+<div class="logic"><b>Source checks</b><p>I validate evidence IDs and exact quotes against the selected résumé, then check feedback against the actual answer. This establishes provenance. A person still has to judge causality and ownership.</p></div>
+<div class="logic"><b>Delivery</b><p>I tested the exported HTML in Chromium, including file imports, version isolation and submission history. Browser checks also cover Chinese text composition, contrast, mobile widths and canceling a resize.</p></div>
+<p class="end">Scope　The offline build parses and searches files locally. Scores and feedback in the walkthrough are fixtures. The evaluation covers these samples only. It does not measure hiring outcomes.</p>
+<footer><span>Reproduction　 /　 node eval/run.js　 /　 Node 24.13.0</span><span>ROLETRACE　 /　 02</span></footer>
+</section>
+</body></html>

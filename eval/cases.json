@@ -1,0 +1,82 @@
+[
+  {
+    "position": "数据分析师",
+    "facts": [
+      { "id": "sql", "title": "订单统计", "text": "编写 SQL，按周计算不同渠道的成交金额。" },
+      { "id": "dashboard", "title": "经营看板", "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。" },
+      { "id": "quality", "title": "数据质检", "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。" },
+      { "id": "funnel", "title": "注册漏斗", "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。" },
+      { "id": "survey", "title": "客户反馈", "text": "把售后问卷的开放题归类，统计各类投诉占比。" }
+    ],
+    "requirements": [
+      { "kind": "直接术语", "text": "掌握 SQL 并能统计各渠道成交金额", "factId": "sql" },
+      { "kind": "直接术语", "text": "使用 Power BI 搭建经营看板", "factId": "dashboard" },
+      { "kind": "直接术语", "text": "分析注册漏斗中的用户流失", "factId": "funnel" },
+      { "kind": "中文改写", "text": "排查账目中多记的款项", "factId": "quality" },
+      { "kind": "中文改写", "text": "将顾客的文字意见按问题类型汇总", "factId": "survey" },
+      { "kind": "中文改写", "text": "找出新访客在哪一步放弃创建账号", "factId": "funnel" },
+      { "kind": "无证据", "text": "预测下一季度的区域销售金额", "factId": null },
+      { "kind": "无证据", "text": "熟悉 Kubernetes 集群运维", "factId": null }
+    ]
+  },
+  {
+    "position": "产品设计师",
+    "facts": [
+      { "id": "prototype", "title": "搜索页面原型", "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。" },
+      { "id": "research", "title": "可用性测试", "text": "观察六位顾客自助结账，记录每一次操作失败的位置。" },
+      { "id": "system", "title": "组件库", "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。" },
+      { "id": "contrast", "title": "无障碍检查", "text": "检测正文与底色之间的对比度，调深灰色文字。" },
+      { "id": "icons", "title": "图标交付", "text": "绘制购物车及收银台图标，并按规格导出 SVG 文件。" }
+    ],
+    "requirements": [
+      { "kind": "直接术语", "text": "使用 Figma 绘制交互原型", "factId": "prototype" },
+      { "kind": "直接术语", "text": "维护组件库和按钮状态规范", "factId": "system" },
+      { "kind": "直接术语", "text": "执行可用性测试", "factId": "research" },
+      { "kind": "中文改写", "text": "改善浅色背景上小字难以看清的问题", "factId": "contrast" },
+      { "kind": "中文改写", "text": "跟踪用户付款时卡在哪一步", "factId": "research" },
+      { "kind": "中文改写", "text": "让不同平台的操作控件保持相同大小", "factId": "system" },
+      { "kind": "无证据", "text": "负责搜索页面的前端开发", "factId": null },
+      { "kind": "无证据", "text": "制作三维角色动画", "factId": null }
+    ]
+  },
+  {
+    "position": "供应链运营",
+    "facts": [
+      { "id": "inventory", "title": "库存盘点", "text": "每月核对系统记录与仓库实物数量，并登记差异。" },
+      { "id": "delivery", "title": "物流跟进", "text": "联系承运商追查迟到的包裹，并主动通知收货人。" },
+      { "id": "buying", "title": "采购比价", "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。" },
+      { "id": "returns", "title": "退货处理", "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。" },
+      { "id": "packing", "title": "发货流程", "text": "编写打包操作手册，并组织仓库新员工实操培训。" }
+    ],
+    "requirements": [
+      { "kind": "直接术语", "text": "管理库存盘点与差异登记", "factId": "inventory" },
+      { "kind": "直接术语", "text": "完成供应商报价对比和采购比价", "factId": "buying" },
+      { "kind": "直接术语", "text": "组织仓库新员工培训", "factId": "packing" },
+      { "kind": "中文改写", "text": "跟催未按期送达的快件", "factId": "delivery" },
+      { "kind": "中文改写", "text": "检查账面结存是否和现场清点结果一致", "factId": "inventory" },
+      { "kind": "中文改写", "text": "将逆向入库时发现的残次品隔离", "factId": "returns" },
+      { "kind": "无证据", "text": "与供应商谈判并签订采购合同", "factId": null },
+      { "kind": "无证据", "text": "独立办理出口报关", "factId": null }
+    ]
+  },
+  {
+    "position": "解决方案工程师",
+    "facts": [
+      { "id": "discovery", "title": "需求访谈", "text": "与一线客服座谈，画出工单从受理到关闭的流程图。" },
+      { "id": "integration", "title": "接口集成", "text": "使用 REST API 将工单系统接入内部通知服务。" },
+      { "id": "migration", "title": "历史数据迁移", "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。" },
+      { "id": "pilot", "title": "试点验收", "text": "邀请两个业务小组按真实场景试用系统，整理反馈交由研发修复。" },
+      { "id": "handoff", "title": "上线交接", "text": "为客服组长录制操作演示，编写常见问题手册。" }
+    ],
+    "requirements": [
+      { "kind": "直接术语", "text": "通过 REST API 完成接口集成", "factId": "integration" },
+      { "kind": "直接术语", "text": "用 Python 迁移历史数据", "factId": "migration" },
+      { "kind": "直接术语", "text": "开展需求访谈并绘制流程图", "factId": "discovery" },
+      { "kind": "中文改写", "text": "交付视频教程和答疑文档", "factId": "handoff" },
+      { "kind": "中文改写", "text": "组织小范围用户验证并向开发团队报告问题", "factId": "pilot" },
+      { "kind": "中文改写", "text": "检查换库前后每条信息是否一致", "factId": "migration" },
+      { "kind": "无证据", "text": "负责工单系统上线后的全天候故障值守", "factId": null },
+      { "kind": "无证据", "text": "训练大语言模型", "factId": null }
+    ]
+  }
+]

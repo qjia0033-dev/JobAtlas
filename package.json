@@ -1,5 +1,5 @@
 {
-  "name": "workshop-portfolio",
+  "name": "roletrace",
   "private": true,
   "type": "module",
   "engines": {
@@ -7,9 +7,12 @@
   },
   "scripts": {
     "start": "node scripts/export.js && node scripts/serve.js",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "demo": "node scripts/export.js",
-    "test:browser": "npm run demo && node scripts/browser.js"
+    "test:browser": "npm run demo && node scripts/browser.js",
+    "test:ux": "npm run demo && node scripts/ux-test.js",
+    "portfolio": "node scripts/portfolio.js",
+    "evaluate": "node eval/run.js"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
