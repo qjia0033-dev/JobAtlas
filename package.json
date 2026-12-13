@@ -1,0 +1,22 @@
+{
+  "name": "workshop-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node scripts/export.js && node scripts/serve.js",
+    "test": "node --test",
+    "demo": "node scripts/export.js",
+    "test:browser": "npm run demo && node scripts/browser.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.63.0"
+  },
+  "dependencies": {
+    "lucide": "0.468.0",
+    "pdfjs-dist": "4.10.38"
+  }
+}
