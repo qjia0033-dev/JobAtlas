@@ -14,122 +14,8 @@ import { emptyInterview } from './core/library.js'
 import { redact } from './core/redact.js'
 import { questions } from './questions.js'
 
-const fact = (id, title, subtitle, ...bullets) => ({ id, title, subtitle, bullets })
-export const cv = {
-  versionId: 'campus-v1',
-  versionName: '林夏 · 数据分析版',
-  facts: [
-    fact('school', '信息管理与信息系统', '南湖大学 · 本科', '预计 2027 年毕业，修读统计学和数据库课程。'),
-    fact(
-      'funnel',
-      '校园活动报名页优化',
-      '产品分析 · 项目负责人',
-      '用 SQL 按设备拆分报名漏斗，定位到手机端上传附件时流失。',
-      '邀请 5 位同学试填，建议报名后再补交材料。',
-      '改版前后手机端报名完成率分别为 62% 和 76%，未做随机对照实验。',
-    ),
-    fact(
-      'store',
-      '门店经营周报',
-      '零售运营实习生',
-      '用 Python 清洗订单，统一 12 家门店的退款口径。',
-      '用 Power BI 制作经营看板，每周向运营团队讲解异常。',
-    ),
-    fact(
-      'research',
-      '社团活动调研',
-      '校园实践 · 小组成员',
-      '访谈 8 位社团负责人，整理报名流程中的共性问题，参与制作原型。',
-    ),
-  ],
-}
-const row = (company, position, city, industry, needs, scores) => ({
-  company,
-  position,
-  city,
-  cities: [city],
-  industry,
-  kind: 'pos',
-  type: '校招',
-  needs,
-  scores,
-  jdText: needs.map((x) => x[0]).join('\n'),
-})
-export const jobs = [
-  row(
-    '澄海科技',
-    '数据分析师',
-    '上海',
-    '互联网',
-    [
-      ['使用 SQL 拆解用户转化漏斗', 'funnel', 0, 'met'],
-      ['用可视化看板跟踪业务指标', 'store', 1, 'met'],
-      ['设计 A/B 实验并评估改版效果', 'funnel', 2, 'partial', 'data-solve'],
-      ['有用户留存分析经验优先', null, 0, 'gap'],
-    ],
-    [85, 75, 90],
-  ),
-  row(
-    '青禾网络',
-    '产品经理',
-    '杭州',
-    '互联网',
-    [
-      ['独立完成用户访谈和需求分析', 'research', 0, 'partial', 'team-role'],
-      ['依据数据推动体验优化', 'funnel', 1, 'met'],
-      ['主导跨部门需求评审', null, 0, 'gap'],
-    ],
-    [75, 70, 90],
-  ),
-  row(
-    '方格智能',
-    'AI 解决方案工程师',
-    '深圳',
-    '人工智能',
-    [
-      ['梳理业务流程与客户需求', 'research', 0, 'partial', 'feature-priority'],
-      ['使用 Python 清洗业务数据', 'store', 0, 'met'],
-      ['有大模型生产部署经验', null, 0, 'gap'],
-    ],
-    [66, 55, 90],
-  ),
-  row(
-    '云屿零售',
-    '商业分析师',
-    '上海',
-    '快消零售',
-    [
-      ['统一经营指标口径', 'store', 0, 'met'],
-      ['向业务团队讲解数据', 'store', 1, 'met'],
-      ['制定渠道定价策略', null, 0, 'gap'],
-    ],
-    [82, 81, 90],
-  ),
-  row(
-    '星屿设计',
-    '用户研究员',
-    '杭州',
-    '互联网',
-    [
-      ['独立设计访谈提纲', 'research', 0, 'partial', 'team-role'],
-      ['观察产品使用过程', 'funnel', 1, 'met'],
-      ['有问卷抽样经验优先', null, 0, 'gap'],
-    ],
-    [71, 64, 90],
-  ),
-  row(
-    '萤石云图',
-    '数据产品经理',
-    '北京',
-    '互联网',
-    [
-      ['定义指标口径', 'store', 0, 'met'],
-      ['独立搭建经营看板', 'store', 1, 'met'],
-      ['平台权限管理经验', null, 0, 'gap'],
-    ],
-    [78, 73, 90],
-  ),
-]
+import { cv, jobs } from './demo-case.js'
+export { cv, jobs }
 export function source(job) {
   const r = resumeSource(job, null)
   if (job.task.submitted && r.kind !== 'submitted') throw Error('投递时的简历缺失，已停止。')
@@ -266,18 +152,23 @@ export function context(job, q, history = []) {
 }
 export const demoQuestion = questions.find((q) => q.id === 'data-solve')
 export function replay(job) {
-  if (getFixture(job) !== jobs[0]) throw Error('该示例仅适用于澄海科技的数据分析师和林夏的数据分析版简历。')
+  if (getFixture(job) !== jobs[0]) throw Error('该示例仅适用于栖光展陈的现场交付工程师和沈砚秋的现场交付版简历。')
   const ctx = context(job, demoQuestion)
   const answer =
-    '我用 SQL 拆分了报名漏斗，发现手机端上传附件时流失最多。我建议把上传移到报名后，完成率从 62% 升到 76%。通过 A/B 实验证明了这个改动有效。'
+    '我用便携温湿度计与柜内探头做同点比对，发现三处湿度读数偏移。后来我把告警系统上线到了全馆 26 个展厅。'
   const reference = validateTrainingReference(
     {
       answer:
-        '我用 SQL 拆分报名漏斗，发现手机端流失集中在附件上传。我邀请 5 位同学试填，建议延后补交。改版前后完成率分别为 62% 和 76%，没有做随机对照。',
+        '我在青铜厅用便携温湿度计和柜内探头做同点比对，发现三处湿度读数偏移。我还对照两周告警日志、开柜记录和空调启停时间逐条复核。交付范围是 12 座展柜的试点，未在全馆 26 个展厅上线。',
       points: [
-        { id: 'p1', text: '按设备拆分漏斗', factId: 'funnel', quote: '用 SQL 按设备拆分报名漏斗' },
-        { id: 'p2', text: '邀请同学试填验证问题', factId: 'funnel', quote: '邀请 5 位同学试填' },
-        { id: 'p3', text: '说明前后对比的局限', factId: 'funnel', quote: '未做随机对照实验' },
+        { id: 'p1', text: '同点比对', factId: 'funnel', quote: '用便携温湿度计与柜内探头做同点比对' },
+        {
+          id: 'p2',
+          text: '说明如何复核告警',
+          factId: 'funnel',
+          quote: '对照两周告警日志、开柜记录和空调启停时间',
+        },
+        { id: 'p3', text: '说明交付范围', factId: 'funnel', quote: '未在全馆 26 个展厅上线' },
       ],
     },
     ctx,
@@ -285,19 +176,19 @@ export function replay(job) {
   const result = validateTrainingCoach(
     {
       score: 72,
-      good: [{ text: '用数据定位到了具体步骤。', evidence: '发现手机端上传附件时流失最多' }],
-      missing: [{ pointId: 'p2', reason: '讲讲如何验证上传流程确实造成了阻力。' }],
+      good: [{ text: '说清了测量方法和异常点。', evidence: '发现三处湿度读数偏移' }],
+      missing: [{ pointId: 'p2', reason: '交代你如何复核每条告警。' }],
       corrections: [
         {
-          quote: '通过 A/B 实验证明了这个改动有效。',
+          quote: '后来我把告警系统上线到了全馆 26 个展厅。',
           kind: 'conflict',
-          reason: '前后对比无法单独证明因果。建议保留数字，说明比较方式。',
+          reason: '简历记录的是青铜厅 12 座展柜的试点。需要把试点范围说清楚。',
           factId: 'funnel',
-          sourceQuote: '未做随机对照实验',
+          sourceQuote: '未在全馆 26 个展厅上线',
         },
       ],
       rewrite: reference.answer,
-      followUp: '如果要验证因果关系，你会怎样划分实验组和对照组？',
+      followUp: '从青铜厅扩到全馆，哪些现场条件要重新测量？',
     },
     { context: ctx, reference, answer },
   )

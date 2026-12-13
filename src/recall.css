@@ -1,0 +1,180 @@
+.memory {
+  padding: 17px 0 22px;
+  border-top: 1px solid var(--line);
+}
+.memory h2 {
+  font-size: 18px;
+}
+.memory h3 {
+  font-size: 16px;
+  margin: 10px 0 6px;
+}
+.memory > p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.memoryMap {
+  position: relative;
+  height: 290px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 12px;
+  isolation: isolate;
+  background: var(--side);
+  padding: 0 2.5%;
+}
+.memoryMap svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.memoryMap path {
+  stroke: var(--control);
+  stroke-width: 1.4;
+  fill: none;
+}
+.memoryMap .dim {
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+.memTopics,
+.memCues {
+  display: flex;
+  width: 28%;
+  flex-direction: column;
+  gap: 26px;
+  align-items: stretch;
+}
+.memoryMap button {
+  height: 64px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  gap: 1px;
+}
+.memoryMap button:hover {
+  border-color: var(--accent);
+}
+.memTopics [aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--onBrand);
+  border-color: var(--brand);
+}
+.memCues button {
+  font-weight: 550;
+}
+.memHub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  font-size: 13px;
+  background: var(--side);
+  padding: 7px 12px;
+}
+.memHub span {
+  display: block;
+  margin: 0 auto 10px;
+  background: #25765f;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px var(--side),
+    0 0 0 5px #25765f;
+}
+#recallAnswer {
+  border: 0;
+  padding-bottom: 5px;
+}
+#recallAnswer summary {
+  width: fit-content;
+  font-weight: 550;
+  gap: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@container (max-width:545px) {
+  .memoryMap {
+    height: 340px;
+  }
+  .memTopics,
+  .memCues {
+    width: 35%;
+    gap: 9px;
+  }
+  .memoryMap button {
+    height: 96px;
+    font-size: 12px;
+    padding: 4px;
+    overflow: auto;
+  }
+  .memHub {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .memHub span {
+    width: 20px;
+    height: 20px;
+  }
+  .memStatus .row {
+    gap: 6px;
+  }
+}
+
+.recallIndex {
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+  padding-top: 20px;
+}
+.recallIndex h2 {
+  font-size: 16px;
+}
+.recallIndex input {
+  width: 100%;
+  font-size: 14px;
+  margin: 14px 0 8px;
+}
+.recallIndex button:not([hidden]) {
+  width: 100%;
+  text-align: left;
+  padding: 14px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 8px;
+  font-size: 14px;
+  border-radius: 5px;
+  margin-block: 2px;
+}
+.recallIndex button[aria-current='true'],
+.recallIndex button:hover {
+  background: var(--side);
+}
+.recallIndex button span {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.recallIndex button[aria-current='true'] span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.recallIndex button div {
+  grid-column: 1/-1;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.recallIndex button[hidden] {
+  display: none;
+}

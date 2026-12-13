@@ -5,6 +5,7 @@ const kinds = {
   experience: '简历经历',
   probe: '原文追问',
   question: '练习题',
+  roleQuestion: '岗位专题',
   gap: '待澄清',
   note: '本人确认',
   answer: '我的回答',
@@ -24,7 +25,7 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     trail = [],
     overview = false,
     overviewEdges = []
-  const label = (node) => (node.type === 'probe' ? node.probe.anchor : node.title)
+  const label = (node) => (node.drill ? node.drill.label : node.type === 'probe' ? node.probe.anchor : node.title)
   const byId = (id) => graph.nodes.get(id)
   const related = () => graph.neighbors(selected)
   const $ = (s) => document.querySelector(s)
@@ -44,29 +45,23 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     const limit = 4
     const chunk = rows.slice(page * limit, (page + 1) * limit)
     const sources = new Map(),
-      targets = new Map()
-    const paths = []
+      topics = [],
+      paths = []
     for (const { node, link } of chunk) {
       paths.push(link)
-      for (const branch of graph.neighbors(node.id)) {
-        if (branch.node.type !== 'experience') continue
-        sources.set(branch.node.id, branch.node)
-        paths.push(branch.link)
+      const topic = graph.neighbors(node.id).find((x) => x.node.type === 'roleQuestion')
+      if (!topic) throw Error('岗位要求没有对应的练习题。')
+      topics.push(topic.node)
+      paths.push(topic.link)
+      for (const fact of graph.neighbors(topic.node.id)) {
+        if (fact.node.type !== 'experience') continue
+        sources.set(fact.node.id, fact.node)
+        paths.push(fact.link)
       }
     }
-    for (const source of sources.values()) {
-      const neighbors = graph.neighbors(source.id)
-      const choice =
-        neighbors.find((row) => row.link.label === '本人关联') ||
-        neighbors.find((row) => row.node.type === 'probe') ||
-        neighbors.find((row) => row.node.type === 'question')
-      if (!choice) continue
-      targets.set(choice.node.id, choice.node)
-      paths.push(choice.link)
-    }
-    const columns = [[byId('role')], chunk.map((row) => row.node), [...sources.values()], [...targets.values()]]
+    const columns = [[byId('role')], chunk.map((x) => x.node), topics, [...sources.values()]]
     const points = new Map()
-    const legend = ['应聘岗位', '岗位要求', '简历经历', '关联练习']
+    const legend = ['应聘岗位', '岗位要求', '专属面试题', '简历依据']
     const headers = columns
       .map((column, index) => {
         const x = [10, 35, 62, 88][index]
@@ -83,7 +78,7 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     })
     const buttons = [...points.values()].map(
       ({ node, x, y }) =>
-        `<button type="button" class="point ${node.type === 'job' ? 'center' : ''}" style="left:${x}%;top:${y}%" data-kind="${node.type}" data-act="map:${node.id}" title="${e(node.title)}"><span class="orb"></span><span class="nodeLabel"><b>${e(short(label(node), 20))}</b>${node.need && !node.need.sourceIds.length ? '<small>待补充</small>' : ''}</span></button>`,
+        `<button type="button" class="point ${node.type === 'job' ? 'center' : ''}" style="left:${x}%;top:${y}%" data-kind="${node.type}" data-act="map:${node.id}" title="${e(node.title)}"><span class="orb"></span><span class="nodeLabel"><b>${e(short(label(node), 20))}</b>${node.need && !node.need.sourceIds.length ? '<small>待补充</small>' : node.drill && node.answer ? '<small>已练习</small>' : ''}</span></button>`,
     )
     return `<div class="overview"><div class="network"><svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">${lines.join('')}</svg>${headers}${buttons.join('')}<div class="mapFoot"><span>虚线表示待核对</span>${rows.length > limit ? btn('nextNetwork', '下一组要求 ' + (page + 1) + ' / ' + Math.ceil(rows.length / limit), 'text') : ''}</div></div></div>`
   }
@@ -145,7 +140,7 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     $('[data-act="mapBack"]').disabled = trail.length === 0
     const box = $('#graphInspector')
     box.innerHTML = `<div class="inspectorHead" data-kind="${focus.type}"><small>${kinds[focus.type]}</small><h2>${e(focus.title)}</h2></div>
-  ${focus.body ? `<p class="pre">${e(focus.body)}</p>` : ''}
+  ${focus.body ? `<p class="pre">${focus.drill ? '<small>追问　</small>' : ''}${e(focus.body)}</p>` : ''}
   ${focus.need ? `<p class="quote">${e(focus.need.note)}</p>` : ''}
   ${focus.answer ? `<p class="quote"><small>我的作答</small>${e(focus.answer)}</p>` : ''}
   <div class="actions">${controls(focus)}</div>
@@ -153,19 +148,32 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     if (box.parentElement.id === 'analysis') $('#assistantConversation').scrollTop = 0
   }
   function controls(node) {
+    if (node.drill)
+      return (
+        btn('roleTrain:' + node.id, node.answer ? '再练一次' : '回答这道题', 'primary') +
+        (node.answer
+          ? btn('reviewQuestion:' + node.savedKey, '查看记忆图谱', 'text')
+          : btn('map:r' + node.index, '查看要求', 'text'))
+      )
+    if (node.type === 'job')
+      return btn('roleTrain:d0', '练第一题', 'primary') + btn('detail', '查看岗位要求', 'text')
     if (node.type === 'experience')
       return btn('newProbe', '从原文出题', 'primary') + btn('pinQuestion', '关联练习题', 'outline')
     if (node.type === 'probe')
       return (
         btn('answerProbe', node.answer ? '修改作答' : '练这道追问', 'primary') +
-        btn('map:' + node.fid, '回看原文', 'text')
+        (node.answer ? btn('nav:records', '查看记忆图谱', 'text') : btn('map:' + node.fid, '回看原文', 'text'))
       )
     if (node.q)
       return (
         btn('train:' + node.q.id, '开始练习', 'primary', 'Play') +
         btn('editAnswer:' + node.q.id, '我的答案', 'outline')
       )
-    if (node.need) return btn('requirement:' + node.index, '核对岗位要求', 'outline')
+    if (node.need)
+      return (
+        btn('roleTrain:d' + node.index, '练习本题', 'primary') +
+        btn('requirement:' + node.index, '核对岗位要求', 'outline')
+      )
     if (node.gap) return btn('clarify', '核对资料', 'outline')
     if (node.type === 'story') return btn('tab:stories', '管理故事', 'outline')
     if (node.type === 'answer') return btn('nav:records', '查看记录', 'outline')
@@ -180,6 +188,8 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     page = 0
     $('#mapHits').hidden = true
     draw()
+    if (byId(id).drill && $('#graphInspector').parentElement.id === 'graphRoot')
+      $('#graphInspector').scrollIntoView({ block: 'nearest' })
   }
   function search(query) {
     const hits = graph.search(query.trim())

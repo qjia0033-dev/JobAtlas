@@ -2,59 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Qian Jiang · RoleTrace</title>
+  <title>Qian Jiang · JobAtlas</title>
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
   <section class="page">
     <header><b>Qian Jiang</b><span>Independent project</span></header>
-    <h1>RoleTrace <span>Job application workspace</span></h1>
-    <p class="byline">I designed the workflow and interface, built the workspace, and tested the retrieval system.</p>
-    <p class="lead">After several revisions, which résumé did the employer receive? I built RoleTrace so applicants can open a job and review its requirements alongside the résumé they sent.</p>
+    <h1>JobAtlas <span>Interview preparation by role</span></h1>
+    <p class="byline">I designed the workflow and interface, built the browser app and wrote the tests.</p>
+    <p class="lead">“Does a pilot on 12 display cases in the Bronze Gallery justify signing off on all 26 galleries?” I linked the job requirements, practice questions and submitted résumé in one map so applicants could check the scope of their work.</p>
 
     <figure class="workspace">
-      <img src="images/evidence.png" alt="RoleTrace linking job requirements to the original résumé">
-      <figcaption>Workspace screenshot with fictional records and preset component scores.</figcaption>
+      <img src="images/network.png" alt="JobAtlas map linking requirements, résumé entries and practice questions">
+      <figcaption>Fictional case. Shen Yanqiu applied to Qiguang Exhibitions as a museum field engineer. Only the Bronze Gallery went live.</figcaption>
     </figure>
 
     <div class="decisions">
       <article>
-        <h2>Checking the source</h2>
-        <p>I put requirements beside the résumé. Each numbered note points to the original wording so the applicant can review one edit at a time.</p>
+        <h2>Preserve the submitted résumé</h2>
+        <p>I built in-browser parsing for PDF, DOCX and TXT files. When an applicant records a submission, JobAtlas saves a copy that later edits leave intact.</p>
       </article>
       <article>
-        <h2>Keeping the submitted version</h2>
-        <p>When a user records a submission, my code saves a separate copy. Editing a résumé for another role leaves that copy intact.</p>
+        <h2>Practice each requirement</h2>
+        <p>I wrote custom questions for six sample roles. Users can enter any job title. Each line of the description gets a question and a follow-up based on its wording and review status.</p>
       </article>
     </div>
-    <footer><span>RoleTrace</span><span>01 / 02</span></footer>
+    <footer><a href="https://jobatlas-jq.furryarch128.chatgpt.site" style="color:inherit">JobAtlas project page</a><span>01 / 02</span></footer>
   </section>
 
   <section class="page">
-    <header><b>Qian Jiang</b><span>Retrieval evaluation</span></header>
-    <h1>Who decides what counts as evidence?</h1>
-    <p class="lead">One role called for coding a search page. The search engine returned a Figma prototype. Both mentioned a search page, but the prototype gave no evidence of frontend development.</p>
+    <header><b>Qian Jiang</b><span>Retrieval testing</span></header>
+    <h1>What counts as evidence?</h1>
+    <p class="lead">In a separate test, one job required coding a search page. My search ranked a Figma prototype first. Both mentioned a search page, yet the prototype showed only design work.</p>
 
     <div class="study">
       <figure>
-        <img src="images/evaluation.png" alt="Local evaluation showing a prototype returned for a coding requirement">
+        <img src="images/evaluation.png" alt="Local retrieval test showing a design prototype suggested for a coding requirement">
       </figure>
       <div class="results">
         <h2>How I tested retrieval</h2>
-        <p>I labeled 32 job requirements across four fictional Chinese résumés, then ran the same BM25 search used in RoleTrace.</p>
+        <p>I labeled 32 job requirements across four fictional Chinese résumés, then ran the same BM25 search used in JobAtlas.</p>
         <p class="ratio"><b>16</b> / 24</p>
-        <p>Of 24 requirements with supporting evidence, 16 returned the right passage first.</p>
+        <p>Of 24 requirements with evidence, 16 returned the right passage first.</p>
         <dl>
           <div><dt>Direct terms</dt><dd>12 / 12</dd></div>
           <div><dt>Paraphrased requirements</dt><dd>4 / 12</dd></div>
         </dl>
-        <p>Of the eight requirements with no supporting evidence, four still returned a suggested passage.</p>
+        <p>Of the eight requirements without evidence, four still returned a candidate passage.</p>
       </div>
     </div>
 
     <article class="conclusion">
-      <h2>I left the final decision to the applicant</h2>
-      <p>Users can confirm a passage, choose another one or flag a gap. In this test, the workspace kept all 32 requirements open for review.</p>
+      <h2>Let applicants verify the scope</h2>
+      <p>I used dashed lines for links that need review. In the museum example, searching for 探头 (probe) leads to the sensor comparison. Applicants can check the pilot's scope, select another passage or flag a gap.</p>
     </article>
     <footer><span>Reproduce with　<code>node eval/run.js</code></span><span>02 / 02</span></footer>
   </section>

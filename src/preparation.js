@@ -1,3 +1,4 @@
+import { roleQuestion } from './core/role-questions.js'
 import { matches, preparation, source, getFixture } from './workspace.js'
 import { jdText } from './core/task.js'
 import { expandRelationships, validateRelationshipGraph } from './core/relationships.js'
@@ -10,9 +11,9 @@ import { questions } from './questions.js'
 
 // Literal selections in the fictional fixture. Imported resumes have no preselected passage.
 const samples = {
-  funnel: { kind: '数字', line: 2, anchor: '62% 和 76%' },
-  store: { kind: '职责', line: 0, anchor: '统一 12 家门店的退款口径' },
-  research: { kind: '项目', line: 0, anchor: '参与制作原型' },
+  funnel: { kind: '数字', line: 2, anchor: '12 座展柜' },
+  store: { kind: '职责', line: 0, anchor: '断电演练' },
+  research: { kind: '项目', line: 0, anchor: '参与恒温库搬迁' },
 }
 const prompts = {
   职责: '你具体承担了哪些工作？',
@@ -101,6 +102,7 @@ export function preparationGraph(job, sessions = []) {
       edge(fid, pid, '原文追问', probe.quote)
     }
   }
+  const currentSessions = sessions.filter((x) => x.job === job.id && x.version === resume.versionId)
   const reqs = fit.requirements.map((need, i) => {
     const id = node('r' + i, 'requirement', need.text, '', { need, index: i })
     edge(role, id, '岗位要求', need.text)
@@ -109,6 +111,26 @@ export function preparationGraph(job, sessions = []) {
       const label = { pending: '待核对', met: '已匹配', partial: '部分匹配' }[need.status]
       edge(id, fid, label, need.note, need.status === 'met' ? 'asserted' : 'unknown')
     }
+    const drill = roleQuestion(fixture ?? job, need, i, resume)
+    const last = currentSessions.find((x) => x.roleKey === drill.key)
+    const questionId = node('d' + i, 'roleQuestion', drill.text, drill.followUp, {
+      drill,
+      index: i,
+      requirement: need.text,
+      hints:
+        fixture?.roleQuestions[i].cues ?? [drill.label, job.position].filter((s) => Array.from(s).length <= 24),
+      savedKey: last?.key,
+      answer: last ? [last.answer, last.history[0]?.answer].filter(Boolean).join('\n') : '',
+    })
+    edge(id, questionId, '岗位专题', need.text)
+    if (fid)
+      edge(
+        questionId,
+        fid,
+        need.status === 'met' ? '简历依据' : need.status === 'partial' ? '部分匹配' : '待核对',
+        need.note,
+        need.status === 'met' ? 'asserted' : 'unknown',
+      )
     return id
   })
   const used = new Set(fit.requirements.flatMap((x) => x.sourceIds))
@@ -157,7 +179,7 @@ export function preparationGraph(job, sessions = []) {
       edge(factIds.get(from), id, info ? '本人确认' : '待澄清', gap.quote, info ? 'asserted' : 'unknown')
   }
   // Exercises and saved answers are separate from the resume corpus. Never rank them as personal evidence.
-  const attempts = sessions.filter((x) => x.job === job.id && x.version === resume.versionId)
+  const attempts = currentSessions.filter((x) => !x.roleKey)
   const ids = new Set([
     ...attempts.filter((x) => !x.probe).map((x) => x.qid),
     ...Object.keys(prep.library.answers),

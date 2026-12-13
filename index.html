@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="江倩独立设计与开发的求职工作区。按岗位核对简历原文，保留每次投递的版本。含离线试用和检索实测。"
+      content="江倩独立设计与开发的岗位题图。用博物馆交付案例试练，或贴入自己的职位描述，让每条要求对应一道题。"
     />
-    <title>江倩 · RoleTrace 求职工作区</title>
+    <title>江倩 · JobAtlas 岗位题图</title>
     <style>
       * {
         box-sizing: border-box;
@@ -421,6 +421,66 @@
           font-size: 13px;
         }
       }
+      .engineering {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 4%;
+        border-top: 1px solid var(--hair);
+        padding: 30px 0 52px;
+      }
+      .engineering h2 {
+        grid-column: 1/-1;
+        font-size: 23px;
+      }
+      .engineering h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .engineering p {
+        font-size: 16px;
+        color: #474743;
+      }
+      #demo .bar {
+        padding: 6px 3%;
+        background: #f7f7f5;
+        font-size: 14px;
+      }
+      #demo strong span {
+        font-weight: 400;
+        color: #50504d;
+        margin-left: 9px;
+      }
+      #demo .try {
+        font-size: 14px;
+        color: #53534f;
+      }
+      #demo .bar button {
+        border-bottom: 1px solid currentColor;
+        padding: 2px 0;
+      }
+      @media (max-width: 800px) {
+        #demo .try {
+          display: none;
+        }
+        .engineering {
+          display: block;
+          padding: 14px 0 25px;
+        }
+        .engineering div {
+          margin: 20px 0;
+        }
+        .controls button {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 370px) {
+        .controls {
+          gap: 2px;
+        }
+        .controls button {
+          font-size: 12px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -428,21 +488,21 @@
       <header>
         <div class="identity"><strong>江倩</strong><span>FDE 作品集</span></div>
         <nav aria-label="项目资料">
-          <a href="docs/RoleTrace.pdf" download="RoleTrace.pdf">案例 PDF ↓</a>
-          <a href="docs/RoleTrace.pptx" download="RoleTrace.pptx">PPT ↓</a>
-          <a data-repository href="https://github.com/qjia0033-dev/RoleTrace" target="_blank" rel="noopener"
-            >GitHub ↗</a
+          <a href="docs/JobAtlas.pdf" download="JobAtlas.pdf">案例 PDF</a>
+          <a href="docs/JobAtlas.pptx" download="JobAtlas.pptx">PPT</a>
+          <a data-repository href="https://github.com/qjia0033-dev/JobAtlas" target="_blank" rel="noopener"
+            >GitHub</a
           >
         </nav>
       </header>
       <main>
         <section class="intro" aria-labelledby="name">
-          <h1 id="name">RoleTrace</h1>
-          <h2>求职工作区</h2>
-          <p class="summary">核对简历，按岗位准备面试。</p>
-          <button class="start" aria-haspopup="dialog">试用工作区 <span aria-hidden="true">↗</span></button>
+          <h1 id="name">JobAtlas</h1>
+          <h2>岗位题图</h2>
+          <p class="summary">一条岗位要求，一道面试题。练完后用记忆点回想你的回答。</p>
+          <button class="start" aria-haspopup="dialog">返回工作区</button>
           <div class="meta">
-            <p><span>独立完成</span>产品设计、UI/UX、开发与测试</p>
+            <p><span>独立完成</span>产品设计、交互、开发与测试</p>
             <p><span>技术实现</span>JavaScript、BM25、图检索</p>
           </div>
         </section>
@@ -455,31 +515,45 @@
             <button role="tab" id="copy" aria-selected="false" aria-controls="copy-panel" tabindex="-1">
               投递版本
             </button>
+            <button role="tab" id="recall" aria-selected="false" aria-controls="recall-panel" tabindex="-1">
+              记忆图谱
+            </button>
             <button role="tab" id="check" aria-selected="false" aria-controls="check-panel" tabindex="-1">
               检索评估
             </button>
           </div>
           <figure role="tabpanel" id="graph-panel" aria-labelledby="graph">
             <button class="picture" aria-label="放大准备图谱">
-              <img alt="数据分析师的岗位要求、简历经历和关联追问，虚线表示待核对" src="docs/images/network.png" />
+              <img
+                alt="博物馆现场交付工程师的岗位要求、练习和简历经历，虚线表示待核对"
+                src="docs/images/network.png"
+              />
             </button>
-            <figcaption>我把岗位要求、简历和练习题连成一张图。试用时搜 SQL，点连线就能核对出处。</figcaption>
+            <figcaption>我按岗位拆解要求，把每道题和原文连起来。换一个岗位，题目和追问也随之改变。</figcaption>
           </figure>
           <figure role="tabpanel" id="source-panel" aria-labelledby="source" hidden>
             <button class="picture" aria-label="放大原文核对截图">
-              <img alt="第 3 条岗位要求与简历中未做随机对照实验的原句" src="docs/images/evidence.png" />
+              <img alt="现场交付的范围只到青铜厅 12 座展柜" src="docs/images/evidence.png" />
             </button>
-            <figcaption>我用编号连接岗位要求和简历原句。第 3 条有前后对比，却没做随机对照。</figcaption>
+            <figcaption>“12 座展柜试点”能写成“全馆上线”吗？我让每条修改建议都能回到原句。</figcaption>
           </figure>
 
           <figure role="tabpanel" id="copy-panel" aria-labelledby="copy" hidden>
             <button class="picture fit" aria-label="放大投递版本截图">
               <img
-                alt="四份申请使用各自保留的版本，澄海科技对应单独修改的简历"
+                alt="四份申请使用各自保留的版本，栖光展陈对应单独修改的简历"
                 src="docs/images/submissions.png"
               />
             </button>
             <figcaption>我为每次投递保存独立副本。简历再改，面试练习仍能读到当时的版本。</figcaption>
+          </figure>
+          <figure role="tabpanel" id="recall-panel" aria-labelledby="recall" hidden>
+            <button class="picture" aria-label="放大记忆图谱">
+              <img alt="练过的题关联个人记忆点，展开后核对上次回答" src="docs/images/recall.png" />
+            </button>
+            <figcaption>
+              我把同一道题的多次作答归在一起。先凭记忆点回想，再对照回答，自己标记下次复习的时间。
+            </figcaption>
           </figure>
           <figure role="tabpanel" id="check-panel" aria-labelledby="check" hidden>
             <button class="picture fit" aria-label="放大检索评估截图">
@@ -489,14 +563,35 @@
           </figure>
         </section>
       </main>
+      <section class="engineering" aria-label="独立开发内容">
+        <h2>我做了什么</h2>
+        <div>
+          <h3>产品与交互</h3>
+          <p>我把投递、练习、复习按岗位串起来。求职者能沿着一道题找回投递时的简历，也能从原句反查追问。</p>
+        </div>
+        <div>
+          <h3>检索与题图</h3>
+          <p>
+            我在浏览器里解析 PDF、DOCX 和 TXT，用 BM25
+            检索候选原文，再通过带出处的连线展示关联。待核对的内容用虚线标出。
+          </p>
+        </div>
+        <div>
+          <h3>验证与交付</h3>
+          <p>
+            我用 32 条标注样本测检索，用 Playwright
+            验证跨岗位隔离。六个虚构岗位各有四组定制题。自填岗位按要求和核对状态生成练习。
+          </p>
+        </div>
+      </section>
       <footer>
-        <span>内置虚构案例，无需上传简历。</span
+        <span>支持自填岗位。示例内容虚构，练习和简历只保存在当前浏览器。</span
         ><a
           data-repository
-          href="https://github.com/qjia0033-dev/RoleTrace/blob/main/ENGINEERING.md"
+          href="https://github.com/qjia0033-dev/JobAtlas/blob/main/ENGINEERING.md"
           target="_blank"
           rel="noopener"
-          >查看工程实测 ↗</a
+          >查看工程实测</a
         >
       </footer>
     </div>
@@ -506,9 +601,11 @@
     </dialog>
     <dialog id="demo" aria-label="试用工作区">
       <div class="bar">
-        <button type="button" data-close>← 返回作品页</button><span>资料只保存在此浏览器</span>
+        <strong>江倩 <span>独立设计与开发</span></strong
+        ><span class="try">选择示例岗位，或粘贴自己的岗位描述</span>
+        <button type="button" data-close>项目介绍与实现</button>
       </div>
-      <iframe name="roletrace-preparation" title="RoleTrace 求职工作区"></iframe>
+      <iframe title="JobAtlas 求职工作区"></iframe>
     </dialog>
     <template id="payload"></template>
     <script>
@@ -565,11 +662,22 @@
       document.querySelector('.start').onclick = () => {
         demo.showModal()
         if (frame.hasAttribute('src') || frame.hasAttribute('srcdoc')) return
+        const memory = location.hash === '#memory'
         const encoded = document.querySelector('#payload').content.textContent.trim()
         if (encoded)
           frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)))
-        else frame.src = 'demo/RoleTrace.html#preparation'
+        else frame.src = 'demo/JobAtlas.html' + (memory ? '#memory' : '#preparation')
       }
+      if (location.hash !== '#case') document.querySelector('.start').click()
+      else document.querySelector('.start').textContent = '打开工作区'
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#case') demo.close()
+        else if (location.hash === '#memory' || !location.hash) {
+          if (frame.hasAttribute('src'))
+            frame.src = 'demo/JobAtlas.html' + (location.hash === '#memory' ? '#memory' : '#preparation')
+          if (!demo.open) document.querySelector('.start').click()
+        }
+      })
     </script>
   </body>
 </html>

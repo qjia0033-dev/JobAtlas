@@ -2,59 +2,59 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>江倩 · RoleTrace 求职工作区</title>
+  <title>江倩 · JobAtlas 岗位题图</title>
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
   <section class="page">
     <header><b>江倩</b><span>独立项目</span></header>
-    <h1>RoleTrace <span>求职工作区</span></h1>
-    <p class="byline">我独立完成产品设计、UI/UX、开发与测试。</p>
-    <p class="lead">同一份简历改了几次，面试时该看哪一版？我让每个岗位保留自己的投递记录，求职者点开一份申请，就能查看当时的简历和对应的岗位要求。</p>
+    <h1>JobAtlas <span>岗位题图</span></h1>
+    <p class="byline">我独立完成岗位拆解、交互设计、客户端开发和测试。</p>
+    <p class="lead">「青铜厅 12 座展柜完成了试点，可以直接签收全馆 26 个展厅吗？」我把岗位要求、练习题和投递时的简历连在一张图里，让求职者能回到原文核对交付范围。</p>
 
     <figure class="workspace">
-      <img src="images/evidence.png" alt="RoleTrace 工作区中的岗位要求与简历原文">
-      <figcaption>工作区截图。示例简历与岗位均为虚构，评分使用预设的分项数据。</figcaption>
+      <img src="images/network.png" alt="JobAtlas 岗位全貌图，展示岗位要求、简历经历和关联练习">
+      <figcaption>虚构案例。沈砚秋应聘栖光展陈的博物馆现场交付工程师。展柜告警系统只在青铜厅试点，尚未全馆上线。</figcaption>
     </figure>
 
     <div class="decisions">
       <article>
-        <h2>核对时少切换页面</h2>
-        <p>我把岗位要求放在简历旁。点击批注编号，就能找到对应原句，逐条决定是否采纳修改。</p>
+        <h2>投递时保留一份简历</h2>
+        <p>我在浏览器端实现了 PDF、DOCX 和 TXT 解析。记录投递时，程序单独保存这份简历，之后为其他岗位改稿也能查回原文。</p>
       </article>
       <article>
-        <h2>投递后保留原版</h2>
-        <p>我让程序在记录投递时保存一份副本。之后为其他岗位改稿，也不会覆盖这家公司收到的版本。</p>
+        <h2>每条要求配一道题和追问</h2>
+        <p>我为 6 个示例岗位设计了定制题。用户也可以填写任意职位，程序按行拆开岗位要求，结合原文和核对状态出题。</p>
       </article>
     </div>
-    <footer><span>RoleTrace</span><span>01 / 02</span></footer>
+    <footer><a href="https://jobatlas-jq.furryarch128.chatgpt.site" style="color:inherit">JobAtlas 项目页</a><span>01 / 02</span></footer>
   </section>
 
   <section class="page">
-    <header><b>江倩</b><span>检索评估</span></header>
-    <h1>匹配结果由谁确认？</h1>
-    <p class="lead">岗位要求开发搜索页面，检索程序找到的却是 Figma 原型。两段文字都有「搜索页面」，但原型设计经历无法证明候选人写过前端代码。</p>
+    <header><b>江倩</b><span>检索与测试</span></header>
+    <h1>找到相同的词，能证明做过吗？</h1>
+    <p class="lead">岗位要求「负责搜索页面的前端开发」。排在检索结果第一位的经历是用 Figma 设计搜索页面原型。两者都有「搜索页面」，简历却没提到写过代码。</p>
 
     <div class="study">
       <figure>
-        <img src="images/evaluation.png" alt="本机检索评估中的错例与预先标注的依据">
+        <img src="images/evaluation.png" alt="本机检索评估，展示搜索页面原型被误选为前端开发依据的案例">
       </figure>
       <div class="results">
-        <h2>我怎样验证检索效果</h2>
-        <p>我为 4 份虚构简历标注了 32 条岗位要求，再用工作区的 BM25 检索程序逐条比对。</p>
+        <h2>我怎样测试检索</h2>
+        <p>我给 4 份虚构简历对应的 32 条岗位要求标注依据，再用工作区的 BM25 关键词检索逐条核对。</p>
         <p class="ratio"><b>16</b> / 24</p>
-        <p>在有依据的 24 条要求中，程序把正确经历排在首位的有 16 条。</p>
+        <p>有依据的 24 条要求中，正确经历排在首位的有 16 条。</p>
         <dl>
           <div><dt>直接使用原词</dt><dd>12 / 12</dd></div>
           <div><dt>换一种中文说法</dt><dd>4 / 12</dd></div>
         </dl>
-        <p>另有 8 条要求缺少依据，程序仍为其中 4 条返回了候选经历。</p>
+        <p>另有 8 条要求缺少依据，其中 4 条仍返回了候选经历。</p>
       </div>
     </div>
 
     <article class="conclusion">
-      <h2>我把确认权留给求职者</h2>
-      <p>程序先展示候选原文。求职者可以确认、另选一段经历，或标记「待补充」。这组测试中，程序没有自动确认任何一条要求。</p>
+      <h2>让求职者确认交付范围</h2>
+      <p>我用虚线标出待核对的关联。回到展柜案例，搜索「探头」能找到同点比对的原句。用户可以核对试点范围、另选依据，或把缺少证据的要求标为「待补充」。</p>
     </article>
     <footer><span>复测命令　<code>node eval/run.js</code></span><span>02 / 02</span></footer>
   </section>

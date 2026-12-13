@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
-const url = new URL('../demo/RoleTrace.html', import.meta.url).href
+const url = new URL('../demo/JobAtlas.html', import.meta.url).href
 const browser = await chromium.launch()
 let passed = 0
 let failed = 0
@@ -36,7 +36,7 @@ async function freeze(page) {
   await page.clock.pauseAt(new Date(Date.now() + 60000))
 }
 async function search(input) {
-  await input.fill('SQL')
+  await input.fill('探头')
   await input.press('Enter')
 }
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1, a + ' ≠ ' + b)
@@ -140,7 +140,7 @@ try {
     await page.waitForTimeout(250)
     assert.equal(await page.locator('.lookup').count(), 2)
     assert.equal(await page.evaluate(() => window.reveals.length), 0)
-    assert.match(await page.locator('.lookup .reply').last().innerText(), /SQL/i)
+    assert.match(await page.locator('.lookup .reply').last().innerText(), /同点比对/)
   })
   await rule(4, '数字等宽、要求展开与移动端换行', async (page) => {
     const score = page.locator('.scoreNumber:visible').first()
@@ -162,7 +162,7 @@ try {
     }
   })
   await rule(5, '按压反馈、提示时长与错误确认', async (page, input, send) => {
-    await input.fill('SQL')
+    await input.fill('探头')
     await send.hover()
     await page.mouse.down()
     await page.waitForTimeout(150)
@@ -194,7 +194,7 @@ try {
   await rule(6, '中文输入法与回车边界', async (page, input, send) => {
     const count = () => page.locator('.lookup').count()
     await freeze(page)
-    await input.fill('SQL')
+    await input.fill('探头')
     await input.dispatchEvent('compositionstart')
     await input.press('Enter')
     await input.evaluate((n) => n.form.requestSubmit())
@@ -206,10 +206,10 @@ try {
     await page.clock.runFor(1)
     await input.press('Enter')
     assert.equal(await count(), 1)
-    await input.fill('SQL')
+    await input.fill('探头')
     await input.dispatchEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true })
     await input.press('Shift+Enter')
-    assert.equal(await input.inputValue(), 'SQL\n')
+    assert.equal(await input.inputValue(), '探头\n')
     assert.equal(await count(), 1)
     await input.dispatchEvent('compositionend')
     await send.click()

@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { extname } from 'node:path'
 import { chromium } from 'playwright'
 
@@ -14,7 +14,7 @@ const formats = new Map([
   ['.pdf', 'application/pdf'],
   ['.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'],
 ])
-const downloads = ['docs/RoleTrace.pdf', 'docs/RoleTrace.pptx']
+const downloads = ['docs/JobAtlas.pdf', 'docs/JobAtlas.pptx']
 
 async function base64(path) {
   const bytes = await readFile(new URL(path, root))
@@ -24,7 +24,7 @@ async function base64(path) {
 
 const [html, payload] = await Promise.all([
   readFile(new URL('index.html', root), 'utf8'),
-  base64('demo/RoleTrace.html'),
+  base64('demo/JobAtlas.html'),
 ])
 
 // Parse the page without running its scripts or loading its resources.
@@ -54,6 +54,18 @@ try {
       return [path, 'data:' + type + ';base64,' + (await base64(path))]
     }),
   )
+  // Publish just the interviewer's demo and its referenced files. No source repository links.
+  const deployable = await doc.evaluate((document) => '<!doctype html>\n' + document.documentElement.outerHTML)
+  const site = new URL('dist/site/', root)
+  await mkdir(site, { recursive: true })
+  await Promise.all(
+    [...new Set([...images, ...downloads, 'demo/JobAtlas.html'])].map(async (file) => {
+      const dest = new URL(file, site)
+      await mkdir(new URL('.', dest), { recursive: true })
+      await copyFile(new URL(file, root), dest)
+    }),
+  )
+  await writeFile(new URL('index.html', site), deployable)
   const output = await doc.evaluate(
     (document, { assets, payload }) => {
       const data = new Map(assets)
@@ -72,7 +84,7 @@ try {
     { assets, payload },
   )
   await mkdir(new URL('dist/', root), { recursive: true })
-  await writeFile(new URL('dist/RoleTrace-Portfolio.html', root), output)
+  await writeFile(new URL('dist/JobAtlas-Portfolio.html', root), output)
 } finally {
   await browser.close()
 }

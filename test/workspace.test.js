@@ -9,6 +9,31 @@ import { setAnswer, rateCard, practiceQueue } from '../src/core/library.js'
 import { dimensionsOf } from '../src/core/interview-rubric.js'
 
 const first = () => W.initial().apps[0]
+test('the museum case uses the same source record for role matching, diagnosis and review', () => {
+  const job = first()
+  assert.equal(job.company, '栖光展陈')
+  assert.equal(job.position, '博物馆现场交付工程师')
+  const resume = W.source(job)
+  assert.equal(resume.versionName, '沈砚秋 · 现场交付版')
+  const trial = resume.facts.find((fact) => fact.id === 'funnel')
+  assert.equal(trial.title, '青铜厅展柜告警试点')
+  assert.ok(trial.bullets[0].includes('同点比对') && trial.bullets[0].includes('探头'))
+  const scope = '试点只覆盖青铜厅 12 座展柜，未在全馆 26 个展厅上线。'
+  assert.equal(trial.bullets[2], scope)
+  const need = W.matches(job).requirements[2]
+  assert.equal(need.note, scope)
+  assert.deepEqual(need.sourceIds, ['funnel'])
+  assert.equal(need.status, 'partial')
+  const edit = suggestions(job).find((row) => row.factId === trial.id && row.index === 2)
+  assert.equal(edit.original, scope)
+  assert.ok(edit.rewrite)
+  const { answer, result } = W.replay(job)
+  const [correction] = result.corrections
+  assert.equal(correction.kind, 'conflict')
+  assert.equal(correction.factId, trial.id)
+  assert.ok(answer.includes(correction.quote))
+  assert.ok(scope.includes(correction.sourceQuote))
+})
 test('weighted fit, must vs preferred and gate override', () => {
   const fit = W.matches(first())
   assert.equal(fit.summary.total, 82)
@@ -59,7 +84,11 @@ test('only selected wording changes, old source used for stale detection', () =>
   assert.equal(W.matches(j).summary, undefined)
 })
 test('personal job has real retrieval, separate evidence and no demo verdict', () => {
-  const j = W.addJob(W.initial(), { company: '南山区', position: '运营', jdText: 'SQL\n随访' }, W.cv)
+  const j = W.addJob(
+    W.initial(),
+    { company: '青墟展馆', position: '展陈助理', jdText: '探头同点比对\n编目' },
+    W.cv,
+  )
   const result = W.matches(j)
   assert.equal(result.summary, undefined)
   assert.deepEqual(result.requirements[0].sourceIds, ['funnel'])
@@ -90,7 +119,7 @@ test('source and answer citations must be literal', () => {
   const { answer, result, reference } = W.replay(j)
   const context = W.context(j, W.demoQuestion)
   assert.throws(() => validateTrainingCoach(result, { context, reference, answer: '短句' }))
-  result.corrections[0].sourceQuote = '做过双盲测试'
+  result.corrections[0].sourceQuote = '完成全馆所有展柜的上线'
   assert.throws(() => validateTrainingCoach(result, { context, reference, answer }))
   reference.points[0].factId = 'not-in-resume'
   assert.throws(() => validateTrainingReference(reference, context))

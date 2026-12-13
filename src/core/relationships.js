@@ -20,6 +20,7 @@ const entityTypes = new Set([
   'experience',
   'bank',
   'question',
+  'roleQuestion',
   'probe',
   'answer',
   'gap',
@@ -46,7 +47,8 @@ export function validateRelationshipGraph(value, chunks) {
     !shape(value, ['entities', 'relations']) ||
     !Array.isArray(value.entities) ||
     !Array.isArray(value.relations) ||
-    value.entities.length > 200 ||
+    // Up to 30 requirement-specific practice nodes in addition to the original graph.
+    value.entities.length > 230 ||
     value.relations.length > 400
   )
     fail('关系索引结构无效或超出容量')

@@ -1,35 +1,39 @@
-# RoleTrace · 求职工作区
+# JobAtlas · 岗位题图
 
-**江倩**　独立完成产品设计、UI/UX、开发与测试。
+**[打开工作区](https://jobatlas-jq.furryarch128.chatgpt.site/)**　·　[试试记忆图谱](https://jobatlas-jq.furryarch128.chatgpt.site/#memory)　·　[项目介绍](https://jobatlas-jq.furryarch128.chatgpt.site/#case)　·　[演示文稿](docs/JobAtlas.pptx)
 
-面试前，怎么找回投出的简历，知道该练什么？我把每份申请的岗位要求、简历原文和练习题连成了一张可检索的图。
+**江倩**　独立完成产品设计、UI/UX、开发与测试
 
-[下载工作区](https://github.com/qjia0033-dev/RoleTrace/raw/refs/heads/main/demo/RoleTrace.html)　·　[案例 PDF](docs/RoleTrace.pdf)　·　[演示文稿](docs/RoleTrace.pptx)　·　[English](docs/RoleTrace-en.pdf)　·　[技术实测](ENGINEERING.md)
+面试前，从岗位要求找到该练的题和投递时的简历。练完后，凭几个关键词回想自己怎么答。
 
-[![面试准备图谱，从岗位要求追到简历原文和练习题](docs/images/network.png)](docs/images/network.png)
+[![博物馆现场交付工程师的岗位要求、面试题和简历原文](docs/images/network.png)](https://jobatlas-jq.furryarch128.chatgpt.site/)
 
-下载后用 Chrome 或 Edge 打开，进入 **面试准备** 搜 `SQL`。点击经历或连线查看依据，也可以从原句出一道追问。内置虚构案例，无需上传简历。
+## 试一道题
 
-## 关键设计
+**青铜厅 12 座展柜完成了试点，可以直接签收全馆 26 个展厅吗？**
 
-| 问题 | 实现 |
+点图中的「试点验收范围」，回到简历原句核对。写下回答，展开追问，保存后打开「查看记忆图谱」。可以编辑记忆点、找到同样用过它的题，再按回忆情况安排复习。
+
+[![按岗位和简历版本隔离的记忆图谱](docs/images/recall.png)](https://jobatlas-jq.furryarch128.chatgpt.site/#memory)
+
+## 我做了什么
+
+| 设计问题 | 实现 |
 | --- | --- |
-| 为什么推荐这道题？ | 我按岗位和简历检索五组题。点[图谱连线](docs/images/graph.png)查看来源，用户可以自己[关联练习题](src/preparation.js)。 |
-| 做了前后对比，就能写成 A/B 实验吗？ | [编号联动](docs/images/evidence.png)让人能直接核对实验条件。[逐条改稿](docs/images/tailor.png)只保存勾选的修改。 |
-| 一份简历继续改，怎么保留投递记录？ | 每次投递都[保存独立副本](src/core/task.js)。后续练习读取原副本，缺失时明确报错。 |
-| 做过搜索页原型，能证明写过前端代码吗？ | [32 条检索实测](eval/README.md)中，8 条缺少依据的要求仍有 4 条返回候选。因此，检索只给出建议，由本人确认。 |
+| 为什么练这道题？ | [岗位题图](src/preparation.js)把每条要求连到问题、追问和简历依据。点连线可以检查原文。 |
+| 检索找错了怎么办？ | 我用 [32 条标注样本](eval/README.md)验证 BM25。8 条缺少依据的要求中，有 4 条仍返回候选，所以保留人工核对。 |
+| 面试时简历已经改了怎么办？ | [投递副本](src/core/task.js)单独保存。练习时读投递的那一版。 |
+| 练过很多遍，怎么复习？ | [记忆图谱](src/core/recall.js)将同题归在一起，保留每次作答。先看记忆点，展开回答后自评。 |
 
-[查看动图，从改稿到投递](docs/images/walkthrough.gif)　·　[从原文出题](docs/runbook.md#从准备图谱核对一次追问)
+六个虚构岗位各有四组专属题，打开即可试用。也可以自填其他职位，按岗位要求和核对结果生成练习。支持导入文字型 PDF、DOCX、TXT 或粘贴简历。简历和作答保存在本机浏览器，工作区不会向企业发送申请。
+
+[操作演示](docs/images/walkthrough.gif)　·　[项目 PDF](docs/JobAtlas.pdf)　·　[English](docs/JobAtlas-en.pdf)　·　[工程实测](ENGINEERING.md)　·　[系统架构](docs/architecture.md)　·　[操作手册](docs/runbook.md)
 
 ## 本地运行
 
-使用 Node.js 22.13 或更新版本。[下载完整项目](https://github.com/qjia0033-dev/RoleTrace/archive/refs/heads/main.zip) 后解压，打开 `index.html` 浏览作品页。
+可以下载 [单文件工作区](https://github.com/qjia0033-dev/JobAtlas/raw/refs/heads/main/demo/JobAtlas.html)，用浏览器直接打开。开发环境需要 Node.js 22.13 或更高版本。
 
 ```sh
 npm ci
 npm start
 ```
-
-[系统架构](docs/architecture.md)　·　[使用与排障](docs/runbook.md)　·　[测试方法](ENGINEERING.md#如何复测)　·　[两页中文案例](docs/RoleTrace-zh.pdf)
-
-工作区在浏览器本机运行，不提交申请。评分与点评来自预设案例，导入资料只保存在当前浏览器。

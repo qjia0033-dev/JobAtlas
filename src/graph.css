@@ -376,3 +376,55 @@
     gap: 3px;
   }
 }
+
+[data-kind='roleQuestion'] {
+  --dot: #705090;
+}
+:root[data-theme='dark'] [data-kind='roleQuestion'] {
+  --dot: #ccb6f0;
+}
+#rolePicker {
+  width: auto;
+  max-width: min(90%, 340px);
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 550;
+}
+.roleTools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 7px;
+}
+#main:has(#graphRoot) .heading {
+  padding-block: 13px;
+}
+#main:has(#graphRoot) .tabs {
+  margin-bottom: 10px;
+}
+#main:has(#graphRoot) .mapToolbar {
+  padding-bottom: 10px;
+}
+#main:has(#graphRoot) .heading p {
+  display: none;
+}
+@container (max-width:660px) {
+  #main:has(#graphRoot) .heading {
+    gap: 5px;
+  }
+  #main:has(#graphRoot) .heading > div {
+    width: 100%;
+  }
+  #rolePicker {
+    max-width: 100%;
+    width: 100%;
+  }
+  #main:has(#graphRoot) .heading > .outline {
+    display: none;
+  }
+  #main:has(#graphRoot) .roleTools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

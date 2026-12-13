@@ -6,7 +6,7 @@ let passed = 0
 try {
   for (const [source, portable] of [
     ['index.html', false],
-    ['dist/RoleTrace-Portfolio.html', true],
+    ['dist/JobAtlas-Portfolio.html', true],
   ]) {
     const page = await browser.newPage({
       viewport: { width: 1440, height: 900 },
@@ -20,12 +20,18 @@ try {
       if (/^https?:/.test(r.url())) errors.push('unexpected web request')
     })
     await page.goto(new URL('../' + source, import.meta.url).href)
+    const demo = page.frameLocator('iframe')
+    await demo.locator('.network').waitFor()
+    assert.ok(await demo.locator('#rolePicker').isVisible())
+    assert.equal(await demo.locator('.network [data-kind=roleQuestion]').count(), 4)
+    await page.locator('#demo [data-close]').click()
+    passed++
     const tab = page.getByRole('tab', { selected: true })
     for (const width of [1440, 1024, 820, 390, 320]) {
       await page.setViewportSize({ width, height: width > 900 ? 900 : 844 })
       await page.mouse.click(1, 1)
       if (portable) await page.screenshot({ path: 'dist/showcase-' + width + '.png', fullPage: true })
-      for (const name of ['graph', 'source', 'copy', 'check']) {
+      for (const name of ['graph', 'source', 'copy', 'recall', 'check']) {
         assert.equal(await tab.getAttribute('id'), name)
         assert.ok(
           await page.locator('figure:not([hidden]) img').evaluate((el) => el.naturalWidth > 0 && el.width > 0),
@@ -44,7 +50,7 @@ try {
     passed++
     if (portable) {
       assert.equal(await page.locator('[data-repository]').count(), 0)
-      for (const filename of ['RoleTrace.pdf', 'RoleTrace.pptx']) {
+      for (const filename of ['JobAtlas.pdf', 'JobAtlas.pptx']) {
         const [download] = await Promise.all([
           page.waitForEvent('download'),
           page.locator('a[download="' + filename + '"]').click(),
@@ -59,14 +65,14 @@ try {
     const workspace = page.frameLocator('iframe')
     await page.locator('.start').click()
     await workspace.locator('.network').waitFor()
-    await workspace.locator('#mapSearch input').fill('SQL')
+    await workspace.locator('#mapSearch input').fill('探头')
     await workspace.locator('#mapSearch button').click()
     await workspace.locator('#mapHits [data-act="map:f1"]').click()
-    assert.match(await workspace.locator('#graphInspector').innerText(), /校园活动报名页优化/)
+    assert.match(await workspace.locator('#graphInspector').innerText(), /青铜厅展柜告警试点/)
     passed++
     await workspace.locator('.steps [data-act="nav:home"]').click()
     await workspace.locator('[data-act="note:2"]').click()
-    assert.match(await workspace.locator('li.lit').innerText(), /未做随机对照实验/)
+    assert.match(await workspace.locator('li.lit').innerText(), /未在全馆 26 个展厅上线/)
     await workspace.locator('[data-act="evaluation"]').click()
     assert.match(await workspace.locator('.evaluation').innerText(), /32 条岗位要求/)
     await workspace.locator('[data-act="close"]').click()
@@ -79,6 +85,18 @@ try {
     await page.locator('#demo [data-close]').click()
     assert.deepEqual(errors, [])
     await page.close()
+    const mem = await browser.newPage({ offline: true, viewport: { width: 390, height: 844 } })
+    mem.setDefaultTimeout(5000)
+    await mem.goto(new URL('../' + source + '#memory', import.meta.url).href)
+    const preview = mem.frameLocator('iframe')
+    await preview.locator('.memoryMap').waitFor()
+    assert.match(await preview.locator('.memCues').innerText(), /12 座展柜/)
+    await mem.goto(new URL('../' + source + '#case', import.meta.url).href)
+    assert.ok(await mem.locator('#demo').isHidden())
+    await mem.goto(new URL('../' + source, import.meta.url).href)
+    await preview.locator('#rolePicker').waitFor()
+    await mem.close()
+    passed++
     passed++
   }
   console.log('通过 ' + passed + '，失败 0')

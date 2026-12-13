@@ -37,7 +37,7 @@ try {
     console.log(lang, fits)
     assert.ok(fits.length === 2 && fits.every((x) => x > 12), 'Text too close to footer')
     await page.pdf({
-      path: 'docs/RoleTrace-' + lang + '.pdf',
+      path: 'docs/JobAtlas-' + lang + '.pdf',
       preferCSSPageSize: true,
       printBackground: true,
       tagged: true,
