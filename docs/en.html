@@ -1,39 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>RoleTrace | Product engineering case study</title><link rel="stylesheet" href="portfolio.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Qian Jiang · RoleTrace</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
 <body>
-<section class="page">
-<header><b>RoleTrace</b><span>PRODUCT ENGINEERING　 /　 INDEPENDENT PROJECT</span></header>
-<div class="eyebrow">01　 /　 APPLICATION WORKSPACE</div>
-<h1>Which résumé did I send?</h1>
-<p class="lead">An applicant can revise their résumé several times before the first interview. I built a workspace that keeps each job description, its supporting evidence and the submitted document together.</p>
-<figure><img src="images/evidence.png" alt="A numbered annotation links an experiment requirement to a résumé passage"><figcaption><b>FIG. 01　 /　 SOURCE REVIEW</b><span>Note 3 links the experiment requirement to the original passage. Completion rose from 62% to 76%, but the candidate ran no randomized test. This example uses fictional data.</span></figcaption></figure>
-<div class="cols">
-<article><h2>Review in context</h2><p>I put the source document and numbered annotations side by side. Applicants can follow a claim back to its source, accept one edit and save a version for a specific role.</p></article>
-<article><h2>Preserve the submission</h2><p>When an applicant records a submission, the system copies the résumé into that application. Interview prep reads the copy. If it is missing, the system stops and explains why.</p></article>
-</div>
-<footer><span>My role　 /　 Product design, UI/UX, frontend, backend and testing</span><span>ROLETRACE　 /　 01</span></footer>
-</section>
-<section class="page">
-<header><b>RoleTrace</b><span>RETRIEVAL EVALUATION　 /　 DESIGN DECISIONS</span></header>
-<div class="eyebrow">02　 /　 A FALSE POSITIVE</div>
-<h1>Does a prototype prove coding experience?</h1>
-<p class="lead">In one test, the search engine surfaced a Figma project for a frontend role. The résumé mentioned the right screen, but gave no evidence that the applicant wrote its code.</p>
-<div class="pair">
-<div><b>JOB REQUIREMENT</b><p>Implement the frontend for a search page.</p></div>
-<div><b>TOP RESULT　 /　 TRANSLATED</b><p>Connected the search, filter and reset interactions in a Figma prototype.</p></div>
-</div>
-<div class="chart">
-<h2>What the retriever found across 32 requirements</h2>
-<div class="bar">Direct terms · correct first<span><i style="width:100%"></i></span><strong>12 / 12</strong></div>
-<div class="bar">Paraphrases · correct first<span><i style="width:33.333%"></i></span><strong>4 / 12</strong></div>
-<div class="bar">No evidence · result shown<span><i style="width:50%"></i></span><strong>4 / 8</strong></div>
-<p>I labeled four fictional Chinese résumés covering analytics, product design, supply chain operations and solutions engineering. I then ran the workspace’s BM25 retriever. The first two rows count correct top results. The third measures the risk of misleading suggestions.</p>
-</div>
-<div class="eyebrow">03　 /　 IMPLEMENTATION AND VERIFICATION</div>
-<div class="logic"><b>Review gate</b><p>Of 24 supported requirements, 16 returned the right passage first. The sharp drop on paraphrases is why the user can choose a different source or flag a gap. All 32 results stayed pending until a user made a decision.</p></div>
-<div class="logic"><b>Source checks</b><p>I validate evidence IDs and exact quotes against the selected résumé, then check feedback against the actual answer. This establishes provenance. A person still has to judge causality and ownership.</p></div>
-<div class="logic"><b>Delivery</b><p>I tested the exported HTML in Chromium, including file imports, version isolation and submission history. Browser checks also cover Chinese text composition, contrast, mobile widths and canceling a resize.</p></div>
-<p class="end">Scope　The offline build parses and searches files locally. Scores and feedback in the walkthrough are fixtures. The evaluation covers these samples only. It does not measure hiring outcomes.</p>
-<footer><span>Reproduction　 /　 node eval/run.js　 /　 Node 24.13.0</span><span>ROLETRACE　 /　 02</span></footer>
-</section>
-</body></html>
+  <section class="page">
+    <header><b>Qian Jiang</b><span>Independent project</span></header>
+    <h1>RoleTrace <span>Job application workspace</span></h1>
+    <p class="byline">I designed the workflow and interface, built the workspace, and tested the retrieval system.</p>
+    <p class="lead">After several revisions, which résumé did the employer receive? I built RoleTrace so applicants can open a job and review its requirements alongside the résumé they sent.</p>
+
+    <figure class="workspace">
+      <img src="images/evidence.png" alt="RoleTrace linking job requirements to the original résumé">
+      <figcaption>Workspace screenshot with fictional records and preset component scores.</figcaption>
+    </figure>
+
+    <div class="decisions">
+      <article>
+        <h2>Checking the source</h2>
+        <p>I put requirements beside the résumé. Each numbered note points to the original wording so the applicant can review one edit at a time.</p>
+      </article>
+      <article>
+        <h2>Keeping the submitted version</h2>
+        <p>When a user records a submission, my code saves a separate copy. Editing a résumé for another role leaves that copy intact.</p>
+      </article>
+    </div>
+    <footer><span>RoleTrace</span><span>01 / 02</span></footer>
+  </section>
+
+  <section class="page">
+    <header><b>Qian Jiang</b><span>Retrieval evaluation</span></header>
+    <h1>Who decides what counts as evidence?</h1>
+    <p class="lead">One role called for coding a search page. The search engine returned a Figma prototype. Both mentioned a search page, but the prototype gave no evidence of frontend development.</p>
+
+    <div class="study">
+      <figure>
+        <img src="images/evaluation.png" alt="Local evaluation showing a prototype returned for a coding requirement">
+      </figure>
+      <div class="results">
+        <h2>How I tested retrieval</h2>
+        <p>I labeled 32 job requirements across four fictional Chinese résumés, then ran the same BM25 search used in RoleTrace.</p>
+        <p class="ratio"><b>16</b> / 24</p>
+        <p>Of 24 requirements with supporting evidence, 16 returned the right passage first.</p>
+        <dl>
+          <div><dt>Direct terms</dt><dd>12 / 12</dd></div>
+          <div><dt>Paraphrased requirements</dt><dd>4 / 12</dd></div>
+        </dl>
+        <p>Of the eight requirements with no supporting evidence, four still returned a suggested passage.</p>
+      </div>
+    </div>
+
+    <article class="conclusion">
+      <h2>I left the final decision to the applicant</h2>
+      <p>Users can confirm a passage, choose another one or flag a gap. In this test, the workspace kept all 32 requirements open for review.</p>
+    </article>
+    <footer><span>Reproduce with　<code>node eval/run.js</code></span><span>02 / 02</span></footer>
+  </section>
+</body>
+</html>

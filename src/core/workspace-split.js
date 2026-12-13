@@ -1,4 +1,4 @@
-// Resize only the existing chat / product panes; drafts and selected tabs stay in place.
+// Resize only the existing sidebar and document panes; drafts and selected tabs stay in place.
 const mounted = new WeakSet();
 const HANDLE_WIDTH = 24;
 const MIN_CHAT = 260;
@@ -11,7 +11,7 @@ export function mountWorkspaceSplit() {
   if (!layout || mounted.has(layout)) return;
   const assistant = document.getElementById('assistantPanel');
   const products = document.getElementById('workspaceProducts');
-  if (!assistant || !products) throw new Error('工作区分屏缺少聊天或预览区域');
+  if (!assistant || !products) throw new Error('工作区分屏缺少侧栏或预览区域');
   // 导航在窄屏可能溢出 header 盒子；工作区按实际可见高度避让，不改导航。
   const header = document.querySelector('header.top');
   const workspace = layout.closest('.wrap.wb');
@@ -31,7 +31,7 @@ export function mountWorkspaceSplit() {
   handle.className = 'ws-split-handle';
   handle.tabIndex = 0;
   handle.setAttribute('role', 'separator');
-  handle.setAttribute('aria-label', '调整聊天与预览宽度');
+  handle.setAttribute('aria-label', '调整侧栏与预览宽度');
   handle.setAttribute('aria-orientation', 'vertical');
   handle.setAttribute('aria-controls', 'assistantPanel workspaceProducts');
   handle.title = '拖动调整宽度，双击均分；拖动时按 Esc 恢复';
@@ -64,7 +64,7 @@ export function mountWorkspaceSplit() {
     handle.setAttribute('aria-valuemax', '100');
     const value = state.collapsed ? 100 : width ? Math.round(currentWidth() / width * 100) : 50;
     handle.setAttribute('aria-valuenow', String(value));
-    handle.setAttribute('aria-valuetext', state.collapsed ? '预览已收起' : `聊天 ${value}%，预览 ${100 - value}%`);
+    handle.setAttribute('aria-valuetext', state.collapsed ? '预览已收起' : `侧栏 ${value}%，预览 ${100 - value}%`);
   }
   function releaseDrag(restoreStart) {
     if (!drag) return;

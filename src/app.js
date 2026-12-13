@@ -1,35 +1,34 @@
+import { preparationGraph, makeProbe } from './preparation.js'
+import { graphView } from './graph-view.js'
+import { confirmedDetails } from './core/prep-kit.js'
+import { searchBank } from './core/preparation-bank.js'
+let mapView,
+  bankQuery = ''
 import samples from '../eval/cases.json' with { type: 'json' }
 import { retrieve } from '../eval/retrieve.js'
 import { guardChatInput, chatScroll } from './core/chat-interactions.js'
 import { mountWorkspaceSplit } from './core/workspace-split.js'
 import { middleEllipsis } from './core/file-name.js'
 import {
-  LayoutDashboard,
-  Files,
   Columns3,
   Plus,
   ChevronDown,
   ChevronRight,
   ArrowRight,
   RefreshCw,
-  BookOpen,
   ChartNoAxesColumn,
   Trash2,
   Moon,
   Sun,
-  GraduationCap,
-  FolderOpen,
-  Users,
   PenLine,
   Printer,
-  BriefcaseBusiness,
   FileText,
   PanelLeft,
   Upload,
   Clock3,
   X,
   Bookmark,
-  ArrowUp,
+  Search,
   Info,
   Play,
   ClipboardList,
@@ -48,32 +47,25 @@ import { recommend } from './core/recommend.js'
 import { rankLexicalDocuments } from './core/search.js'
 import { readFile } from './import.js'
 const icons = {
-  LayoutDashboard,
-  Files,
   Columns3,
   Plus,
   ChevronDown,
   ChevronRight,
   ArrowRight,
   RefreshCw,
-  BookOpen,
   ChartNoAxesColumn,
   Trash2,
   Moon,
   Sun,
-  GraduationCap,
-  FolderOpen,
-  Users,
   PenLine,
   Printer,
-  BriefcaseBusiness,
   FileText,
   PanelLeft,
   Upload,
   Clock3,
   X,
   Bookmark,
-  ArrowUp,
+  Search,
   Info,
   Play,
   ClipboardList,
@@ -117,8 +109,8 @@ let state,
   noticeTimer
 const current = () => state.apps.find((x) => x.id === state.current)
 const steps = [
-  ['diagnose', '简历诊断'],
   ['home', '岗位匹配'],
+  ['diagnose', '简历诊断'],
   ['practice', '面试准备'],
   ['records', '练习记录'],
   ['board', '我的投递'],
@@ -129,19 +121,18 @@ const scroller = chatScroll($('#assistantConversation'))
 const input = $('#assistantInput')
 guardChatInput($('#assistantForm'), input)
 $('#assistantClear').innerHTML = icon('Trash2', 16)
-$('#assistantSend').innerHTML = icon('ArrowUp', 18)
+$('#assistantSend').innerHTML = icon('Search', 18)
 const dark = () => document.documentElement.dataset.theme === 'dark'
-const logo = `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><path d="M9 24V8h8.1a5 5 0 0 1 0 10h-4.6M17 18l6 6" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="9" r="3.3" fill="#8ee5d2" stroke="#4f46e5" stroke-width="1.2"/></svg>`
 let loadedScope = null
 function topbar() {
-  $('#top').innerHTML = `<button class="word" data-act="nav:home">${logo} RoleTrace</button>
+  $('#top').innerHTML = `<button class="word" data-act="nav:home">RoleTrace</button>
  <nav class="nav-links" aria-label="主导航">${[
-   ['home', '求职工作区', 'LayoutDashboard'],
-   ['jobs', '职位库', 'BriefcaseBusiness'],
-   ['cv', '我的简历', 'Files'],
-   ['library', '能力题库', 'BookOpen'],
+   ['home', '工作区'],
+   ['jobs', '职位库'],
+   ['cv', '我的简历'],
+   ['library', '能力题库'],
  ]
-   .map(([k, title, ic]) =>
+   .map(([k, title]) =>
      btn(
        'nav:' + k,
        title,
@@ -151,50 +142,49 @@ function topbar() {
          (k === 'library' && screen === 'practice' && active === 'bank')
          ? 'chosen'
          : '',
-       ic,
      ),
    )
    .join('')}</nav>
  <div class="utilities"><button aria-label="切换深浅外观" aria-pressed="${dark()}" data-act="theme">${icon(dark() ? 'Sun' : 'Moon')}</button>
  <button aria-label="使用与隐私" title="使用与隐私" data-act="about">${icon('Info', 17)}</button>
  <button class="about" data-act="evaluation" aria-label="检索评估">${icon('ChartNoAxesColumn', 17)}<span>检索评估</span></button>
- <button class="mobile" data-act="menu" aria-label="求职助手" aria-controls="assistantPanel" aria-expanded="false">${icon('PanelLeft', 20)}</button></div>`
+ <button class="mobile" data-act="menu" aria-label="申请与检索" aria-controls="assistantPanel" aria-expanded="false">${icon('PanelLeft', 20)}</button></div>`
 }
 function assistant(job) {
-  const r = W.source(job),
-    fit = W.matches(job)
+  const r = W.source(job)
   const scope = job.id + ':' + r.versionId
   if (loadedScope !== scope) {
     loadedScope = scope
     $('#history').replaceChildren()
     scroller.reset()
     input.value = ''
-    $('#assistantConversation').scrollTop = 0
   }
   $('#context').innerHTML =
-    `<div class="between"><h2>求职助手</h2><button data-act="panel" aria-label="收起求职助手">${icon('PanelLeft', 17)}</button></div>
- <button class="jobPick" data-act="switch"><span>${e(job.company + ' · ' + job.position)}</span>${icon('ChevronDown', 15)}</button>
- <div class="row quick">${btn('upload', '导入简历', 'outline', 'Upload')}${btn('add', '添加岗位', 'outline', 'Plus')}</div>`
-  const demo = W.getFixture(job) === W.jobs[0]
-  const next = fit.requirements.find((x) => (fit.summary ? x.status !== 'met' : x.status === 'pending'))
-  const hint = demo
-    ? '手机端报名完成率从 62% 升到了 76%。简历里写的是改版前后对比，面试时怎么解释这两个数字？'
-    : next
-      ? fit.summary
-        ? '准备一段与「' + next.text + '」相关的经历，说清你本人负责了哪部分。'
-        : '请为「' + next.text + '」选一段简历原文。没有对应经历时，可以标记为待补充。'
-      : '已核对全部要求。可以按这份简历开始练习了。'
-  const action = demo
-    ? 'replay'
-    : !fit.summary && next
-      ? 'verify:' + fit.requirements.indexOf(next)
-      : 'nav:practice'
-  $('#advice').innerHTML = `<section class="hint"><small>${demo ? '面试准备' : '下一步'}</small>
- <p>${e(hint)}</p>${btn(action, (demo ? '查看纠错示例' : action === 'nav:practice' ? '按岗位练习' : '核对简历原文') + icon('ChevronRight', 14), 'text')}</section>
- <section class="pinned"><div class="between"><h3>我的岗位</h3>${btn('nav:jobs', '找岗位', 'text')}</div>
- ${state.apps.map((a, i) => `<button data-act="focus:${i}" class="application ${a === job ? 'current' : ''}">${mark(i)}<span><strong>${e(a.position)}</strong><small>${e([a.company, a.city].filter(Boolean).join(' · '))}</small></span><small>${e(a.status)}</small></button>`).join('')}
- </section>`
+    `<div class="between"><h2>我的申请</h2><div class="row quick">${btn('upload', '导入简历', 'text', 'Upload')}${btn('add', '添加岗位', 'text', 'Plus')}<button data-act="panel" aria-label="收起侧栏">${icon('PanelLeft', 17)}</button></div></div>`
+  $('#advice').innerHTML =
+    `<nav class="pinned" aria-label="切换申请">${state.apps.map((a, i) => `<button data-act="focus:${i}" title="${e(a.company + ' · ' + a.position)}" class="application" aria-pressed="${a === job}"><strong>${e(a.company)}</strong><small>${e(a.position)}</small><span>${e(a.status)}</span></button>`).join('')}</nav>`
+  const selected = $('#advice [aria-pressed=true]')
+  const list = selected.parentElement
+  list.scrollLeft = selected.offsetLeft - (list.clientWidth - selected.offsetWidth) / 2
+  $('#assistantConversation').scrollTop = 0
 }
+const desktop = matchMedia('(min-width:901px)')
+function placeReview() {
+  const reader = $('.reader')
+  const docked = desktop.matches && !$('#workspaceLayout').classList.contains('assistant-closed')
+  if ($('#graphRoot')) {
+    const panel = $('#graphInspector')
+    const target = docked ? $('#analysis') : $('#graphRoot')
+    if (panel.parentElement !== target) target.append(panel)
+    return
+  }
+  if (!reader) return
+  const host = docked ? $('#analysis') : reader
+  const notes = $('.match')
+  if (notes.parentElement !== host) host.append(notes)
+  reader.classList.toggle('docked', docked)
+}
+desktop.addEventListener('change', placeReview)
 function searchResume(query) {
   if (!query.trim()) throw Error('请输入想查找的关键词。')
   const docs = W.source(current()).facts.map((f) => ({
@@ -230,19 +220,23 @@ function restoreDraft() {
 function render() {
   const job = current()
   topbar()
+  mapView = null
+  $('#analysis').replaceChildren()
   assistant(job)
   $('#workflow').innerHTML =
-    `<button data-act="panel" class="openPanel" aria-label="展开求职助手">${icon('PanelLeft')}</button>` +
+    `<button data-act="panel" class="openPanel" aria-label="展开申请与检索">${icon('PanelLeft')}</button>` +
     steps
       .map(
-        ([page, title], i) =>
-          `<button type="button" data-act="nav:${page}" ${screen === page ? 'aria-current="page"' : ''}><span class="step-number">${i + 1}</span>${title}</button>`,
+        ([page, title]) =>
+          `<button type="button" data-act="nav:${page}" ${screen === page ? 'aria-current="page"' : ''}>${title}</button>`,
       )
       .join('')
   $('#main').innerHTML = { home, diagnose: diagnosis, cv: resumes, board, practice, jobs: finder, records }[
     screen
   ](job)
   $('#main').dataset.view = screen
+  placeReview()
+  mapView?.draw()
   restoreDraft()
   showLine(0, false)
   const selected = $('#workflow [aria-current]')
@@ -250,13 +244,7 @@ function render() {
 }
 
 function mark(i) {
-  const paths = [
-    'M4 22 15 5l7 11-5 8-4-6-3 4zM19 25l6-10 4 10z',
-    'M6 20Q6 4 26 5 30 25 12 25l10-15z',
-    'M4 5h10v10H4zM17 5h10v10H17zM4 18h10v10H4zM17 18h10v10H17z',
-    'M5 23 11 9l6 7 6-9 5 16z',
-  ]
-  return `<span class="mark c${i % 4}"><svg viewBox="0 0 32 32" width="23" height="23"><path fill="currentColor" d="${paths[i % 4]}"/></svg></span>`
+  return '<span class="mark" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>'
 }
 function addVersion(s, version) {
   if (s.resumes.some((v) => v.versionName === version.versionName))
@@ -311,6 +299,7 @@ function go(page, tab = 'main') {
   round = null
   screen = page
   active = tab
+  bankQuery = ''
   filter = ''
   category = ''
   exclude = new Set()
@@ -330,13 +319,21 @@ const statuses = {
   pending: ['待核对', 'blue'],
 }
 const actions = (a) => `<div class="actions">${a}</div>`
+function noteButtons(refs) {
+  return refs
+    .map(
+      (x) =>
+        `<button class="note-number" data-act="note:${x.n}" aria-label="查看第 ${x.n + 1} 条批注">${x.n + 1}</button>`,
+    )
+    .join('')
+}
 function paper(j, links) {
   const r = W.source(j)
   const sections = {
-    school: ['教育经历', 'GraduationCap'],
-    funnel: ['项目经历', 'FolderOpen'],
-    store: ['工作与实习', 'BriefcaseBusiness'],
-    research: ['校园经历', 'Users'],
+    school: '教育经历',
+    funnel: '项目经历',
+    store: ['工作与实习'],
+    research: '校园经历',
   }
   const sample = r.facts.some((f) => f.id === 'school')
   return `<section class="document">
@@ -346,14 +343,15 @@ function paper(j, links) {
  <p class="resume-contact"><span>意向岗位　${e(j.position)}</span>${sample ? '<span>2027 届 · 本科</span>' : ''}</p></header>
  ${r.facts
    .map((f) => {
-     const section = sections[f.id]
+     const section = Object.hasOwn(sections, f.id) ? sections[f.id] : null
+     const whole = links.filter((x) => x.factId === f.id && x.index === null)
      return `<section class="resume-section">
-  <h3 class="rt-title"><span class="rt-icon">${icon(section ? section[1] : 'FileText', 16)}</span>${e(section ? section[0] : f.title)}</h3>
+  <h3 class="rt-title">${e(section || f.title)}${noteButtons(whole)}</h3>
   ${section ? `<div class="resume-entry-head"><strong class="rt-entry-title">${e(f.title)}</strong><span>${e(f.subtitle)}</span></div>` : ''}
   <ul>${f.bullets
     .map((b, k) => {
       const refs = links.filter((x) => x.factId === f.id && x.index === k)
-      return `<li id="line-${e(f.id)}-${k}"><span>${e(b)}</span>${refs.map((x) => `<button class="note-number" data-act="note:${x.n}" aria-label="查看第 ${x.n + 1} 条批注">${x.n + 1}</button>`).join('')}</li>`
+      return `<li id="line-${e(f.id)}-${k}"><span>${e(b)}</span>${noteButtons(refs)}</li>`
     })
     .join('')}</ul>
   </section>`
@@ -364,8 +362,9 @@ function showLine(n, scroll = true) {
   const ref = $(`[data-act="note:${n}"]`)
   document.querySelectorAll('.document .lit').forEach((x) => x.classList.remove('lit'))
   if (!ref) return
-  const row = ref.closest('li')
+  const row = ref.closest('li,.resume-section')
   row.classList.add('lit')
+  ref.classList.add('lit')
   if (scroll) row.scrollIntoView({ block: 'nearest' })
 }
 function evidence(j, fit) {
@@ -405,26 +404,18 @@ function home(j) {
   const links = fit.requirements.flatMap((item, n) => {
     const fact = r.facts.find((x) => x.id === item.sourceIds[0])
     if (!fact) return []
-    const index = fit.summary ? fact.bullets.indexOf(item.note) : 0
-    if (index < 0) throw Error('简历原文已变化。')
+    // Custom matching retrieves a whole experience. Only a verified quote can point to a single line.
+    const index = fit.summary ? fact.bullets.indexOf(item.note) : null
+    if (index === -1) throw Error('简历原文已变化。')
     return [{ factId: fact.id, index, n }]
   })
   const score = fit.summary
-    ? `<div class="total"><strong class="scoreNumber">${fit.summary.total}</strong> / 100　${fit.summary.level} · 示例</div>
- ${[
-   ['技能', 'skills'],
-   ['经历', 'experience'],
-   ['教育', 'education'],
- ]
-   .map(
-     ([name, k]) =>
-       `<div class="score-line"><span>${name}</span><div class="score-track"><span style="width:${fit.scores[k]}%"></span></div><b>${fit.scores[k]}</b></div>`,
-   )
-   .join('')}`
-    : `<div class="total"><strong class="scoreNumber">${count} / ${fit.requirements.length}</strong> 条要求已核对</div><p>根据相同词语查找原文，请确认与岗位要求的关系。</p>`
-  const annotations = `<div class="score"><div class="between"><h2>岗位匹配${fit.summary ? '参考分' : ''}</h2>${btn('bind', r.kind === 'submitted' ? '查看投递版' : '切换简历', 'text')}</div>${score}</div>
- <div class="need"><h2>岗位要求与依据</h2>${evidence(j, fit)}</div>
- <div class="progressRow between"><span>${j.task.submitted ? '投递版本已锁定' : '尚未记录投递'}</span>${btn('stage:' + state.apps.indexOf(j), '更新状态', 'outline')}</div>`
+    ? `<details class="rating"><summary>示例评分 <strong class="scoreNumber">${fit.summary.total}</strong> / 100 ${icon('ChevronDown', 14)}</summary><p>技能 ${fit.scores.skills}　经历 ${fit.scores.experience}　教育 ${fit.scores.education}</p></details>`
+    : `<div class="rating"><strong class="scoreNumber">${count} / ${fit.requirements.length}</strong> 条已核对</div>`
+  const example = W.getFixture(j) === W.jobs[0] ? btn('replay', '查看纠错示例', 'text') : ''
+  const annotations = `<div class="need"><div class="between"><h2>岗位要求</h2>${btn('bind', r.kind === 'submitted' ? '查看投递版' : '切换简历', 'text')}</div>${evidence(j, fit)}</div>
+  <div class="between resultLine">${score}${example}</div>
+  <div class="progressRow between"><span>${j.task.submitted ? '投递版本已锁定' : '尚未记录投递'}</span>${btn('stage:' + state.apps.indexOf(j), '更新状态', 'outline')}</div>`
   return (
     taskHeader(
       j,
@@ -586,14 +577,32 @@ function resumeForm(v) {
   )
 }
 function practice(j) {
-  const labels = { main: '推荐练习', bank: '全部题库', stories: '我的故事', answers: '答案库', review: '记忆卡' }
+  const labels = {
+    graph: '准备图谱',
+    main: '推荐练习',
+    bank: '全部题库',
+    stories: '我的故事',
+    answers: '答案库',
+    review: '记忆卡',
+  }
   const tabs = `<div class="tabs">${Object.entries(labels)
     .map(([k, t]) => btn('tab:' + k, t, k === active ? 'selected' : ''))
     .join('')}</div>`
   const lib = libOf(state),
     r = W.source(j)
   let body = ''
-  if (active === 'stories') {
+  if (active === 'graph') {
+    mapView = graphView({
+      graph: preparationGraph(j, state.sessions),
+      btn,
+      e,
+      pop,
+      icon,
+      formField: field,
+      submit,
+    })
+    body = mapView.markup()
+  } else if (active === 'stories') {
     body = `<section class="card"><div class="between"><h2>STAR 故事卡</h2>${btn('story', '写一个故事', 'outline', 'Plus')}</div>
  <p>把经历拆成情境、任务、行动和结果。在练习题中按能力标签和内容检索。</p>
  ${lib.stories.map((s, i) => `<article class="fact"><div class="between"><b>${e(s.title)}</b>${btn('story:' + i, '编辑', 'text')}</div><p class="pre">${e(C.storyText(s))}</p>${s.tags.map((t) => tag(t)).join('')}</article>`).join('')}</section>
@@ -607,13 +616,13 @@ function practice(j) {
     let list =
       active === 'main'
         ? W.suggested(j, lib, exclude)
-        : questions.filter((q) =>
+        : (active === 'bank' && bankQuery ? searchBank(bankQuery) : questions).filter((q) =>
             active === 'bank' ? !category || q.category === category : C.hasAnswer(lib, q.id),
           )
     body = `<section class="card"><div class="between"><h2>${active === 'main' ? '按岗位要求推荐' : labels[active] + ' · ' + list.length}</h2>${active === 'main' ? btn('more', '换一批', 'text', 'RefreshCw') : ''}</div>
- ${active === 'bank' ? `<div class="filters">${['', ...C.CATEGORIES].map((c) => btn('cat:' + c, c || '全部', category === c ? 'selected' : '')).join('')}</div>` : ''}
+ ${active === 'bank' ? `<form id="bankSearch" class="search"><input name="query" value="${e(bankQuery)}" placeholder="搜索练习题和考察要点" aria-label="搜索全部练习题"><button type="submit" class="outline">检索</button>${bankQuery ? btn('tab:bank', '清除', 'text') : ''}</form><div class="filters">${['', ...C.CATEGORIES].map((c) => btn('cat:' + c, c || '全部', category === c ? 'selected' : '')).join('')}</div>` : ''}
  ${active === 'main' ? `<p>依据岗位描述和能力维度选题。展开题目可核对相关简历原文。</p>` : ''}
- ${list.map((q, i) => questionRow(q, i, r, lib)).join('') || '<p>这里还没有保存的回答。</p>'}
+ ${list.map((q, i) => questionRow(q, i, r, lib)).join('') || (active === 'bank' ? '<p>没有符合条件的练习题。</p>' : '<p>这里还没有保存的回答。</p>')}
  </section>`
   }
   return (
@@ -691,6 +700,11 @@ function train(id) {
   }, 500)
 }
 function localReview(entry, follow) {
+  if (entry.probe)
+    return pop(
+      '原文追问',
+      `<h3>${e(entry.question)}</h3><p class="quote pre">${e(entry.probe.quote)}</p><h3>我的作答</h3><p class="pre">${e(entry.answer)}</p>`,
+    )
   const q = questions.find((q) => q.id === entry.qid)
   const dims = dimensionsOf(q).map(dimensionById)
   pop(
@@ -754,7 +768,8 @@ function chooseJob(i) {
   save((s) => {
     s.current = s.apps[i].id
   })
-  go('home')
+  if (screen === 'practice' && active === 'graph') go('practice', 'graph')
+  else go('home')
 }
 function versionList(job) {
   if (job.task.submitted) {
@@ -806,8 +821,8 @@ function evaluation() {
   pop(
     '检索评估',
     `<div class="evaluation">
- <h2>找到相同的词，能说明做过这件事吗？</h2>
- <p>这里用 ${samples.length} 份虚构简历和 ${rows.length} 条岗位要求，现场运行工作区使用的检索程序。程序只看到岗位要求和简历原文，返回结果后再对照事先标好的答案。</p>
+ <h2>哪些要求容易匹配错？</h2>
+ <p>用 ${samples.length} 份虚构简历和 ${rows.length} 条岗位要求，在本机复测 BM25。</p>
  <dl>${[
    ['直接术语', '第一条就找对'],
    ['中文改写', '第一条就找对'],
@@ -815,7 +830,7 @@ function evaluation() {
  ]
    .map(([kind, label]) => `<div><dt>${kind}</dt><dd>${rate(kind)}<small>${label}</small></dd></div>`)
    .join('')}</dl>
- <p>${rows.length} 条结果都需要本人核对。换个浏览器，中文分词可能不同。</p>
+ <p>全部结果需本人核对。不同浏览器的分词可能有差异。</p>
  <h3>查看偏差 · ${missed.length} 条</h3>
  ${missed
    .map((x) => {
@@ -847,6 +862,7 @@ function act(action) {
       if (matchMedia('(max-width:900px)').matches) return act('menu')
       $('#workspaceLayout').classList.toggle('assistant-closed')
       split.revealPreview()
+      placeReview()
       return
     case 'clearSearch':
       $('#history').replaceChildren()
@@ -882,7 +898,38 @@ function act(action) {
     }
 
     case 'nav':
-      return id === 'library' ? go('practice', 'bank') : go(id)
+      return id === 'library' ? go('practice', 'bank') : id === 'practice' ? go('practice', 'graph') : go(id)
+    case 'map':
+    case 'pinQuestion':
+    case 'nextNetwork':
+    case 'overviewLink':
+    case 'mapOpen':
+    case 'mapClear':
+    case 'mapBack':
+    case 'mapPage':
+    case 'newProbe':
+    case 'answerProbe':
+    case 'link':
+    case 'openRelated':
+      return mapView.action(t, id)
+    case 'requirement':
+      go('home')
+      return act('note:' + i)
+    case 'clarify': {
+      const { gaps } = mapView.graph
+      const answers = W.preparation(j).confirmations ?? {}
+      const r = W.source(j)
+      return pop(
+        '核对本场资料',
+        `<form id="clarifications">
+        <h3>${e(j.company)} · ${e(j.position)}</h3><p>${e(r.versionName)} · ${r.kind === 'submitted' ? '投递版' : '当前绑定版'}</p>
+        <details><summary>岗位要求与简历原文 ${icon('ChevronDown')}</summary><p class="pre">${e(jdText(j))}</p>${factList(r.facts)}</details>
+        ${gaps.length ? '<p>不确定的可以留空。补充内容单独标为本人确认。</p>' : '<p>未发现需要补问的日期、数字或个人职责。</p>'}
+        ${gaps.map((gap, n) => '<p class="quote">' + e(gap.quote) + '</p>' + field(gap.question, 'gap' + n, answers[gap.key], 1000, 3, true)).join('')}
+        ${gaps.length ? submit('保存并回到图谱') : btn('close', '返回图谱', 'outline')}</form>`,
+        true,
+      )
+    }
     case 'close':
       return modal.close()
     case 'evaluation':
@@ -1038,7 +1085,8 @@ document.addEventListener(
   'toggle',
   (ev) => {
     if (!ev.target.matches('.req,.change')) return
-    if (ev.target.open && ev.target.isConnected) showLine(Number(ev.target.id.split('-')[1]), false)
+    if (ev.target.open && ev.target.isConnected)
+      showLine(Number(ev.target.id.split('-')[1]), ev.target.contains(document.activeElement) && !!$('.docked'))
     else if (!$('.req[open],.change[open]'))
       document.querySelectorAll('.lit').forEach((x) => x.classList.remove('lit'))
   },
@@ -1115,6 +1163,15 @@ document.addEventListener('change', async (ev) => {
     if (ticket === uploadTicket) locked.forEach((b) => (b.disabled = false))
   }
 })
+document.addEventListener('change', (event) => {
+  if (event.target.matches('#pinQuestion select'))
+    $('#pinText').textContent = event.target.selectedOptions[0].textContent
+  if (event.target.matches('#probe [name=line]')) {
+    const line = event.target
+    $('#probeQuote').textContent = mapView.graph.nodes.get(line.form.dataset.id).fact.bullets[Number(line.value)]
+    line.form.elements.anchor.value = ''
+  }
+})
 document.addEventListener('submit', async (ev) => {
   ev.preventDefault()
   const form = ev.target,
@@ -1123,6 +1180,82 @@ document.addEventListener('submit', async (ev) => {
     id = form.dataset.id
   try {
     switch (form.id) {
+      case 'mapSearch':
+        return mapView.search(fields.query)
+      case 'bankSearch':
+        bankQuery = fields.query.trim()
+        category = ''
+        return render()
+      case 'clarifications': {
+        const { gaps } = mapView.graph
+        const answers = Object.fromEntries(
+          gaps.flatMap((gap, n) => (fields['gap' + n].trim() ? [[gap.key, fields['gap' + n].trim()]] : [])),
+        )
+        const confirmed = confirmedDetails(gaps, answers)
+        save((s, j) => {
+          W.preparation(j).confirmations = answers
+        })
+        modal.close()
+        render()
+        if (confirmed.length) mapView.select(confirmed[0].id)
+        return notify('已确认 ' + confirmed.length + ' 条，待核对 ' + (gaps.length - confirmed.length) + ' 条')
+      }
+      case 'pinQuestion': {
+        if (fields.qid && mapView.graph.nodes.get(fields.qid)?.type !== 'question')
+          throw Error('请选择本岗位的题目。')
+        save((s, j) => {
+          const p = W.preparation(j)
+          p.practiceLinks ??= {}
+          if (fields.qid) p.practiceLinks[id] = fields.qid
+          else delete p.practiceLinks[id]
+        })
+        modal.close()
+        render()
+        mapView.select(id)
+        return notify(fields.qid ? '已关联到这段经历' : '已恢复自动推荐')
+      }
+      case 'probe': {
+        const node = mapView.graph.nodes.get(id)
+        const probe = makeProbe(node.fact, {
+          kind: fields.kind,
+          line: Number(fields.line),
+          anchor: fields.anchor.trim(),
+        })
+        save((s, j) => {
+          const prep = W.preparation(j)
+          prep.probes ??= {}
+          prep.probes[id] = probe
+        })
+        modal.close()
+        render()
+        return mapView.select('p' + id.slice(1))
+      }
+      case 'probeAnswer': {
+        const item = mapView.graph.nodes.get(id)
+        const answer = fields.answer.trim()
+        if (!answer) throw Error('请先写下回答。')
+        save((s, j) => {
+          const prep = W.preparation(j)
+          prep.probes ??= {}
+          prep.probes[item.fid] = { ...item.probe, answer }
+          const v = W.source(j)
+          s.sessions.unshift({
+            key: crypto.randomUUID(),
+            job: j.id,
+            version: v.versionId,
+            name: v.versionName,
+            question: item.title,
+            probe: item.probe,
+            answer,
+            history: [],
+            ts: Date.now(),
+          })
+        })
+        modal.close()
+        render()
+        mapView.select(id)
+        return notify('作答已存入本次练习记录')
+      }
       case 'search':
         filter = fields.query.trim()
         return render()
@@ -1269,7 +1402,12 @@ try {
   stored = localStorage.getItem(key)
   if (stored === null) persist(W.initial())
   else state = JSON.parse(stored)
+  if (location.hash === '#preparation' || (window.parent !== window && window.name === 'roletrace-preparation')) {
+    screen = 'practice'
+    active = 'graph'
+  }
   render()
+  if (mapView && desktop.matches) mapView.select('role', true)
   window.addEventListener('storage', (ev) => {
     if (ev.key === key || ev.key === null) checkWorkspace()
   })

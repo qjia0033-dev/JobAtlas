@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { mkdir } from 'node:fs/promises'
+const browser = await chromium.launch()
+let total = 0
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 980 },
+    colorScheme: 'light',
+    reducedMotion: 'reduce',
+    offline: true,
+  })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message.slice(0, 150)))
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push('remote')
+  })
+  page.setDefaultTimeout(3000)
+  await mkdir('dist', { recursive: true })
+  await page.goto(new URL('../demo/RoleTrace.html', import.meta.url).href)
+  const at = (s) => page.locator(s).first()
+  const act = (id) => at('[data-act="' + id + '"]:visible').click()
+  const submit = (id) => at('#' + id + ' [type=submit]').click()
+  const check = async (s, t) => {
+    assert.ok((await at(s).innerText()).includes(t), s + ' missing ' + t)
+    total++
+  }
+  const search = async (text) => {
+    await at('#mapSearch input').fill(text)
+    await submit('mapSearch')
+  }
+  await act('nav:practice')
+  await check('#graphInspector', '校园活动报名页优化')
+  await page.mouse.move(0, 0)
+  await page.screenshot({ path: 'docs/images/graph.png' })
+  await act('map:role')
+  await check('.network', '岗位要求')
+  await page.mouse.move(0, 0)
+  await page.screenshot({ path: 'docs/images/network.png' })
+  await at('.network [data-act="map:f1"]').click()
+  await check('#graphInspector', '从原文出题')
+  await act('pinQuestion')
+  await at('#pinQuestion select').selectOption({ value: 'q-data-solve' })
+  await submit('pinQuestion')
+  await check('#graphInspector', '本人关联')
+  await page.reload()
+  await act('nav:practice')
+  await check('#graphInspector', '本人关联')
+  await act('focus:1')
+  assert.equal(await page.locator('.relations').getByText('本人关联').count(), 0)
+  total++
+  await act('focus:0')
+  await check('#graphInspector', '本人关联')
+  await act('pinQuestion')
+  await at('#pinQuestion select').selectOption({ value: '' })
+  await submit('pinQuestion')
+  await check('#graphInspector', '候选练习')
+  await at('.mapEdge').click()
+  await check('dialog', '随机对照')
+  await act('close')
+  await at('#graphCanvas [data-act="map:p1"]').click()
+  await check('#graphInspector', '62% 和 76%')
+  await act('mapBack')
+  await check('#graphInspector', '从原文出题')
+  await search('SQL')
+  await check('#mapHits', 'SQL')
+  await at('#mapHits [data-act="map:f1"]').click()
+  await act('newProbe')
+  await at('#probe select[name=line]').selectOption('0')
+  await at('#probe input[name=anchor]').fill('不存在的工具')
+  await submit('probe')
+  await check('#err', '逐字')
+  await at('#probe input[name=anchor]').fill('SQL')
+  await at('#probe [name=kind]').selectOption('技术')
+  await submit('probe')
+  await check('#graphInspector', '为什么这样选')
+  await act('answerProbe')
+  await at('#probeAnswer textarea').fill('我用相同日期的数据核对了注册流程。')
+  await submit('probeAnswer')
+  await check('#graphInspector', '相同日期')
+  await act('nav:records')
+  await at('.record').click()
+  await check('dialog', '相同日期')
+  await act('close')
+  await act('nav:practice')
+  await act('clarify')
+  await check('dialog', '参与制作原型')
+  await at('#clarifications textarea').fill('我画了第一版线框图。')
+  await submit('clarifications')
+  await check('#graphInspector', '第一版线框图')
+  await page.reload()
+  await act('nav:practice')
+  await search('线框图')
+  await check('#graphInspector', '第一版线框图')
+  await act('focus:1')
+  await check('#graphInspector', '社团活动调研')
+  await search('线框图')
+  await check('#mapHits', '没有匹配')
+  await act('mapClear')
+  await act('map:role')
+  await check('#graphInspector', '产品经理')
+  await act('map:bank')
+  await check('#graphInspector', '岗位练习题')
+  await act('map:g1')
+  await at('#graphCanvas [data-kind="question"]').click()
+  await at('#graphInspector [data-act^="train:"]').click()
+  await check('dialog', '我的作答')
+  await act('close')
+  await act('tab:bank')
+  await at('#bankSearch input').fill('产品')
+  await submit('bankSearch')
+  assert.ok((await page.locator('.question').count()) > 0)
+  total++
+  await act('tab:graph')
+  for (const width of [1280, 1024, 901, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    await at('#graphCanvas').waitFor()
+    if (width === 390) await page.screenshot({ path: 'dist/graph-mobile.png', fullPage: true })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0)
+    await at('#graphCanvas .point:not(.center)').first().click()
+    await act('mapBack')
+    total++
+  }
+  assert.deepEqual(errors, [])
+  console.log('通过 ' + total + '，失败 0')
+} finally {
+  await browser.close()
+}

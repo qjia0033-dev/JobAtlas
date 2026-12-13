@@ -57,6 +57,13 @@ try {
     Promise.all(el.parentElement.getAnimations({ subtree: true }).map((a) => a.finished)),
   )
   await snap('evidence')
+  const left = at('#analysis .match')
+  assert.ok((await left.boundingBox()).x < (await at('.document').boundingBox()).x)
+  count++
+  await act('panel')
+  await check('.reader #note-2[open]', '未做随机对照实验')
+  await act('panel')
+  await check('#analysis #note-2[open]', '未做随机对照实验')
   await act('locate:2')
   await act('replay')
   await check('dialog', '未做随机对照实验')
@@ -101,6 +108,10 @@ try {
   await at('.change[open] textarea').fill(editText + '（核对后保留）')
   await click('.change[open] input')
   await at('#tailor input[name="name"]').fill('数据分析师版 · 核对')
+  await p.setViewportSize({ width: 390, height: 844 })
+  assert.equal(await at('.reader .change[open] textarea').inputValue(), editText + '（核对后保留）')
+  count++
+  await p.setViewportSize({ width: 1440, height: 1020 })
   await act('nav:practice')
   await act('nav:diagnose')
   assert.equal(await at('.change[open] textarea').inputValue(), editText + '（核对后保留）')
@@ -112,6 +123,10 @@ try {
   await submit('tailor')
   await check('.meta', '数据分析师版')
   await check('.match', '0 / 4')
+  await click('.document [data-act="note:2"]')
+  await check('.resume-section.lit', '未做随机对照实验')
+  assert.equal(await p.locator('li.lit').count(), 0)
+  count++
   await act('nav:records')
   await check('#main', '还没有练习记录')
   await act('nav:home')

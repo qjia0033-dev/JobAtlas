@@ -2,13 +2,14 @@ import { build } from 'esbuild'
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
 const read = (file) => readFile(file, 'utf8')
 const base = 'node_modules/pdfjs-dist/'
-const [pdfModule, workerModule, files, html, css, paper, license, cmapLicense, icons] = await Promise.all([
+const [pdfModule, workerModule, files, html, css, paper, graph, license, cmapLicense, icons] = await Promise.all([
   read(base + 'build/pdf.min.mjs'),
   read(base + 'build/pdf.worker.min.mjs'),
   readdir(base + 'cmaps'),
   read('src/index.html'),
   read('src/style.css'),
   read('src/paper.css'),
+  read('src/graph.css'),
   read(base + 'LICENSE'),
   read(base + 'cmaps/LICENSE'),
   read('node_modules/lucide/LICENSE'),
@@ -41,7 +42,7 @@ const bundle = await build({
   ],
 })
 const page = html
-  .replace('/*STYLE*/', () => paper + '\n' + css)
+  .replace('/*STYLE*/', () => paper + '\n' + css + '\n' + graph)
   .replace('/*APP*/', () => bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'))
 
 await mkdir('demo', { recursive: true })

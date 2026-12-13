@@ -1,45 +1,43 @@
 :root {
   color-scheme: light;
   --page: #fff;
-  --side: #f8f9fc;
-  --bar: #f5f7fe;
-  --soft: #f1f3f8;
-  --line: #e2e6ef;
-  --control: #7a8296;
-  --text: #151b2e;
-  --sub: #364055;
-  --muted: #606981;
-  --accent: #4f46e5;
-  --brand: #5045e5;
-  --tint: #efefff;
-  --green: #117251;
-  --orange: #9c4b09;
+  --side: #f6f6f4;
+  --bar: #fff;
+  --soft: #f0f0ee;
+  --line: #dededb;
+  --control: #898984;
+  --text: #161615;
+  --sub: #393937;
+  --muted: #686863;
+  --accent: #22221f;
+  --brand: #1d1d1b;
+  --onBrand: #fff;
+  --tint: #ecece9;
+  --highlight: #ffeb9f;
+  --green: #136649;
+  --orange: #934607;
   --red: #b3263a;
-  --header: 62px;
+  --header: 64px;
   --ring: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
-  --text-ui: 14px;
-  --text-xs: 12px;
-  --radius-pill: 999px;
-  --weight-strong: 600;
-  --accent-text: var(--accent);
-  --accent-soft: var(--tint);
-  --control-line: var(--control);
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #141720;
-  --side: #181c27;
-  --bar: #191e2a;
-  --soft: #242935;
-  --line: #343b4e;
-  --control: #848da7;
-  --text: #eff2fa;
-  --sub: #d1d6e6;
-  --muted: #acb6cb;
-  --accent: #afaaff;
-  --tint: #2b2b4c;
-  --green: #81d9ba;
-  --orange: #ffc185;
+  --page: #1d1d1c;
+  --side: #151514;
+  --bar: #1d1d1c;
+  --soft: #30302e;
+  --line: #40403c;
+  --control: #888883;
+  --text: #fafaf7;
+  --sub: #dfdfdc;
+  --muted: #b6b6b0;
+  --brand: #efefec;
+  --onBrand: #111;
+  --accent: #f8f8f3;
+  --tint: #383834;
+  --highlight: #705818;
+  --green: #89dcbc;
+  --orange: #ffc68f;
   --red: #ff9baf;
 }
 * {
@@ -123,7 +121,7 @@ button {
   justify-content: center;
   gap: 7px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 5px;
   padding: 5px 9px;
   background: none;
   transition: transform 0.12s;
@@ -160,12 +158,12 @@ button:disabled {
   background: var(--brand);
   font-size: 14px;
   border-color: transparent;
-  color: #fff;
+  color: var(--onBrand);
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .primary:hover {
-  background: #4037c6;
+  background: color-mix(in srgb, var(--brand) 82%, var(--page));
 }
 .outline:hover,
 .ws-preview-restore:hover {
@@ -190,7 +188,7 @@ textarea {
   width: 100%;
   background: var(--page);
   border: 1px solid var(--control);
-  border-radius: 8px;
+  border-radius: 5px;
   padding: 8px 10px;
   outline: none;
   display: block;
@@ -281,7 +279,7 @@ label {
   align-items: center;
 }
 #top {
-  max-width: 1520px;
+  max-width: 1800px;
   margin: auto;
   height: calc(var(--header) - 1px);
   padding: 0 clamp(18px, 3vw, 52px);
@@ -289,8 +287,10 @@ label {
 }
 .word {
   padding: 0;
-  font-size: 18px;
-  letter-spacing: -0.045em;
+  font:
+    700 24px/1.1 Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
   font-weight: 700;
   gap: 9px;
 }
@@ -298,7 +298,7 @@ label {
   background: none;
 }
 .nav-links {
-  margin-left: auto;
+  margin-left: 14px;
   gap: 10px;
 }
 .nav-links button,
@@ -308,9 +308,12 @@ label {
 }
 .nav-links .chosen {
   color: var(--accent);
+  background: var(--tint);
+  font-weight: 600;
 }
 .utilities {
-  gap: 14px;
+  margin-left: auto;
+  gap: 9px;
 }
 .utilities:before {
   content: '';
@@ -330,17 +333,14 @@ label {
   display: none;
 }
 .wb {
-  max-width: 1520px;
-  padding: 22px clamp(18px, 3vw, 52px);
-  margin: 0 auto;
+  max-width: 1800px;
+  margin: auto;
 }
 .ws-layout {
   display: grid;
-  grid-template-columns: var(--ws-assistant-size, clamp(340px, 30vw, 460px)) 24px minmax(0, 1fr);
-  height: calc(100dvh - var(--header) - 44px);
-  min-height: 520px;
-  outline: 1px solid var(--line);
-  border-radius: 12px;
+  grid-template-columns: var(--ws-assistant-size, clamp(330px, 30vw, 470px)) 24px minmax(0, 1fr);
+  height: calc(100dvh - var(--header));
+  min-height: 500px;
   overflow: hidden;
 }
 .ws-layout > * {
@@ -350,14 +350,15 @@ label {
 .ws-assistant {
   display: flex;
   flex-direction: column;
-  background: var(--side);
-  padding: 0 clamp(16px, 2vw, 32px) 24px;
+  background: var(--page);
+  padding: 0 clamp(16px, 2.4vw, 42px) 22px;
   container-type: inline-size;
 }
 .ws-products {
   overflow: auto;
   container-type: inline-size;
   padding-right: 1px;
+  padding-left: clamp(0px, 1vw, 22px);
 }
 .ws-split-handle {
   position: relative;
@@ -419,8 +420,7 @@ html.ws-split-dragging * {
   }
 }
 .ws-context {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 17px 0 10px;
 }
 #context h2 {
   font-weight: 500;
@@ -430,27 +430,17 @@ html.ws-split-dragging * {
   padding: 6px;
   color: var(--muted);
 }
-.jobPick {
-  padding: 0;
-  gap: 8px;
-  text-align: left;
-  font-weight: 600;
-  font-size: 16px;
-  margin: 10px 0 16px;
+.quick {
+  gap: 16px;
 }
-.jobPick:hover {
-  color: var(--accent);
-  background: none;
+#context .quick .text {
+  color: var(--sub);
 }
-.quick button {
-  background: transparent;
-}
-@container (max-width:255px) {
-  .quick button {
-    padding: 5px 7px;
+@container (max-width:310px) {
+  .quick {
+    gap: 9px;
   }
-  .quick svg,
-  .application .mark {
+  .quick .text svg {
     display: none;
   }
 }
@@ -471,76 +461,60 @@ html.ws-split-dragging * {
   scrollbar-width: thin;
   padding: 0 12px 18px;
 }
-.hint {
-  padding: 22px 0;
-}
-.hint p {
-  margin: 7px 0 6px;
-  font-size: 14px;
-  line-height: 1.8;
-}
 .pinned {
-  padding: 17px 0;
-  border-block: 1px solid var(--line);
-}
-.pinned h3 {
-  font-size: 13px;
-}
-.pinned > .between {
-  margin-bottom: 10px;
+  position: relative;
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 4px 2px 15px;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
 }
 .application {
-  display: flex;
-  width: 100%;
-  text-align: left;
-  justify-content: flex-start;
-  gap: 12px;
-  padding: 11px 10px;
-}
-.application small {
   display: block;
-  margin-top: 3px;
+  text-align: left;
+  padding: 10px;
+  flex: 1 0 30%;
+  min-width: 92px;
+  line-height: 1.5;
 }
-.application > small {
-  margin-left: auto;
+.application[aria-pressed='true'] {
+  background: var(--tint);
+}
+.application small,
+.application strong,
+.application span {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
   white-space: nowrap;
 }
-.application.current {
-  border: 1px solid var(--line);
-  background: var(--page);
+.application small {
+  margin-top: 2px;
+}
+.application span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
 }
 .mark {
+  color: var(--muted);
+  font:
+    12px ui-monospace,
+    monospace;
   display: inline-grid;
-  width: 32px;
-  height: 32px;
-  flex: none;
   place-items: center;
-  border-radius: 8px;
-  color: #fff;
-}
-.c0 {
-  background: #345f80;
-}
-.c1 {
-  background: #337669;
-}
-.c2 {
-  background: #ac623e;
-}
-.c3 {
-  background: #6e659b;
+  background: var(--soft);
+  width: 28px;
+  height: 28px;
 }
 .lookup {
-  margin-top: 18px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
 }
 .lookup b {
   display: block;
-  width: fit-content;
-  margin-left: auto;
-  font-weight: 400;
-  padding: 6px 12px;
-  background: var(--tint);
-  border-radius: 10px;
+  font-size: 15px;
 }
 .lookup p {
   margin-top: 12px;
@@ -571,6 +545,9 @@ html.ws-split-dragging * {
   border-radius: 20px;
 }
 #assistantForm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   background: var(--page);
   border: 1px solid var(--control);
   border-radius: 16px;
@@ -582,12 +559,13 @@ html.ws-split-dragging * {
   box-shadow: none;
   outline: none;
   padding: 2px;
-  height: 76px;
+  height: 32px;
   resize: none;
   font-size: 14px;
 }
 #assistantForm .row {
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 4px;
 }
 #assistantForm small {
   margin-right: auto;
@@ -601,7 +579,7 @@ html.ws-split-dragging * {
 }
 #assistantSend {
   background: var(--brand);
-  color: #fff;
+  color: var(--onBrand);
 }
 #assistantSend:active {
   transform: scale(0.93);
@@ -635,7 +613,7 @@ html.ws-split-dragging * {
   background: var(--page);
   z-index: 3;
   border-bottom: 1px solid var(--line);
-  padding: 4px 12px 0 0;
+  padding: 0 12px 0 0;
 }
 .steps button {
   height: 52px;
@@ -652,7 +630,6 @@ html.ws-split-dragging * {
   font-weight: 600;
   border-bottom-color: currentColor;
 }
-.step-number,
 .note-number {
   display: inline-grid;
   place-items: center;
@@ -670,19 +647,18 @@ html.ws-split-dragging * {
   color: var(--accent);
   border-color: transparent;
 }
-.steps button[aria-current] .step-number,
 .note-number:hover,
 details[open] > summary .note-number,
-.lit .note-number {
+.note-number.lit {
   background: var(--brand);
-  color: white;
+  color: var(--onBrand);
   border-color: var(--brand);
 }
 #main {
-  padding: 0 24px 30px 0;
+  padding: 0 clamp(20px, 3.2vw, 60px) 30px 0;
 }
 .heading {
-  padding: 22px 0 20px;
+  padding: 24px 0;
   gap: 16px;
 }
 .heading p {
@@ -711,110 +687,84 @@ details[open] > summary .note-number,
 .meta {
   min-width: 0;
 }
-.ws-resume-paper {
-  border: 1px solid var(--line);
-  font-size: 13px;
+.jobHead h1 {
+  font-size: 25px;
+  letter-spacing: -0.03em;
 }
-.r2 .ws-resume-paper {
-  --rt-px: 23px;
-  --rt-py: 22px;
+.reader.docked {
+  display: block;
+  border: 0;
 }
-.r2 .ws-resume-paper .rt-head {
-  background: #367774;
-  padding-block: 18px;
+.docked .document {
+  padding: 0;
 }
-.r2 .ws-resume-paper .rt-head .resume-contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 22px;
-  font-size: 13px;
+.docked .paperViews {
+  display: none;
 }
-.r2 .ws-resume-paper .rt-head h2 {
-  margin-bottom: 4px;
+.docked .paperTop {
+  padding-top: 0;
 }
-.r2 .ws-resume-paper .resume-section > h3.rt-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-.r2 .ws-resume-paper .rt-icon {
-  background: #408480;
-  width: 23px;
-  height: 25px;
-}
-.r2 .ws-resume-paper .resume-entry-head {
-  flex-wrap: wrap;
-  gap: 0 10px;
-  font-size: 13px;
-}
-.resume-entry-head span {
-  color: var(--muted);
-  font-size: 12px;
-}
-.ws-resume-paper li {
-  color: var(--sub);
-  scroll-margin: calc(var(--header) + 58px) 0 15px;
-}
-.ws-resume-paper .note-number {
-  margin-inline: 5px;
-  vertical-align: middle;
-  position: relative;
-  top: -1px;
-}
-.ws-resume-paper .lit > span {
-  background: var(--tint);
-  color: var(--text);
+@media screen {
+  .ws-products:has(.docked),
+  .ws-split-handle:has(+ .ws-products .docked),
+  .ws-products:has(.docked) .steps {
+    background: var(--side);
+  }
+  .reader.docked .document {
+    display: block;
+  }
+  .ws-resume-paper {
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 4px #00000004;
+  }
 }
 .match {
   border-left: 1px solid var(--line);
   min-width: 0;
   padding-left: 20px;
 }
+#analysis .match {
+  padding: 0;
+  border: 0;
+}
 .score,
 .diagnosisIntro {
-  padding: 20px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--line);
 }
 .score p,
 .diagnosisIntro p {
   font-size: 13px;
-  margin-top: 6px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.need > .between {
+  padding: 22px 0 8px;
+}
+.need h2 {
+  font-size: 17px;
+}
+.resultLine {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.resultLine .rating {
+  font-size: 13px;
+  border: none;
   color: var(--muted);
 }
-.total {
-  color: var(--muted);
-  margin: 9px 0 10px;
-  font-size: 13px;
+.rating summary {
+  padding: 0;
+  gap: 5px;
 }
 .scoreNumber {
   color: var(--text);
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-size: 16px;
 }
-.score-track {
-  height: 5px;
-  border-radius: 50px;
-  background: var(--line);
-  overflow: hidden;
-}
-.score-track span {
-  display: block;
-  height: 100%;
-  background: var(--brand);
-  border-radius: inherit;
-}
-.score-line {
-  display: grid;
-  align-items: center;
-  gap: 10px;
-  grid-template-columns: 42px minmax(0, 1fr) 23px;
+.rating p {
   margin-top: 6px;
-  font-size: 13px;
-  color: var(--sub);
 }
-.need h2 {
-  margin: 18px 0 4px;
-}
+
 details {
   border-bottom: 1px solid var(--line);
   scroll-margin-top: calc(var(--header) + 58px);
@@ -849,8 +799,8 @@ summary:hover {
 .req summary,
 .change summary {
   align-items: start;
-  font-size: 13px;
-  padding: 14px 0;
+  font-size: 14px;
+  padding: 15px 0;
 }
 .req summary svg,
 .change summary svg {
@@ -861,7 +811,9 @@ summary:hover {
   font-size: 13px;
 }
 .proof p {
-  margin-bottom: 4px;
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+  margin-bottom: 8px;
 }
 .progressRow {
   padding: 16px 0;
@@ -1168,7 +1120,7 @@ dialog::backdrop {
   align-items: center;
   padding: 10px;
   gap: 10px;
-  border-radius: 8px;
+  border-radius: 5px;
   border: 1px solid var(--line);
   cursor: pointer;
 }
@@ -1236,9 +1188,7 @@ mark {
   .match {
     padding-left: 14px;
   }
-  .r2 .ws-resume-paper {
-    --rt-px: 16px;
-  }
+
   .board {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1292,9 +1242,7 @@ mark {
   .steps button {
     height: 44px;
   }
-  .step-number {
-    display: none;
-  }
+
   .boardBar select {
     min-width: 96px;
   }
@@ -1327,9 +1275,6 @@ mark {
   }
 }
 @media (max-width: 1100px) {
-  .wb {
-    padding-inline: 16px;
-  }
   .ws-assistant {
     padding-inline: 20px;
   }
@@ -1348,6 +1293,7 @@ mark {
     outline: none;
   }
   .ws-products {
+    padding-left: 0;
     overflow: visible;
   }
   .ws-assistant,
@@ -1406,7 +1352,7 @@ mark {
 }
 @media (max-width: 740px) {
   :root {
-    --header: 96px;
+    --header: 88px;
   }
   #top {
     flex-wrap: wrap;
@@ -1416,7 +1362,7 @@ mark {
     gap: 2px;
   }
   .word {
-    font-size: 16px;
+    font-size: 20px;
   }
   .word svg {
     width: 26px;
@@ -1425,11 +1371,12 @@ mark {
   .nav-links {
     order: 3;
     flex-basis: 100%;
+    margin-left: 0;
     justify-content: space-between;
     gap: 0;
   }
   .nav-links button {
-    font-size: 12px;
+    font-size: 13px;
     flex: 1;
     flex-direction: column;
     gap: 2px;
@@ -1504,6 +1451,8 @@ mark {
   }
   .ws-resume-paper {
     border: none;
+    max-width: none;
+    padding: 0;
   }
   body,
   .ws-resume-paper {
@@ -1514,7 +1463,8 @@ mark {
     color: var(--text);
     background: white;
   }
-  .ws-resume-paper .lit > span {
+  .ws-resume-paper .resume-section.lit li > span,
+  .ws-resume-paper li.lit > span {
     background: none;
   }
   .resume-section {
@@ -1550,4 +1500,12 @@ mark {
 }
 .evaluation .quote {
   border-color: var(--orange);
+}
+
+.question summary > small {
+  flex: none;
+  white-space: nowrap;
+}
+.question summary > div {
+  min-width: 0;
 }

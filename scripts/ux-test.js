@@ -49,7 +49,7 @@ try {
         const css = getComputedStyle(n)
         return [css.borderTopColor, css.boxShadow, getComputedStyle(n.querySelector('textarea')).boxShadow]
       })
-      assert.equal(styles[0], 'rgb(79, 70, 229)')
+      assert.equal(styles[0], 'rgb(34, 34, 31)')
       assert.match(styles[1], /0px 0px 0px 1px/)
       assert.match(styles[1], /0px 0px 0px 4px/)
       assert.equal(styles[2], 'none')

@@ -1,70 +1,35 @@
 # RoleTrace · 求职工作区
 
-**[中文案例 PDF](docs/RoleTrace-zh.pdf)　 /　 [Case study in English](docs/RoleTrace-en.pdf)　 /　 [离线工作区](demo/RoleTrace.html)　 /　 [检索评估](eval/README.md)**
+**江倩**　独立完成产品设计、UI/UX、开发与测试。
 
-投递之后，简历还会继续修改。等到收到面试邀请，怎么找回那家公司收到的版本，确认当时写过什么？
+面试前，怎么找回投出的简历，知道该练什么？我把每份申请的岗位要求、简历原文和练习题连成了一张可检索的图。
 
-我把**一次申请**作为数据管理的基本单位。每个岗位有自己的简历版本、证据和练习记录。记录投递时，系统留存当时的简历，后续再改稿也不会覆盖它。
+[下载工作区](https://github.com/qjia0033-dev/RoleTrace/raw/refs/heads/main/demo/RoleTrace.html)　·　[案例 PDF](docs/RoleTrace.pdf)　·　[演示文稿](docs/RoleTrace.pptx)　·　[English](docs/RoleTrace-en.pdf)　·　[技术实测](ENGINEERING.md)
 
-我独立完成了产品设计、UI/UX 和前后端开发。这个仓库提取了可在浏览器本机运行的工作区与校验逻辑，访客无需账号或个人简历。
+[![面试准备图谱，从岗位要求追到简历原文和练习题](docs/images/network.png)](docs/images/network.png)
 
-![RoleTrace 工作区，点第 3 条要求可核对简历中关于实验方法的原句](docs/images/evidence.png)
+下载后用 Chrome 或 Edge 打开，进入 **面试准备** 搜 `SQL`。点击经历或连线查看依据，也可以从原句出一道追问。内置虚构案例，无需上传简历。
 
-图中第 3 条要求是设计 A/B 实验。候选人有改版前后的对比数据，原文也明确写了没有做随机对照。我把两段文字放在同一屏，点任一侧的编号都能定位到另一侧。
+## 关键设计
 
-## 为什么要保留人工核对
+| 问题 | 实现 |
+| --- | --- |
+| 为什么推荐这道题？ | 我按岗位和简历检索五组题。点[图谱连线](docs/images/graph.png)查看来源，用户可以自己[关联练习题](src/preparation.js)。 |
+| 做了前后对比，就能写成 A/B 实验吗？ | [编号联动](docs/images/evidence.png)让人能直接核对实验条件。[逐条改稿](docs/images/tailor.png)只保存勾选的修改。 |
+| 一份简历继续改，怎么保留投递记录？ | 每次投递都[保存独立副本](src/core/task.js)。后续练习读取原副本，缺失时明确报错。 |
+| 做过搜索页原型，能证明写过前端代码吗？ | [32 条检索实测](eval/README.md)中，8 条缺少依据的要求仍有 4 条返回候选。因此，检索只给出建议，由本人确认。 |
 
-我用四份虚构简历做了一次[可复现的检索评估](eval/README.md)。先为每条要求标注支持它的经历，再把要求和简历交给工作区使用的检索程序。程序看不到标注。
+[查看动图，从改稿到投递](docs/images/walkthrough.gif)　·　[从原文出题](docs/runbook.md#从准备图谱核对一次追问)
 
-| 输入 | 本次结果 | 产品处理 |
-| --- | --- | --- |
-| 岗位和简历直接使用相同术语 | 首条命中 12 / 12 | 在要求旁展示候选原文 |
-| 同一能力换一种中文说法 | 首条命中 4 / 12 | 允许从完整简历中另选依据 |
-| 简历没有相关经历 | 仍返回候选 4 / 8 | 保留「待补充」选项，不自动确认 |
+## 本地运行
 
-其中一条要求是「负责搜索页面的前端开发」，检索程序找到了 Figma 搜索页原型。两者谈的是同一个页面，但这段经历只能证明交互设计。**全部 32 条要求都保留了待核对状态。**
-
-工作区右上角的「检索评估」会在浏览器里重新执行这组样本，并展示偏差。结果只描述这批输入，不能用来预测录用率。
-
-## 三个可以在代码中核对的决定
-
-| 情况 | 处理方式 | 实现 |
-| --- | --- | --- |
-| 为另一家公司修改简历 | 采纳前对照经历编号、位置和原文，另存新版本。投递后读取快照，快照缺失就中止。 | [原句修改](src/tailor.js) · [投递快照](src/core/task.js) |
-| 同一问题用于不同岗位 | 每个岗位和版本分别保存核对结果、答案和复习进度。选题结合岗位要求、行业和已答题目。 | [工作区状态](src/workspace.js) · [选题](src/core/questions-for-job.js) |
-| 点评引用了简历或回答中不存在的内容 | 校验经历编号及逐字引文，拒绝找不到出处的引用。语义和因果关系保留给人判断。 | [校验逻辑](src/core/training.js) · [回归测试](test/workspace.test.js) |
-
-[简历批注](docs/images/tailor.png)　·　[投递看板](docs/images/board.png)　·　[回答复盘](docs/images/review.png)　·　[手机布局](docs/images/mobile.png)　·　[暗色界面](docs/images/dark.png)
-
-## 运行与验证
-
-下载 [RoleTrace.html](demo/RoleTrace.html) 后用桌面 Chrome 或 Edge 打开。示例中的分项评分、匹配标注和点评是预设输入。加权计算、逐字引文校验、检索和状态变化由程序执行。
-
-导入自有材料时，支持带文字层的 PDF、DOCX 和 UTF-8 TXT，单个文件最多 10 MB。浏览器在本机读取文字，由用户核对后保存。个人材料不会套用示例分数。离线版不连接模型，也不会代为投递。记录以明文保存在当前浏览器，可通过「使用与隐私」重置。
-
-<details>
-<summary>从源码运行，复现评估和浏览器验收</summary>
-
-使用 Node.js 22.13 或以上版本。`npm start` 在 [本机 4173 端口](http://127.0.0.1:4173/) 提供工作区。
+使用 Node.js 22.13 或更新版本。[下载完整项目](https://github.com/qjia0033-dev/RoleTrace/archive/refs/heads/main.zip) 后解压，打开 `index.html` 浏览作品页。
 
 ```sh
 npm ci
 npm start
 ```
 
-检索评估可单独运行。脚本用内置样本生成 [eval/README.md](eval/README.md)，记录运行环境和样本摘要。中文分词随运行环境可能有所变化。
+[系统架构](docs/architecture.md)　·　[使用与排障](docs/runbook.md)　·　[测试方法](ENGINEERING.md#如何复测)　·　[两页中文案例](docs/RoleTrace-zh.pdf)
 
-```sh
-node eval/run.js
-npm test
-npx playwright install chromium
-npm run test:browser
-npm run test:ux
-npm run portfolio
-```
-
-[浏览器流程](scripts/browser.js)操作最终 HTML，并刷新界面截图。[十条交互验收](scripts/ux-test.js)检查焦点、亮暗对比、动效、数字与换行、操作反馈、输入法、滚动、悬停提示、嵌套圆角和分屏。测试使用合成资料及手机视口模拟。
-
-`npm run demo` 重新生成单文件工作区，内含 PDF.js、字体映射、Lucide 图标和许可说明。中英文案例的可编辑源文件位于 [docs](docs/)。
-
-</details>
+工作区在浏览器本机运行，不提交申请。评分与点评来自预设案例，导入资料只保存在当前浏览器。

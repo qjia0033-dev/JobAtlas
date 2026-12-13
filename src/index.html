@@ -6,21 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>RoleTrace · 求职工作区</title><style>/*STYLE*/</style>
 </head>
-<body class="r2">
+<body>
 <header class="top"><div class="wrap" id="top"></div></header>
 <div class="wrap wb">
   <div class="ws-layout" id="workspaceLayout">
-    <aside id="assistantPanel" class="ws-assistant" aria-label="求职助手">
+    <aside id="assistantPanel" class="ws-assistant" aria-label="申请与检索">
       <div class="ws-context"><div id="context"></div></div>
       <div class="scrollArea">
-        <div id="assistantConversation" role="log" aria-label="当前岗位与检索记录">
-          <div id="advice"></div><div id="history" aria-live="polite"></div>
+        <div id="assistantConversation" aria-label="当前岗位与检索记录">
+          <div id="advice"></div><div id="analysis"></div><div id="history" role="log" aria-label="检索记录" aria-live="polite"></div>
         </div>
       </div>
       <form id="assistantForm">
-        <textarea aria-label="查找简历原文" id="assistantInput" placeholder="在简历中查找经历，例如 SQL" name="query" maxlength="300" rows="3"></textarea>
+        <textarea aria-label="查找简历原文" id="assistantInput" placeholder="查找简历原文" name="query" maxlength="300" rows="1"></textarea>
         <div class="row">
-          <small>仅在本机查找</small>
           <button id="assistantClear" type="button" aria-label="清空查找记录" data-tip="清空记录" data-act="clearSearch"></button>
           <button id="assistantSend" aria-label="查找" data-tip="查找" type="submit"></button>
         </div>

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="江倩独立设计与开发的求职工作区。按岗位核对简历原文，保留每次投递的版本。含离线试用和检索实测。"
+    />
+    <title>江倩 · RoleTrace 求职工作区</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+        --ink: #141412;
+        --muted: #61615c;
+        --hair: #deded9;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: white;
+        font:
+          15px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft Yahei',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        text-underline-offset: 5px;
+        cursor: pointer;
+      }
+      button {
+        padding: 0;
+        border: none;
+        background: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .shell {
+        width: min(90%, 1370px);
+        margin: auto;
+      }
+      header,
+      nav,
+      footer,
+      .controls,
+      .bar,
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      header,
+      footer,
+      .bar {
+        justify-content: space-between;
+      }
+      header {
+        min-height: 86px;
+        border-bottom: 1px solid var(--hair);
+        font-size: 14px;
+      }
+      .identity {
+        gap: 16px;
+      }
+      .identity strong {
+        font-size: 20px;
+        letter-spacing: 0.06em;
+      }
+      .identity span {
+        color: var(--muted);
+        border-left: 1px solid var(--hair);
+        padding-left: 16px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(270px, 0.81fr) 2fr;
+        gap: 5%;
+        align-items: center;
+        padding: clamp(38px, 7vh, 80px) 0;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font:
+          700 clamp(50px, 5.05vw, 82px) / 1.05 Arial,
+          sans-serif;
+        letter-spacing: -0.066em;
+        margin-left: -0.044em;
+      }
+      h2 {
+        font-size: clamp(22px, 1.8vw, 29px);
+        letter-spacing: 0.02em;
+        margin: 9px 0 16px;
+      }
+      .summary {
+        color: #4e4e4b;
+        font-size: 17px;
+        max-width: 19em;
+        text-wrap: balance;
+        line-height: 1.8;
+      }
+      .start {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        background: var(--ink);
+        color: white;
+        border-radius: 5px;
+        padding: 12px 20px;
+        font-weight: 550;
+        font-size: 15px;
+        margin-top: 26px;
+      }
+      .start:focus-visible {
+        outline-color: var(--ink);
+      }
+      .start:hover {
+        background: #383835;
+      }
+      .start span {
+        font-size: 19px;
+        line-height: 1;
+        font-family: Arial;
+      }
+      .meta {
+        margin-top: 54px;
+        display: grid;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .meta p {
+        display: flex;
+        gap: 20px;
+      }
+      .meta span {
+        color: var(--muted);
+        flex: none;
+      }
+      .controls {
+        gap: clamp(15px, 2.3vw, 34px);
+        margin-bottom: 18px;
+      }
+      .controls button {
+        color: var(--muted);
+        padding: 8px 0;
+        border-bottom: 2px solid transparent;
+        font-size: 15px;
+      }
+      .controls button[aria-selected='true'] {
+        font-weight: 600;
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .controls button:hover {
+        color: #000;
+      }
+      .picture {
+        width: 100%;
+        aspect-ratio: 1440/1020;
+        background: #f6f6f4;
+        border: 1px solid var(--hair);
+        display: grid;
+        place-items: center;
+        cursor: zoom-in;
+        overflow: hidden;
+      }
+      .picture img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        min-height: 0;
+        min-width: 0;
+      }
+      .fit img {
+        width: 95%;
+        height: 90%;
+        object-fit: contain;
+      }
+      figcaption {
+        min-height: 3.5em;
+        padding-top: 13px;
+        line-height: 1.65;
+        color: #494944;
+        font-size: 14px;
+        text-wrap: pretty;
+      }
+      footer {
+        border-top: 1px solid var(--hair);
+        padding: 21px 0 32px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      dialog {
+        margin: auto;
+        padding: 0;
+        border: 0;
+        color: var(--ink);
+        background: white;
+      }
+      dialog::backdrop {
+        background: #181818ad;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      #viewer[open],
+      #demo[open] {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+      }
+      .bar {
+        padding: 8px 20px;
+        gap: 8px;
+        border-bottom: 1px solid var(--hair);
+        font-size: 14px;
+      }
+      .bar button {
+        padding: 4px 8px;
+        font-weight: 600;
+      }
+      .bar button:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #viewer .sheet {
+        overflow: auto;
+        display: grid;
+        background: #f5f5f3;
+      }
+      #viewer img {
+        display: block;
+        max-height: 100%;
+        max-width: 100%;
+        margin: auto;
+        cursor: zoom-in;
+      }
+      #viewer .zoomed {
+        display: block;
+      }
+      #viewer .zoomed img {
+        max-width: none;
+        max-height: none;
+        width: max(1050px, 130vw);
+        cursor: zoom-out;
+      }
+      iframe {
+        border: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      @media (min-width: 901px) and (max-height: 810px) {
+        main {
+          padding: 22px 0;
+        }
+        header {
+          min-height: 65px;
+        }
+        .shell {
+          max-width: 1170px;
+        }
+        .meta {
+          margin-top: 36px;
+        }
+      }
+      @media (min-width: 901px) and (max-width: 1150px) {
+        .meta p {
+          gap: 12px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 900px) {
+        .shell {
+          width: min(91%, 720px);
+        }
+        header {
+          min-height: 68px;
+        }
+        main {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 32px 0;
+        }
+        .intro {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+        }
+        h1 {
+          font-size: clamp(40px, 7.3vw, 58px);
+        }
+        h2 {
+          margin: 5px 0 0;
+          font-size: 21px;
+        }
+        .summary,
+        .meta {
+          grid-column: 1/-1;
+        }
+        .summary {
+          margin-top: 12px;
+          font-size: 16px;
+          max-width: none;
+        }
+        .start {
+          grid-area: 1/2/3/3;
+          margin: 0;
+          gap: 10px;
+          padding: 11px 14px;
+          font-size: 14px;
+        }
+        .meta {
+          margin-top: 14px;
+          display: flex;
+          gap: 12px 24px;
+          flex-wrap: wrap;
+          color: var(--muted);
+          font-size: 13px;
+        }
+        .meta p {
+          gap: 10px;
+        }
+        .meta p:last-child {
+          display: none;
+        }
+        .controls {
+          margin-bottom: 12px;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .controls button {
+          font-size: 14px;
+        }
+        footer {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        nav {
+          gap: 17px;
+          font-size: 13px;
+        }
+        .identity {
+          gap: 10px;
+        }
+        .identity span {
+          padding-left: 10px;
+          font-size: 12px;
+        }
+        .identity strong {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 510px) {
+        .identity span {
+          display: none;
+        }
+        header {
+          min-height: 58px;
+        }
+        nav {
+          gap: 14px;
+        }
+        .start {
+          padding: 10px 13px;
+        }
+        .summary {
+          font-size: 15px;
+        }
+        .controls {
+          gap: 4px;
+        }
+        .bar {
+          padding: 8px;
+        }
+        .bar span {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 360px) {
+        .start span {
+          display: none;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        nav {
+          gap: 10px;
+          font-size: 12px;
+        }
+        .controls button {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="identity"><strong>江倩</strong><span>FDE 作品集</span></div>
+        <nav aria-label="项目资料">
+          <a href="docs/RoleTrace.pdf" download="RoleTrace.pdf">案例 PDF ↓</a>
+          <a href="docs/RoleTrace.pptx" download="RoleTrace.pptx">PPT ↓</a>
+          <a data-repository href="https://github.com/qjia0033-dev/RoleTrace" target="_blank" rel="noopener"
+            >GitHub ↗</a
+          >
+        </nav>
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="name">
+          <h1 id="name">RoleTrace</h1>
+          <h2>求职工作区</h2>
+          <p class="summary">核对简历，按岗位准备面试。</p>
+          <button class="start" aria-haspopup="dialog">试用工作区 <span aria-hidden="true">↗</span></button>
+          <div class="meta">
+            <p><span>独立完成</span>产品设计、UI/UX、开发与测试</p>
+            <p><span>技术实现</span>JavaScript、BM25、图检索</p>
+          </div>
+        </section>
+        <section aria-label="项目案例">
+          <div role="tablist" class="controls" aria-label="选择案例">
+            <button role="tab" id="graph" aria-selected="true" aria-controls="graph-panel">面试图谱</button>
+            <button role="tab" id="source" aria-selected="false" aria-controls="source-panel" tabindex="-1">
+              原文核对
+            </button>
+            <button role="tab" id="copy" aria-selected="false" aria-controls="copy-panel" tabindex="-1">
+              投递版本
+            </button>
+            <button role="tab" id="check" aria-selected="false" aria-controls="check-panel" tabindex="-1">
+              检索评估
+            </button>
+          </div>
+          <figure role="tabpanel" id="graph-panel" aria-labelledby="graph">
+            <button class="picture" aria-label="放大准备图谱">
+              <img alt="数据分析师的岗位要求、简历经历和关联追问，虚线表示待核对" src="docs/images/network.png" />
+            </button>
+            <figcaption>我把岗位要求、简历和练习题连成一张图。试用时搜 SQL，点连线就能核对出处。</figcaption>
+          </figure>
+          <figure role="tabpanel" id="source-panel" aria-labelledby="source" hidden>
+            <button class="picture" aria-label="放大原文核对截图">
+              <img alt="第 3 条岗位要求与简历中未做随机对照实验的原句" src="docs/images/evidence.png" />
+            </button>
+            <figcaption>我用编号连接岗位要求和简历原句。第 3 条有前后对比，却没做随机对照。</figcaption>
+          </figure>
+
+          <figure role="tabpanel" id="copy-panel" aria-labelledby="copy" hidden>
+            <button class="picture fit" aria-label="放大投递版本截图">
+              <img
+                alt="四份申请使用各自保留的版本，澄海科技对应单独修改的简历"
+                src="docs/images/submissions.png"
+              />
+            </button>
+            <figcaption>我为每次投递保存独立副本。简历再改，面试练习仍能读到当时的版本。</figcaption>
+          </figure>
+          <figure role="tabpanel" id="check-panel" aria-labelledby="check" hidden>
+            <button class="picture fit" aria-label="放大检索评估截图">
+              <img alt="BM25 检索结果把搜索页原型误当成前端开发的候选经历" src="docs/images/evaluation.png" />
+            </button>
+            <figcaption>我用 32 条要求实测 BM25。8 条没有依据，仍有 4 条返回候选，因此保留人工核对。</figcaption>
+          </figure>
+        </section>
+      </main>
+      <footer>
+        <span>内置虚构案例，无需上传简历。</span
+        ><a
+          data-repository
+          href="https://github.com/qjia0033-dev/RoleTrace/blob/main/ENGINEERING.md"
+          target="_blank"
+          rel="noopener"
+          >查看工程实测 ↗</a
+        >
+      </footer>
+    </div>
+    <dialog id="viewer" aria-label="界面截图">
+      <div class="bar"><span>点图缩放</span><button type="button" data-close>关闭 ×</button></div>
+      <div class="sheet"><img alt="" /></div>
+    </dialog>
+    <dialog id="demo" aria-label="试用工作区">
+      <div class="bar">
+        <button type="button" data-close>← 返回作品页</button><span>资料只保存在此浏览器</span>
+      </div>
+      <iframe name="roletrace-preparation" title="RoleTrace 求职工作区"></iframe>
+    </dialog>
+    <template id="payload"></template>
+    <script>
+      const tabs = [...document.querySelectorAll('[role=tab]')]
+      function select(tab) {
+        for (const b of tabs) {
+          const on = b === tab
+          b.setAttribute('aria-selected', on)
+          b.tabIndex = on ? 0 : -1
+          document.getElementById(b.getAttribute('aria-controls')).hidden = !on
+        }
+      }
+      tabs.forEach((b, i) => {
+        b.onclick = () => select(b)
+        b.onkeydown = (e) => {
+          const next = {
+            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+            ArrowRight: (i + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1,
+          }[e.key]
+          if (next === undefined) return
+          e.preventDefault()
+          select(tabs[next])
+          tabs[next].focus()
+        }
+      })
+      const viewer = document.querySelector('#viewer')
+      const sheet = viewer.querySelector('.sheet')
+      const big = sheet.querySelector('img')
+      for (const b of document.querySelectorAll('.picture')) {
+        b.onclick = () => {
+          const picture = b.querySelector('img')
+          big.src = picture.src
+          big.alt = picture.alt
+          sheet.classList.remove('zoomed')
+          viewer.showModal()
+          sheet.scrollTo(0, 0)
+        }
+      }
+      big.onclick = (e) => {
+        const rect = big.getBoundingClientRect()
+        const x = (e.clientX - rect.left) / rect.width,
+          y = (e.clientY - rect.top) / rect.height
+        if (sheet.classList.toggle('zoomed'))
+          sheet.scrollTo(
+            x * big.clientWidth - sheet.clientWidth / 2,
+            y * big.clientHeight - sheet.clientHeight / 2,
+          )
+      }
+      document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog').close()))
+      const demo = document.querySelector('#demo')
+      const frame = demo.querySelector('iframe')
+      document.querySelector('.start').onclick = () => {
+        demo.showModal()
+        if (frame.hasAttribute('src') || frame.hasAttribute('srcdoc')) return
+        const encoded = document.querySelector('#payload').content.textContent.trim()
+        if (encoded)
+          frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)))
+        else frame.src = 'demo/RoleTrace.html#preparation'
+      }
+    </script>
+  </body>
+</html>
