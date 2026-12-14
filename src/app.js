@@ -1,3 +1,12 @@
+import {
+  emptyWorkspace,
+  postingUrl,
+  validatePosting,
+  editApplication,
+  removeApplication,
+  removeResume,
+} from './core/personal.js'
+import { exportBackup, readBackup, MAX_BACKUP_BYTES } from './core/backup.js'
 import { practiceProgress, updateDraft } from './core/practice-progress.js'
 import { mountAtlas } from './atlas.js'
 let disposeMemory
@@ -269,10 +278,27 @@ function restoreDraft() {
 }
 function render() {
   const job = current()
-  topbar()
+  if (job && !W.isExample(job) && window.parent !== window)
+    window.parent.postMessage('jobatlas:personal', '*')
   mapView?.dispose()
   disposeMemory?.()
   mapView = null
+  disposeMemory = null
+  const opening = screen === 'start' || !job
+  $('#firstRun').hidden = !opening
+  $('header.top').hidden = opening
+  $('.wrap.wb').hidden = opening
+  if (opening) {
+    $('#main').replaceChildren()
+    $('#analysis').replaceChildren()
+    $('#advice').replaceChildren()
+    $('#context').replaceChildren()
+    $('#top').replaceChildren()
+    modal.replaceChildren()
+    return firstUse()
+  }
+  $('#firstRun').replaceChildren()
+  topbar()
   $('#analysis').replaceChildren()
   assistant(job)
   $('#main').innerHTML = { home, diagnose: diagnosis, cv: resumes, board, practice, jobs: finder, records }[
@@ -297,9 +323,10 @@ function addVersion(s, version) {
   s.resumes.push(version)
 }
 let stored
+const conflictMessage = '另一个页面已更新工作区。请先复制未保存的内容，再刷新页面。'
 function persist(next) {
   const serialized = JSON.stringify(next)
-  if (localStorage.getItem(key) !== stored) throw Error('另一个页面已改动记录。请刷新后继续。')
+  if (localStorage.getItem(key) !== stored) throw Error(conflictMessage)
   localStorage.setItem(key, serialized)
   stored = serialized
   state = next
@@ -524,7 +551,36 @@ function setPaperView(mode) {
     .forEach((b) => b.classList.toggle('selected', b.dataset.act === 'view:' + mode))
 }
 
-function finder() {
+function finder(job) {
+  if (!W.isExample(job)) {
+    const query = filter.toLowerCase()
+    const rows = state.apps.filter(
+      (a) =>
+        !W.isExample(a) &&
+        [a.company, a.position, a.city, a.note, jdText(a)].some((value) =>
+          (value ?? '').toLowerCase().includes(query),
+        ),
+    )
+    return (
+      intro(
+        '我的岗位',
+        '按公司、职位、城市、要求或备注查找已保存的岗位。',
+        btn('add', '添加岗位', 'primary', 'Plus'),
+      ) +
+      `<form class="search" id="search"><input name="query" placeholder="搜索我的岗位" aria-label="搜索我的岗位" value="${e(filter)}"><button class="primary">搜索</button>${filter ? btn('nav:jobs', '全部岗位', 'outline') : ''}</form>
+      <div class="tiles">${
+        rows
+          .map((a) => {
+            const i = state.apps.indexOf(a)
+            return `<section class="card ownPosting"><div class="row">${monogram(a.company)}<b>${e(a.company)}</b>${tag(a.status, 'muted')}</div>
+        <h2>${e(a.position)}</h2><small>${e([a.city, W.source(a).versionName].filter(Boolean).join(' · '))}</small>
+        <p class="pre">${e(jdText(a))}</p>${postingDetails(a)}
+        ${actions(btn('prepare:' + i, '准备面试', 'primary') + btn('editPosting:' + i, '管理申请', 'outline'))}</section>`
+          })
+          .join('') || '<p>没有找到匹配的岗位。</p>'
+      }</div>`
+    )
+  }
   const list = filter
     ? recommend(W.catalog, { position: filter }, { today: today(), apps: state.apps }).map((x) => x.row)
     : W.catalog
@@ -534,7 +590,7 @@ function finder() {
       list
         .map((j) => {
           const i = W.catalog.indexOf(j),
-            idx = state.apps.indexOf(findTask(state.apps, j))
+            idx = state.apps.indexOf(findTask(state.apps.filter(W.isExample), j))
           return `<section class="card"><div class="row">${mark(i)}${j.company} ${tag(j.city)}</div><h2>${j.position}</h2><p class="pre">${e(j.jdText)}</p>${btn(idx >= 0 ? 'focus:' + idx : 'take:' + i, idx >= 0 ? '进入工作区' : '准备申请', 'outline')}</section>`
         })
         .join('') || '没有匹配的岗位。'
@@ -543,15 +599,17 @@ function finder() {
 }
 function board() {
   const { examples: showSamples, items: apps } = applicationScope()
-  const scopeTabs = `<div class="scopeSwitch">${[
-    ['own', '我的申请'],
-    ['sample', '示例申请'],
-  ]
-    .map(
-      ([k, name]) =>
-        `<button type="button" data-act="scope:${k}" aria-pressed="${(k === 'sample') === showSamples}">${name}</button>`,
-    )
-    .join('')}</div>`
+  const scopeTabs = !state.apps.some(W.isExample)
+    ? ''
+    : `<div class="scopeSwitch">${[
+        ['own', '我的申请'],
+        ['sample', '示例申请'],
+      ]
+        .map(
+          ([k, name]) =>
+            `<button type="button" data-act="scope:${k}" aria-pressed="${(k === 'sample') === showSamples}">${name}</button>`,
+        )
+        .join('')}</div>`
   const groups = [['待投递'], ['已投递', '测评', '笔试'], ['面试'], ['Offer', '已结束']]
   const colors = ['muted', 'blue', 'orange', 'positive']
   const submitted = apps.filter((a) => a.task.submitted).length
@@ -577,7 +635,7 @@ function board() {
     <small>${icon('FileText', 14)} ${e(r.versionName)}</small>
     ${a.deadline && a.status === '待投递' ? `<small>${icon('Clock3', 14)} ${e(a.deadline)} 截止　${e(hint.text)}</small>` : ''}
     ${note ? `<p>${e(note)}</p>` : ''}
-    ${btn('stage:' + i, '更新进度 ' + icon('ChevronRight', 14), 'text')}
+    ${postingDetails(a, false)}<div class="between">${btn('stage:' + i, '更新进度 ' + icon('ChevronRight', 14), 'text')}${!W.isExample(a) ? btn('editPosting:' + i, '管理申请', 'text') : ''}</div>
     </section>`
   }
   return (
@@ -604,6 +662,9 @@ function factList(facts) {
     )
     .join('')
 }
+function visibleResume(job, v) {
+  return W.isExample(job) || !sampleResume(v) || v.versionId === W.source(job).versionId
+}
 function resumes(j) {
   const r = W.source(j)
   return (
@@ -612,7 +673,7 @@ function resumes(j) {
       j.position + ' · ' + (r.kind === 'submitted' ? '投递时的版本已锁定' : '切换版本只影响当前岗位'),
       btn('upload', '导入简历', 'primary', 'Upload'),
     ) +
-    `<div class="tiles">${state.resumes.map((v, i) => `<section class="card"><div class="between"><h2>${e(v.versionName)}</h2>${v.versionId === r.versionId ? tag('当前版本', 'positive') : ''}</div>${factList(v.facts)}${actions(btn('download:' + i, '导出文本', 'text') + btn('edit:' + i, '另存为新版本', 'outline') + (r.kind !== 'submitted' && v.versionId !== r.versionId ? btn('attach:' + i, '绑定到当前岗位', 'outline') : ''))}</section>`).join('')}</div>`
+    `<div class="tiles">${state.resumes.map((v, i) => (!visibleResume(j, v) ? '' : `<section class="card"><div class="between"><h2>${e(v.versionName)}</h2>${v.versionId === r.versionId ? tag('当前版本', 'positive') : ''}</div>${factList(v.facts)}${actions(btn('download:' + i, '导出文本', 'text') + (!sampleResume(v) && !state.apps.some((a) => a.prep[v.versionId]) ? btn('removeVersion:' + i, '删除', 'text') : '') + btn('edit:' + i, '另存为新版本', 'outline') + (r.kind !== 'submitted' && v.versionId !== r.versionId ? btn('attach:' + i, '绑定到当前岗位', 'outline') : ''))}</section>`)).join('')}</div>`
   )
 }
 
@@ -642,7 +703,9 @@ function importedResume(fields) {
         throw Error('第 ' + (n + 1) + ' 条内容缺失或过长，请核对。')
       return { id: 'fact' + n, title, subtitle: '', bullets: [text] }
     })
-  if (!facts.length || facts.length > 30 || !fields.name.trim()) throw Error('请填写版本名并保留 1 至 30 条经历。')
+  if (fields.name.trim().length > 65) throw Error('简历版本名不能超过 65 个字。')
+  if (!facts.length || facts.length > 30 || !fields.name.trim())
+    throw Error('请填写版本名并保留 1 至 30 条经历。')
   const v = { versionName: fields.name.trim(), versionId: crypto.randomUUID(), facts }
 
   return v
@@ -650,26 +713,176 @@ function importedResume(fields) {
 function fileDrop() {
   return `<label class="dropTarget">${icon('Upload', 19)}<span>选择或拖入简历</span><small>PDF、DOCX、TXT · 10 MB 以内</small><input type="file" aria-label="选择简历文件" id="file" accept=".pdf,.docx,.txt"></label><p id="readStatus" role="status"></p>`
 }
+
+const sampleResume = (v) => [W.cv.versionId, W.aiCv.versionId].includes(v.versionId)
+function postingFields(job) {
+  const submitted = job?.task.submitted
+  return `${
+    submitted
+      ? '<p>已投递。公司、职位、岗位要求和简历均按投递时的记录保存。</p>'
+      : `
+  <div class="twoFields">${field('公司名称', 'company', job?.company, 80)}${field('岗位名称', 'position', job?.position, 80)}</div>
+  <label>岗位要求<textarea name="jdText" rows="${job ? 6 : 5}" maxlength="8000" required placeholder="粘贴岗位描述，每行一条要求，最多 30 条">${job ? e(jdText(job)) : ''}</textarea></label>`
+  }
+  <details class="secondaryFields" ${job ? 'open' : ''}><summary>链接、城市与跟进备注（选填）${icon('ChevronDown', 15)}</summary>
+  ${field('招聘页面链接', 'url', job?.url, 2048, 0, true)}
+  <div class="twoFields">${field('工作城市', 'city', job?.city, 40, 0, true)}<label>投递截止日<input type="date" min="0001-01-01" max="9999-12-31" name="deadline" value="${e(job?.deadline)}"></label></div>
+  ${field('联系人与跟进备注', 'note', job?.note, 1000, 2, true)}</details>`
+}
+
+function applicationForm(first = false) {
+  const existing = state.resumes.filter((v) => !sampleResume(v))
+  const selected = existing.at(-1)
+  const names = new Set(state.resumes.map((v) => v.versionName))
+  let name = '我的简历'
+  for (let n = 2; names.has(name); n++) name = '我的简历 · ' + n
+  const saved = state.resumes
+    .map((v, i) => ({ v, i }))
+    .filter(({ v }) => !sampleResume(v) || (!first && W.isExample(current())))
+  const importing = !selected
+  return `<form id="add">
+  <section class="jobInput">${first ? '<h2>目标岗位</h2>' : ''}${postingFields()}</section>
+  <section class="resumeInput">${first ? '<h2>我的简历</h2>' : ''}
+  <div class="versionSource" ${saved.length ? '' : 'hidden'}><button type="button" data-act="resumeSource:saved" aria-pressed="${!importing}">已有简历</button><button type="button" data-act="resumeSource:new" aria-pressed="${importing}">导入新简历</button></div>
+  <label id="savedVersion" ${importing ? 'hidden' : ''}>申请使用的简历<select name="version" ${importing ? 'disabled' : ''}>${saved.map(({ v, i }) => `<option value="${i}" ${v === selected ? 'selected' : ''}>${e(v.versionName)}${sampleResume(v) ? '（示例）' : ''}</option>`).join('')}</select></label>
+  <fieldset id="newVersion" ${importing ? '' : 'hidden disabled'}>${fileDrop()}${field('简历版本名', 'name', name, 65)}
+  <label>简历原文<textarea name="facts" rows="5" maxlength="30000" required placeholder="也可以粘贴经历，每行一条。建议格式为「项目名称｜具体工作」。"></textarea></label></fieldset></section>
+  <div class="saveLine"><small>${first ? '简历和回答只保存在此浏览器，建议定期备份。' : '仅在此浏览器保存。'}</small><button type="submit" class="primary">保存并准备面试${icon('ArrowRight', 16)}</button></div>
+  </form>`
+}
 function addApplication() {
-  const existing = state.resumes.filter((v) => ![W.cv.versionId, W.aiCv.versionId].includes(v.versionId))
-  const selected = existing.at(-1) ?? state.resumes.find((v) => v.versionId === W.source(current()).versionId)
-  const suggestName = existing.length ? '我的简历 · ' + (existing.length + 1) : '我的简历'
+  pop('添加岗位', applicationForm(), true)
+}
+let unsavedApplication = null
+let lastPersonal = null
+function firstUse() {
+  const embedded = window.parent !== window
+  const mine = state.apps.find((a) => !W.isExample(a))
+  const canResume = state.apps.some((a) => W.isExample(a))
+  $('#firstRun').innerHTML =
+    `<div class="introBar"><button type="button" class="word" data-act="${embedded ? 'homepage' : 'about'}">${logo}JobAtlas</button>
+  <div>${btn('about', '数据与隐私', 'text')}${btn('sampleWorkspace', canResume ? '继续示例' : '打开示例', 'outline')}</div></div>
+  <main><h1>准备你的第一份申请</h1>
+  <p class="welcomeNote">导入简历，对照岗位要求准备面试。</p>
+  ${applicationForm(true)}
+  <div class="restoreRow">${btn('restore', '从备份恢复', 'text', 'Upload')}${state.resumes.some((v) => !sampleResume(v)) ? btn('savedResumes', '管理已有简历', 'text', 'FileText') : ''}${mine ? btn('focus:' + state.apps.indexOf(mine), '返回我的岗位', 'text') : ''}</div></main>`
+  if (unsavedApplication) {
+    const form = $('#firstRun #add')
+    const { fields, importing, version, details } = unsavedApplication
+    for (const [name, value] of Object.entries(fields)) form.elements.namedItem(name).value = value
+    const index = state.resumes.findIndex((v) => v.versionId === version)
+    if (index !== -1) form.elements.version.value = String(index)
+    act(importing || index === -1 ? 'resumeSource:new' : 'resumeSource:saved')
+    form.querySelector('details').open = details
+  }
+}
+
+function activateExample() {
+  const form = $('#firstRun #add')
+  if (form) {
+    const fields = Object.fromEntries(
+      [...form.querySelectorAll('input[name]:not([type=file]),textarea[name]')].map((el) => [
+        el.name,
+        el.value,
+      ]),
+    )
+    unsavedApplication = {
+      fields,
+      importing: !form.querySelector('#newVersion').disabled,
+      version: state.resumes[Number(form.elements.version.value)]?.versionId,
+      details: form.querySelector('details').open,
+    }
+  }
+  if (current() && W.isExample(current())) return
+  if (current()) lastPersonal = state.current
+  // Viewing a sample must not change the active application in other tabs.
+  const existing = state.apps.find(W.isExample)
+  if (existing) state.current = existing.id
+  else {
+    const sample = W.initial(scenario)
+    for (const v of sample.resumes)
+      if (!state.resumes.some((r) => r.versionId === v.versionId)) state.resumes.push(v)
+    state.apps.push(...sample.apps)
+    state.current = sample.current
+  }
+}
+
+function showSample() {
+  activateExample()
+  go('practice', 'graph')
+}
+function postingDetails(job, showDeadline = true) {
+  const link = job.url
+    ? `<a href="${e(postingUrl(job.url))}" target="_blank" rel="noreferrer noopener">打开招聘页面 ↗</a>`
+    : ''
+  return `<div class="postingInfo">${link}${showDeadline && job.deadline ? `<span>截止日　${e(job.deadline)}</span>` : ''}${job.note ? `<p class="pre">${e(job.note)}</p>` : ''}</div>`
+}
+function editPosting(i) {
+  const job = state.apps[i]
+  if (!job || W.isExample(job)) throw Error('请选择个人申请。')
   pop(
-    '添加岗位',
-    `<form id="add">
- <div class="twoFields">${field('公司名称', 'company', '', 80)}${field('岗位名称', 'position', '', 80)}</div>
- <label>岗位要求<textarea name="jdText" rows="4" maxlength="8000" required placeholder="粘贴岗位描述，每行一条要求"></textarea></label>
- <details class="secondaryFields"><summary>城市和截止日期（选填）${icon('ChevronDown', 15)}</summary>
- <div class="twoFields">${field('工作城市', 'city', '', 40, 0, true)}<label>投递截止日<input type="date" name="deadline"></label></div></details>
- <div class="versionSource"><button type="button" data-act="resumeSource:saved" aria-pressed="true">已有简历</button><button type="button" data-act="resumeSource:new" aria-pressed="false">导入新简历</button></div>
- <label id="savedVersion">申请使用的简历<select name="version">${state.resumes.map((v, i) => `<option value="${i}" ${v === selected ? 'selected' : ''}>${e(v.versionName)}${[W.cv.versionId, W.aiCv.versionId].includes(v.versionId) ? '（示例）' : ''}</option>`).join('')}</select></label>
- <fieldset id="newVersion" hidden disabled>${fileDrop()}${field('简历版本名', 'name', suggestName, 65)}
- <label>简历原文<textarea name="facts" rows="5" maxlength="30000" required placeholder="也可以直接粘贴，一行一条经历。可用「项目名称｜具体工作」分隔。"></textarea></label></fieldset>
- <div class="saveLine"><small>简历和作答只保存在当前浏览器</small><button type="submit" class="primary">保存并准备面试</button></div>
- </form>`,
+    '管理申请',
+    `<form id="editPosting" data-id="${e(job.id)}">
+ ${postingFields(job)}${!job.task.submitted && Object.values(job.prep).some((p) => Object.keys(p.practiceDrafts ?? {}).length) ? '<label class="choice"><input type="checkbox" name="dropDrafts">若更改公司、岗位或要求，同意清除这份申请下各简历版本的未完成草稿</label>' : ''}${job.task.submitted ? '' : '<small>更改公司、岗位名称或要求后，需重新核对简历来源。已完成的练习仍保留在记录中。</small>'}
+ <div class="between">${btn('removePosting:' + i, '删除申请', 'text', 'Trash2')}${submit('保存修改')}</div></form>`,
     true,
   )
 }
+let restoreCandidate = null
+function backup() {
+  const text = exportBackup(state)
+  const href = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = href
+  link.download = 'JobAtlas-' + today() + '.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(href), 1000)
+}
+function restoreDialog() {
+  restoreCandidate = null
+  pop(
+    '从备份恢复',
+    `<p>选择 JobAtlas 导出的 JSON 文件。先核对内容，再决定是否替换当前资料。</p><label>工作区备份<input type="file" id="backupFile" accept=".json,application/json"></label>
+ <div id="restoreInfo" role="status"></div>${actions(btn('close', '取消', 'outline') + btn('backup', '备份当前资料', 'outline') + '<button type="button" class="primary" data-act="applyBackup" disabled>确认替换</button>')}`,
+  )
+}
+async function readArchive(control) {
+  const target = $('#restoreInfo')
+  const apply = modal.querySelector('[data-act=applyBackup]')
+  restoreCandidate = null
+  apply.disabled = true
+  target.textContent = ''
+  $('#err').hidden = true
+  const file = control.files[0]
+  if (!file) return
+  const ticket = ++uploadTicket
+  try {
+    if (!file.size || file.size > MAX_BACKUP_BYTES) throw Error('请选择非空、20 MB 以内的 JobAtlas 备份。')
+    const raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
+    if (ticket !== uploadTicket || !control.isConnected || !modal.open) return
+    const restored = readBackup(raw)
+    target.textContent = `备份包含 ${restored.apps.length} 个岗位、${restored.resumes.length} 个简历版本、${restored.sessions.length} 条练习记录。确认后将覆盖本机当前工作区，无法撤销。`
+    restoreCandidate = restored
+    apply.disabled = false
+  } catch (err) {
+    if (ticket === uploadTicket) showError(err)
+  }
+}
+function resetView() {
+  unsavedApplication = null
+  lastPersonal = null
+  drafts.clear()
+  loadedScope = null
+  boardExample = null
+  restoreCandidate = null
+  uploadTicket++
+  $('#history').replaceChildren()
+  input.value = ''
+  if (modal.open) modal.close()
+  modal.replaceChildren()
+  go(current() ? 'practice' : 'start', 'graph')
+}
+
 function resumeForm(v) {
   pop(
     v ? '另存简历版本' : '导入简历',
@@ -691,9 +904,11 @@ function rolePicker(job) {
           : `<option value="saved:${n}" ${a === job ? 'selected' : ''}>${e(a.position)} · ${e(a.company)}</option>`,
       )
       .join('')
-  const examples = W.catalog
+  const examples = (W.isExample(job) ? W.catalog : [])
     .map((a, n) =>
-      findTask(state.apps, a) ? '' : `<option value="sample:${n}">${e(a.position)} · ${e(a.company)}</option>`,
+      findTask(state.apps.filter(W.isExample), a)
+        ? ''
+        : `<option value="sample:${n}">${e(a.position)} · ${e(a.company)}</option>`,
     )
     .filter(Boolean)
 
@@ -831,7 +1046,14 @@ function story(s, i) {
     '我的故事',
     `<form id="story" data-id="${i ?? ''}">${Object.entries(keys)
       .map(([k, t]) =>
-        field(t, k, s?.[k], k === 'title' ? 16 : 1000, k === 'title' ? 0 : 2, k !== 'title' && k !== 'action'),
+        field(
+          t,
+          k,
+          s?.[k],
+          k === 'title' ? 16 : 1000,
+          k === 'title' ? 0 : 2,
+          k !== 'title' && k !== 'action',
+        ),
       )
       .join(
         '',
@@ -968,7 +1190,7 @@ function versionList(job) {
   }
   pop(
     '为当前岗位选择简历',
-    `<p>版本变化后需要重新核对岗位要求。历史作答仍然保留。</p>${state.resumes.map((v, i) => btn('attach:' + i, e(v.versionName) + ' ' + icon('ChevronRight'), 'record')).join('')}${btn('upload', '导入简历', 'outline', 'Upload')}`,
+    `<p>版本变化后需要重新核对岗位要求。历史作答仍然保留。</p>${state.resumes.map((v, i) => (!visibleResume(job, v) ? '' : btn('attach:' + i, e(v.versionName) + ' ' + icon('ChevronRight'), 'record'))).join('')}${btn('upload', '导入简历', 'outline', 'Upload')}`,
   )
 }
 function detail(job) {
@@ -977,7 +1199,7 @@ function detail(job) {
     '岗位与简历',
     `<h2>${e(job.company + ' · ' + job.position)}</h2><p class="pre">${e(jdText(job))}</p>
  <h3>${e(r.versionName)}　${tag(r.kind === 'submitted' ? '投递时的版本' : '当前绑定版本', 'blue')}</h3>
- ${factList(r.facts)}${actions(btn('nav:cv', '管理简历', 'outline') + btn('nav:practice', '按岗位练习', 'primary'))}`,
+ ${postingDetails(job)}${!W.isExample(job) ? btn('editPosting:' + state.apps.indexOf(job), '管理申请', 'outline', 'PenLine') : ''}${factList(r.facts)}${actions(btn('nav:cv', '管理简历', 'outline') + btn('nav:practice', '按岗位练习', 'primary'))}`,
     true,
   )
 }
@@ -1043,6 +1265,71 @@ function act(action) {
     i = Number(id),
     j = current()
   switch (t) {
+    case 'sampleWorkspace':
+      if (window.parent !== window) window.parent.postMessage('jobatlas:sample-opened', '*')
+      return showSample()
+    case 'backup':
+      return backup()
+    case 'restore':
+      return restoreDialog()
+    case 'applyBackup':
+      if (!restoreCandidate || !modal.open || !$('#backupFile')) throw Error('请重新选择有效备份。')
+      persist(restoreCandidate)
+      resetView()
+      return notify('已恢复备份')
+    case 'editPosting':
+      return editPosting(i)
+    case 'removePosting': {
+      const job = state.apps[i]
+      return pop(
+        '删除这份申请？',
+        `<h3>${e(job.company)} · ${e(job.position)}</h3><p>会同时删除该申请的草稿、练习和跟进记录。简历版本仍保存在本机。删除后无法撤销。</p>${actions(btn('close', '取消', 'outline') + btn('deletePosting:' + i, '确认删除', 'primary'))}`,
+      )
+    }
+    case 'deletePosting': {
+      const job = state.apps[i]
+      save((s) => removeApplication(s, job.id))
+      for (const key of drafts.keys()) if (key.startsWith(job.id + ':')) drafts.delete(key)
+      const own = state.apps.find((a) => !W.isExample(a))
+      if (own && W.isExample(current()))
+        save((s) => {
+          s.current = own.id
+        })
+      boardExample = null
+      go(own ? 'board' : 'start')
+      return notify('已删除申请')
+    }
+    case 'savedResumes':
+      return pop(
+        '已有简历',
+        state.resumes
+          .map((v, n) =>
+            sampleResume(v)
+              ? ''
+              : '<div class="between"><b>' +
+                e(v.versionName) +
+                '</b>' +
+                actions(
+                  btn('download:' + n, '导出文本', 'text') + btn('removeVersion:' + n, '删除', 'text'),
+                ) +
+                '</div>',
+          )
+          .join(''),
+      )
+    case 'removeVersion':
+      return pop(
+        '删除简历版本？',
+        '<p>' +
+          e(state.resumes[i].versionName) +
+          ' 删除后无法撤销。</p>' +
+          actions(btn('close', '取消', 'outline') + btn('deleteVersion:' + i, '确认删除', 'primary')),
+      )
+    case 'deleteVersion':
+      save((s) => removeResume(s, s.resumes[i].versionId))
+      modal.close()
+      if (screen === 'start' || !j) go('start')
+      else go('cv')
+      return notify('已删除简历版本')
     case 'homepage':
       window.parent.postMessage('jobatlas:view-home', '*')
       return
@@ -1131,14 +1418,15 @@ function act(action) {
       save((s) => {
         s.sessions.find((t) => t.key === id).recallCard = next
       })
-      memoryKey = recallItems(state.sessions, j).find((row) => row.due && row.entry.key !== id)?.entry.key ?? id
+      memoryKey =
+        recallItems(state.sessions, j).find((row) => row.due && row.entry.key !== id)?.entry.key ?? id
       render()
       return notify('下次复习 ' + next.due)
     }
     case 'roleTrain': {
       const item = mapView.graph.nodes.get(id)
       if (!item?.drill) throw Error('请选择本次岗位的题目。')
-      const draft = W.preparation(j).practiceDrafts?.[item.drill.key]
+      const draft = practiceProgress(j, state.sessions).items[item.index].draft
       const evidence = mapView.graph.neighbors(id).find((n) => n.node.type === 'experience')
       return pop(
         item.drill.label,
@@ -1192,25 +1480,31 @@ function act(action) {
       return evaluation()
     case 'about':
       return pop(
-        '使用与隐私',
-        `<p>示例人物、简历和岗位均为虚构。参考分和纠错示例使用预设资料。</p>
-      <p>导入自己的简历后，可以在本机检索、核对经历和练习。这里不会调用在线模型、发送申请或上传文件。</p>
-      <p>记录以明文保存在当前浏览器。请使用脱敏资料，重置后将清空所有个人记录。</p>
-      ${actions(btn('tour', '查看纠错示例', 'outline') + btn('reset', '重置工作区', 'outline', 'RotateCcw'))}`,
+        '工作区数据与隐私',
+        '<p>简历、投递记录和回答只保存在这个浏览器。清除网站数据或更换设备前，请先导出备份。备份含明文个人资料，请妥善保存。</p>' +
+          actions(
+            btn('backup', '导出备份', 'primary', 'Download') +
+              btn('restore', '从备份恢复', 'outline', 'Upload'),
+          ) +
+          '<p>文件解析、原文检索与练习都在本机完成。不会上传简历或向企业投递。示例岗位使用虚构资料，示例分数不用于个人申请。</p>' +
+          actions(
+            (j ? btn('tour', '查看纠错示例', 'outline') : '') + btn('reset', '清空工作区', 'text', 'Trash2'),
+          ),
       )
     case 'tour':
       return replay(W.supportsReplay(j) ? j : W.initial(scenario).apps[0])
     case 'reset':
       return pop(
-        '重置工作区？',
-        '<p>将清除当前浏览器中的自定义简历、岗位、故事和练习记录，恢复虚构示例。此操作无法撤销。</p>' +
-          btn('clear', '清除并恢复示例', 'primary'),
+        '清空工作区？',
+        '<p>将删除这个浏览器内的所有岗位、简历、草稿和练习记录。此操作无法撤销。</p>' +
+          actions(btn('close', '取消', 'outline') + btn('clear', '确认清空', 'primary')),
       )
     case 'clear':
-      persist(W.initial(scenario))
-      drafts.clear()
-      modal.replaceChildren()
-      return go('home')
+      persist(scenario === 'museum' ? W.initial(scenario) : emptyWorkspace())
+      resetView()
+      if (scenario === 'museum') go('home')
+      return
+
     case 'switch':
       return pop(
         '切换岗位',
@@ -1231,6 +1525,11 @@ function act(action) {
           })
           .join('') + btn('add', '添加岗位', 'outline', 'Plus'),
       )
+    case 'prepare':
+      save((s) => {
+        s.current = s.apps[i].id
+      })
+      return go('practice', 'graph')
     case 'focus':
       return chooseJob(i)
     case 'take':
@@ -1246,9 +1545,10 @@ function act(action) {
       $('#savedVersion select').disabled = importing
       $('#newVersion').hidden = !importing
       $('#newVersion').disabled = !importing
-      for (const b of modal.querySelectorAll('.versionSource button'))
-        b.setAttribute('aria-pressed', String(b === modal.querySelector('[data-act="resumeSource:' + id + '"]')))
-      $('#err').hidden = true
+      for (const b of document.querySelectorAll('#add .versionSource button'))
+        b.setAttribute('aria-pressed', String(b.dataset.act === action))
+      if (modal.open) $('#err').hidden = true
+      $('#error').hidden = true
       return
     }
     case 'tailor':
@@ -1353,9 +1653,15 @@ function act(action) {
     case 'replace':
       save((s, a) => {
         const x = s.sessions.find((t) => t.key === id)
-        W.preparation(a).library = C.setAnswer(libOf(s), x.qid, { text: x.answer, keyPoints: [] }, Date.now(), {
-          resetCard: true,
-        })
+        W.preparation(a).library = C.setAnswer(
+          libOf(s),
+          x.qid,
+          { text: x.answer, keyPoints: [] },
+          Date.now(),
+          {
+            resetCard: true,
+          },
+        )
       })
       return go('practice', 'answers')
   }
@@ -1377,7 +1683,10 @@ document.addEventListener(
   (ev) => {
     if (!ev.target.matches('.req,.change')) return
     if (ev.target.open && ev.target.isConnected)
-      showLine(Number(ev.target.id.split('-')[1]), ev.target.contains(document.activeElement) && !!$('.docked'))
+      showLine(
+        Number(ev.target.id.split('-')[1]),
+        ev.target.contains(document.activeElement) && !!$('.docked'),
+      )
     else if (!$('.req[open],.change[open]'))
       document.querySelectorAll('.lit').forEach((x) => x.classList.remove('lit'))
   },
@@ -1406,7 +1715,8 @@ document.addEventListener('input', (ev) => {
   const data = { answer: form.elements.answer.value, follow: form.elements.follow.value }
   try {
     save((_, job) => updateDraft(job, item.drill.key, data))
-    $('#draftStatus').textContent = data.answer.trim() || data.follow.trim() ? '草稿已保存到本机' : '草稿已清空'
+    $('#draftStatus').textContent =
+      data.answer.trim() || data.follow.trim() ? '草稿已保存到本机' : '草稿已清空'
     $('#err').hidden = true
   } catch (error) {
     $('#draftStatus').textContent = '草稿未保存'
@@ -1416,12 +1726,14 @@ document.addEventListener('input', (ev) => {
 modal.addEventListener('close', () => {
   if ($('#rolePractice')) refreshPractice()
   if (!modal.open) {
+    restoreCandidate = null
     clearInterval(clock)
     uploadTicket++
   }
 })
 document.addEventListener('change', async (ev) => {
   const f = ev.target
+  if (f.id === 'backupFile') return readArchive(f)
   if (f.id === 'boardFilter') {
     filter = f.value
     return render()
@@ -1434,7 +1746,7 @@ document.addEventListener('change', async (ev) => {
   readResume(f.form, f.files[0])
 })
 for (const name of ['dragover', 'dragleave', 'drop'])
-  modal.addEventListener(name, (event) => {
+  document.addEventListener(name, (event) => {
     const zone = event.target.closest('.dropTarget')
     if (!zone) return
     event.preventDefault()
@@ -1451,7 +1763,8 @@ async function readResume(form, file) {
     ...form.querySelectorAll('button:not(:disabled),textarea:not(:disabled),input[type=file]:not(:disabled)'),
   ]
   locked.forEach((b) => (b.disabled = true))
-  $('#err').hidden = true
+  if (modal.open) $('#err').hidden = true
+  $('#error').hidden = true
   $('#readStatus').textContent = '正在本机读取…'
   try {
     const { raw, experiences } = await readFile(file)
@@ -1481,7 +1794,12 @@ async function readResume(form, file) {
       showError(err)
     }
   } finally {
-    if (ticket === uploadTicket) locked.forEach((b) => (b.disabled = false))
+    if (form.isConnected) {
+      locked.forEach((b) => (b.disabled = false))
+      if (ticket !== uploadTicket)
+        form.querySelector('#readStatus').textContent = '读取已取消，请重新选择文件。'
+      form.querySelector('#file').value = ''
+    }
   }
 }
 document.addEventListener('change', (event) => {
@@ -1503,7 +1821,9 @@ document.addEventListener('change', (event) => {
     $('#pinText').textContent = event.target.selectedOptions[0].textContent
   if (event.target.matches('#probe [name=line]')) {
     const line = event.target
-    $('#probeQuote').textContent = mapView.graph.nodes.get(line.form.dataset.id).fact.bullets[Number(line.value)]
+    $('#probeQuote').textContent = mapView.graph.nodes.get(line.form.dataset.id).fact.bullets[
+      Number(line.value)
+    ]
     line.form.elements.anchor.value = ''
   }
 })
@@ -1572,7 +1892,9 @@ document.addEventListener('submit', async (ev) => {
         modal.close()
         render()
         if (confirmed.length) mapView.select(confirmed[0].id)
-        return notify('已确认 ' + confirmed.length + ' 条，待核对 ' + (gaps.length - confirmed.length) + ' 条')
+        return notify(
+          '已确认 ' + confirmed.length + ' 条，待核对 ' + (gaps.length - confirmed.length) + ' 条',
+        )
       }
       case 'pinQuestion': {
         if (fields.qid && mapView.graph.nodes.get(fields.qid)?.type !== 'question')
@@ -1635,17 +1957,23 @@ document.addEventListener('submit', async (ev) => {
         return render()
       case 'assistantForm':
         return searchResume(fields.query)
+      case 'editPosting': {
+        save((s) => editApplication(s, id, fields))
+        go('board')
+        return notify('申请已更新')
+      }
       case 'take':
       case 'add': {
-        const fromGraph = !!mapView
+        const fromGraph = !!mapView || !current() || screen === 'start'
         const fresh =
           form.id === 'add' && !form.querySelector('#newVersion').disabled ? importedResume(fields) : null
         save((s) => {
           if (fresh) addVersion(s, fresh)
           if (form.id === 'take' && fields.version === 'sample') return W.addExample(s, W.catalog[id])
-          const row = form.id === 'take' ? W.catalog[id] : fields
+          const row = form.id === 'take' ? W.catalog[id] : validatePosting(fields)
           W.addJob(s, row, fresh ?? s.resumes[fields.version])
         })
+        if (form.id === 'add') unsavedApplication = null
         if (fromGraph || fresh) {
           go('practice', 'graph')
           return mapView.select('role', true)
@@ -1689,7 +2017,10 @@ document.addEventListener('submit', async (ev) => {
         return
       case 'verify':
         save((s, j) => {
-          W.preparation(j).notes[id] = fields.fact
+          const prep = W.preparation(j)
+          if (prep.notes[id] !== fields.fact && practiceProgress(j, s.sessions).items[id].draft)
+            throw Error('这道题还有草稿。请先在面试准备里完成练习，或清空该题的回答和追问，再更换原文。')
+          prep.notes[id] = fields.fact
         })
         modal.close()
         render()
@@ -1699,7 +2030,8 @@ document.addEventListener('submit', async (ev) => {
         const { job, q, r } = round
         const ctx = W.context(current(), q)
         const stamp = await trainingContextKey(ctx)
-        if (!modal.open || !form.isConnected || current().id !== job || W.source(current()).key !== r.key) return
+        if (!modal.open || !form.isConnected || current().id !== job || W.source(current()).key !== r.key)
+          return
         const entry = {
           key: crypto.randomUUID(),
           job,
@@ -1765,7 +2097,12 @@ document.addEventListener('submit', async (ev) => {
 })
 // Never let an older open tab reintroduce cleared records.
 function checkWorkspace() {
-  if (localStorage.getItem(key) !== stored) location.reload()
+  if (localStorage.getItem(key) === stored) return
+  if (modal.open || $('#firstRun #add') || drafts.size || unsavedApplication || $('#main form textarea')) {
+    showError(Error(conflictMessage))
+    return
+  }
+  location.reload()
 }
 try {
   const themeChoice = localStorage.getItem('workshop-theme')
@@ -1773,21 +2110,36 @@ try {
     themeChoice || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
 
   stored = localStorage.getItem(key)
-  if (stored === null) persist(W.initial(scenario))
-  else state = JSON.parse(stored)
+  state = stored === null ? emptyWorkspace() : JSON.parse(stored)
   const routeWindow = location.href === 'about:srcdoc' ? window.parent : window
   const initialRoute = routeWindow.location.hash
   const embedded = window !== window.parent
+  const sampleRoute = scenario === 'museum' || initialRoute === '#preparation' || initialRoute === '#memory'
+  if ((!current() && sampleRoute) || (embedded && initialRoute === '#preparation')) activateExample()
   if (initialRoute === '#memory') screen = 'records'
-  else if (initialRoute === '#preparation' || embedded) {
+  else if (initialRoute === '#preparation' || initialRoute === '#workspace' || embedded) {
     screen = 'practice'
     active = 'graph'
+  }
+  if (!current() || (!sampleRoute && !state.apps.some((a) => !W.isExample(a)))) screen = 'start'
+  if (!sampleRoute && current() && W.isExample(current()) && screen !== 'start') {
+    const own = state.apps.find((a) => !W.isExample(a))
+    state.current = own.id
   }
   render()
   if (mapView) mapView.select('role', true)
   function openSection(hash) {
-    if (hash === '#memory') go('records')
-    else if (hash === '#preparation' || hash === '#workspace' || !hash) {
+    if (hash === '#memory') {
+      if (!current() || screen === 'start') showSample()
+      go('records')
+    } else if (hash === '#preparation') {
+      showSample()
+    } else if (hash === '#workspace' || !hash) {
+      const own =
+        state.apps.find((a) => a.id === lastPersonal && !W.isExample(a)) ??
+        state.apps.find((a) => !W.isExample(a))
+      if (!own) return screen === 'start' ? undefined : go('start')
+      if (W.isExample(current())) state.current = own.id
       go('practice', 'graph')
       mapView.select('role', true)
     }
@@ -1795,7 +2147,8 @@ try {
   if (embedded) {
     window.addEventListener('message', (event) => {
       if (event.source !== window.parent) return
-      if (event.data === 'jobatlas:memory') openSection('#memory')
+      if (event.data === 'jobatlas:example') openSection('#preparation')
+      else if (event.data === 'jobatlas:memory') openSection('#memory')
       else if (event.data === 'jobatlas:workspace') openSection('#workspace')
     })
   } else {
@@ -1810,5 +2163,7 @@ try {
 } catch (err) {
   $('.wb').hidden = true
   $('#dismiss').hidden = true
-  showError(err.name === 'SecurityError' ? Error('浏览器禁止本机存储，无法打开工作区。请允许使用本机存储。') : err)
+  showError(
+    err.name === 'SecurityError' ? Error('浏览器禁止本机存储，无法打开工作区。请允许使用本机存储。') : err,
+  )
 }

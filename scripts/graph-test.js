@@ -177,6 +177,7 @@ try {
   await at('#add [name=company]').fill('东岭展馆')
   await at('#add [name=position]').fill('展厅设备巡检员')
   await at('#add [name=jdText]').fill('核对探头记录\n安排夜间巡检')
+  if (await at('#newVersion').isVisible()) await at('#add [data-act="resumeSource:saved"]').click()
   await submit('add')
   await check('#graphInspector', '展厅设备巡检员')
   assert.equal(await page.locator('.network [data-kind="roleQuestion"]').count(), 2)

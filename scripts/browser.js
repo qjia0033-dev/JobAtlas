@@ -166,6 +166,7 @@ try {
   await fill('company', '示例 <展馆>')
   await fill('position', '馆藏数据实习生')
   await fill('jdText', 'SQL 核对展签记录\n制定展品借调流程')
+  if (await at('#newVersion').isVisible()) await at('#add [data-act="resumeSource:saved"]').click()
   await submit('add')
   await check('.jobHead', '示例 <展馆>')
   const text = '项目经历｜使用 SQL 对照展签记录，整理馆藏编号与借调清单。'

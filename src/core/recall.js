@@ -1,6 +1,7 @@
 import { questions } from '../questions.js'
 import { source } from '../workspace.js'
 import { dayKey, isDue } from './review.js'
+import { practiceIdentity } from './practice-identity.js'
 
 const bank = new Map(questions.map((q) => [q.id, q]))
 const hasText = (s) => typeof s === 'string' && s.trim().length > 0
@@ -21,7 +22,7 @@ export function cleanCues(list) {
 }
 
 function questionKey(entry) {
-  if (hasText(entry.roleKey)) return JSON.stringify(['role', entry.roleKey])
+  if (hasText(entry.roleKey)) return JSON.stringify(['role', practiceIdentity(entry.roleKey)])
   if (entry.probe) {
     const { factId, line, quote } = entry.probe
     if (!hasText(quote) || !hasText(entry.question)) throw new Error('追问记录缺少引文或题面。')

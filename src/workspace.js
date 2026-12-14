@@ -42,10 +42,17 @@ export function addJob(state, item, version) {
   if (item.jdText.split(/\r?\n/).filter((s) => s.trim()).length > 30)
     throw Error('岗位描述最多 30 项，请每行填写一项。')
   if (!item.position.trim() || !item.company.trim()) throw Error('请填写公司和岗位名称。')
-  if (findTask(state.apps, { ...item, kind: 'pos' })) throw Error('该岗位已在看板中。')
+  if (
+    findTask(
+      state.apps.filter((a) => isExample(a) === catalog.includes(item)),
+      { ...item, kind: 'pos' },
+    )
+  )
+    throw Error('该岗位已在看板中。')
   const app = taskFromJD(item, { now: Date.now() })
   app.industry = item.industry || ''
   app.example = catalog.includes(item)
+  app.note = item.note?.trim() ?? ''
   attach(app, version)
   state.apps.push(app)
   state.current = app.id
@@ -69,7 +76,9 @@ export function addExample(s, role) {
 export function isExample(job) {
   if (typeof job.example === 'boolean') return job.example
   // Existing workspaces predate the origin field. Recognize only an exact built-in posting.
-  return catalog.some((j) => j.position === job.position && j.company === job.company && j.jdText === jdText(job))
+  return catalog.some(
+    (j) => j.position === job.position && j.company === job.company && j.jdText === jdText(job),
+  )
 }
 export function getFixture(job) {
   if (!isExample(job)) return
@@ -208,7 +217,8 @@ export function replay(job) {
     return { answer, reference, result }
   }
 
-  if (getFixture(job) !== jobs[0]) throw Error('该示例仅适用于栖光展陈的现场交付工程师和沈砚秋的现场交付版简历。')
+  if (getFixture(job) !== jobs[0])
+    throw Error('该示例仅适用于栖光展陈的现场交付工程师和沈砚秋的现场交付版简历。')
   const ctx = context(job, demoQuestion)
   const answer =
     '我用便携温湿度计与柜内探头做同点比对，发现三处湿度读数偏移。后来我把告警系统上线到了全馆 26 个展厅。'

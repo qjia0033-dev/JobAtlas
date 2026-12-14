@@ -22,13 +22,83 @@ async function home(page, fresh = false) {
   }
 }
 
-async function inWorkspace(page) {
+async function inWorkspace(page, route = '#workspace', view = '.network') {
   await page.locator('#demo').waitFor()
-  await page.frameLocator('#demo iframe').locator('.network').waitFor()
+  const app = page.frameLocator('#demo iframe')
+  await app.locator(view).waitFor()
   await page.locator('#loading').waitFor({ state: 'hidden' })
-  assert.equal(hash(page), '#workspace')
+  assert.equal(hash(page), route)
   assert.ok(await page.locator('#landing').isHidden())
   assert.ok(await page.locator('.shell').isHidden())
+  return app
+}
+
+async function firstRun(page) {
+  const app = await inWorkspace(page, '#workspace', '#firstRun #add')
+  const form = app.locator('#firstRun #add')
+  assert.ok(await form.locator('#newVersion').isVisible())
+  assert.ok(await form.locator('#file').isEnabled())
+  assert.ok(await form.locator('#savedVersion').isHidden())
+  for (const field of ['company', 'position', 'jdText', 'facts']) {
+    const input = form.locator('[name=' + field + ']')
+    assert.ok(await input.isVisible())
+    assert.ok(await input.isEditable())
+    assert.equal(await input.inputValue(), '')
+  }
+  assert.ok(await app.locator('.network').isHidden())
+  assert.ok(await app.locator('#firstRun [data-act=sampleWorkspace]').isVisible())
+  assert.ok(await app.locator('html').evaluate((el) => el.scrollWidth <= el.clientWidth))
+  return app
+}
+
+async function chooseSample(page) {
+  const app = await firstRun(page)
+  await app.locator('#firstRun [data-act=sampleWorkspace]').click()
+  await inWorkspace(page, '#preparation')
+  assert.ok(await app.locator('#firstRun').isHidden())
+  assert.match(await app.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
+  return app
+}
+
+async function personalApplication(page) {
+  const app = await firstRun(page)
+  const form = app.locator('#firstRun #add')
+  const fields = {
+    company: '青川物流',
+    position: '仓储产品经理',
+    jdText: '核对库存记录\n设计仓库交接流程',
+    facts: '库存核对｜逐条核对货物的到货与库存记录。\n仓库交接｜编写仓库交接流程。',
+  }
+  for (const [key, value] of Object.entries(fields)) await form.locator('[name=' + key + ']').fill(value)
+  await form.locator('button[type=submit]').click()
+  async function checkOwn() {
+    await inWorkspace(page)
+    const selected = app.locator('#rolePicker option:checked')
+    await selected.filter({ hasText: fields.position }).waitFor({ state: 'attached' })
+    assert.equal(await selected.innerText(), fields.position + ' · ' + fields.company)
+    assert.equal(await app.locator('.prepTitle .exampleTag').count(), 0)
+    assert.equal(await app.locator('.network [data-kind=roleQuestion]').count(), 2)
+  }
+  await checkOwn()
+  await page.reload()
+  await checkOwn()
+  await app.locator('[data-act=homepage]').click()
+  await home(page)
+  await page.locator('#tryExample').click()
+  await inWorkspace(page, '#preparation')
+  await app.locator('.prepTitle .exampleTag').waitFor({ state: 'attached' })
+  assert.match(await app.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
+  await app.locator('[data-act=homepage]').click()
+  await home(page)
+  await page.locator('#enter').click()
+  await checkOwn()
+  await app.locator('[data-act=homepage]').click()
+  await home(page)
+  await page.reload()
+  await home(page, true)
+  await page.locator('#tryExample').click()
+  await inWorkspace(page, '#preparation')
+  assert.match(await app.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
 }
 
 async function project(page) {
@@ -43,7 +113,9 @@ async function previewSize(page) {
   await page.waitForFunction(() => {
     const img = document.querySelector('#preview img')
     const source = document.querySelector('#preview source')
-    const expected = matchMedia(source.media).matches ? new URL(source.srcset, document.baseURI).href : img.src
+    const expected = matchMedia(source.media).matches
+      ? new URL(source.srcset, document.baseURI).href
+      : img.src
     return img.currentSrc === expected && img.complete && img.naturalWidth > 0
   })
   return page.locator('#preview img').evaluate(async (img) => {
@@ -127,6 +199,7 @@ try {
     }
     for (const [id, target] of [
       ['enter', '#workspace'],
+      ['tryExample', '#preparation'],
       ['caseLink', '#case'],
     ]) {
       assert.equal(await page.locator('#' + id).getAttribute('href'), target)
@@ -192,20 +265,18 @@ try {
     await home(page, true)
     passed++
     await page.locator('#enter').click()
-    await inWorkspace(page)
+    await firstRun(page)
     await page.goBack()
     await home(page)
     passed++
     await page.setViewportSize(size(1440))
     await page.locator('#enter').click()
-    await inWorkspace(page)
+    await firstRun(page)
     await page.goBack()
     await home(page)
     await page.goForward()
-    await inWorkspace(page)
+    const demo = await chooseSample(page)
     passed++
-    const demo = page.frameLocator('#demo iframe')
-    assert.match(await demo.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
     assert.equal(await demo.locator('#rolePicker option').count(), 9)
     assert.ok(await demo.locator('#rolePicker').isVisible())
     assert.ok(await page.locator('#loading').isHidden())
@@ -244,7 +315,10 @@ try {
           page.locator('.shell a[download="' + filename + '"]').click(),
         ])
         assert.equal(download.suggestedFilename(), filename)
-        const [copy, original] = await Promise.all([readFile(await download.path()), readFile('docs/' + filename)])
+        const [copy, original] = await Promise.all([
+          readFile(await download.path()),
+          readFile('docs/' + filename),
+        ])
         assert.ok(copy.equals(original))
         passed++
       }
@@ -252,7 +326,7 @@ try {
     await page.setViewportSize({ width: 1366, height: 820 })
     const workspace = page.frameLocator('#demo iframe')
     await page.locator('.shell .start').click()
-    await inWorkspace(page)
+    await inWorkspace(page, '#preparation')
     await workspace.locator('#mapSearch input').fill('历史工单')
     await workspace.locator('#mapSearch button').click()
     await workspace.locator('#mapHits [data-act="map:f1"]').click()
@@ -268,7 +342,7 @@ try {
     await project(page)
     await page.locator('.shell .start').click()
     await page.locator('#demo').waitFor()
-    assert.equal(hash(page), '#workspace')
+    assert.equal(hash(page), '#preparation')
     assert.ok(await workspace.locator('#note-2[open]').isVisible())
     await page.setViewportSize({ width: 390, height: 844 })
     await workspace.locator('[data-act="view:paper"]').click()
@@ -276,20 +350,39 @@ try {
     await demo.locator('[data-act="project"]').click()
     await project(page)
     await page.close()
+    const own = await open(1440, '#case')
+    await project(own)
+    await own.locator('.shell .start').click()
+    await personalApplication(own)
+    await own.close()
+    passed++
+    const example = await open(390)
+    await example.locator('#tryExample').click()
+    const sampleApp = await inWorkspace(example, '#preparation')
+    assert.match(await sampleApp.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
+    await example.goBack()
+    await home(example)
+    await example.locator('#enter').click()
+    await firstRun(example)
+    await example.close()
+    passed++
     const direct = await open(390, '#workspace')
-    await inWorkspace(direct)
-    const app = direct.frameLocator('#demo iframe')
+    const app = await chooseSample(direct)
     const sample = '我把工单按咨询频次分组，先找影响最大的环节。'
     await app.locator('#practiceNext').click()
     await app.locator('#rolePractice [name=answer]').fill(sample)
     await app.locator('dialog[open] [data-act=close]').click()
+    await direct.reload()
+    await inWorkspace(direct, '#preparation')
+    assert.equal((await app.locator('#practiceNext').innerText()).trim(), '继续草稿')
+    passed++
     await app.locator('[data-act=homepage]').click()
     await home(direct)
     await direct.reload()
     await home(direct, true)
     await direct.locator('#enter').focus()
     await direct.keyboard.press('Enter')
-    await inWorkspace(direct)
+    await chooseSample(direct)
     assert.equal((await app.locator('#practiceNext').innerText()).trim(), '继续草稿')
     await app.locator('#practiceNext').click()
     assert.equal(await app.locator('#rolePractice [name=answer]').inputValue(), sample)
@@ -306,7 +399,7 @@ try {
     await mem.goto(url)
     await home(mem)
     await mem.locator('#enter').click()
-    await inWorkspace(mem)
+    await firstRun(mem)
     await mem.goto(url + '#memory')
     await preview.locator('.memoryMap').waitFor()
     assert.equal(await preview.locator('[data-act=homepage]').isVisible(), true)

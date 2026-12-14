@@ -1,39 +1,36 @@
-# JobAtlas · 岗位题图
+# JobAtlas · 求职工作区
 
-**[产品官网](https://qjia0033-dev.github.io/JobAtlas/)**　·　**[直接进入工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace)**　·　[试试记忆图谱](https://qjia0033-dev.github.io/JobAtlas/#memory)　·　[项目介绍](https://qjia0033-dev.github.io/JobAtlas/#case)　·　[两页作品 PDF](docs/JobAtlas-zh.pdf)　·　[演示文稿](docs/JobAtlas.pptx)
+导入简历，粘贴岗位要求，按每份申请准备面试、跟进投递。
+
+**[进入工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace)**　·　[看 AI 产品经理示例](https://qjia0033-dev.github.io/JobAtlas/#preparation)　·　[下载离线版](https://github.com/qjia0033-dev/JobAtlas/raw/refs/heads/main/demo/JobAtlas.html)
+
+[![准备第一份申请，左边填岗位要求，右边导入自己的简历](docs/images/application.png)](https://qjia0033-dev.github.io/JobAtlas/#workspace)
+
+## 每次申请都能找回当时的简历
+
+- **投递前**　导入 PDF、DOCX、TXT 或粘贴经历。岗位要求每行一条，逐条核对简历原文，缺少依据的可以标成「待补充」。
+- **准备面试**　从岗位题图选一条要求，沿线查看关联经历，练习主问题和追问。草稿自动保存，完成的回答会进入记忆图谱。
+- **投递后**　在看板记录进度、截止日和跟进备注。首次记录投递会锁定当时的简历。以后改稿，旧申请仍能接着练。
+
+免登录。资料以明文保存在当前浏览器。换设备或清除浏览器数据前，请在「使用与隐私」导出备份。工作区不代投简历。
+
+## 我做了哪些设计
 
 **江倩**　独立完成产品设计、UI/UX、开发与测试
 
-在官网点题图上的编号就能换题，展开「出题依据」可对照岗位要求、简历原文和追问。点「进入工作区」就能练习，无需登录或上传简历。
+| 我遇到的问题 | 实现与验证 |
+| --- | --- |
+| 检索到的经历真的符合岗位要求吗？ | [32 条虚构岗位要求的测试](eval/README.md)中，8 条缺少依据的要求里有 4 条仍返回候选。于是我保留原文和手动核对，让用户决定是否采纳。 |
+| 改一份简历，会影响以前的投递吗？ | [投递时保存副本](src/core/task.js)，[按申请和版本关联练习](src/core/practice-identity.js)。投递前未写完的答案可以继续。 |
+| 一段经历能回答哪些问题？ | [岗位题图](src/preparation.js)连接要求、经历和追问。[记忆图谱](src/core/recall.js)通过共享记忆点串起已练题目，按自评安排复习。 |
 
-[![AI 产品经理的岗位要求、面试题和简历原文](docs/images/network.png)](https://qjia0033-dev.github.io/JobAtlas/#workspace)
+[![在记忆图谱中按记忆点回看自己的作答，图中使用虚构资料](docs/images/recall.png)](https://qjia0033-dev.github.io/JobAtlas/#memory)
 
-## 试一道 AI 产品经理面试题
-
-**离线命中率从 71% 升到 84%，能说明线上解决率提高了吗？**
-
-**不能。** 在这组虚构的 200 条历史工单里，前五条检索结果包含正确依据的工单从 142 条增至 168 条。线上解决率还没有测。
-
-在澄屿科技 AI 产品经理的清单中选第 3 题「命中率与解决率」，核对周宁的简历原句。回答主问题和追问时，草稿会随输入保存在本机。点「完成练习」后，这次作答才进入记忆图谱。
-
-[![按岗位和简历版本隔离的记忆图谱](docs/images/recall.png)](https://qjia0033-dev.github.io/JobAtlas/#memory)
-
-## 换个岗位试试
-
-切换到 AI 解决方案工程师或大模型应用工程师，比较同一段经历会引出哪些追问。加上六个博物馆相关岗位，共 9 个示例岗位、36 道专属题。
-
-- [岗位题图](src/preparation.js)把岗位要求、问题和简历原文连起来。两张图都用 [D3 力导向布局](src/atlas.js)，可以拖动、缩放。
-- [投递副本](src/core/task.js)保留当时的简历。后来改稿，旧申请仍用原版。
-- [记忆图谱](src/core/recall.js)用共享记忆点串起多道题。题目颜色显示最近自评。「记得」「有点忘」「忘了」由本人选择，未选择时显示「未自评」。
-- [检索评估](eval/README.md)用另一组 32 条虚构岗位要求检查原文匹配。8 条缺少依据的要求中有 4 条仍返回候选，因此保留人工核对。
-
-点「添加岗位」，选「导入新简历」，拖入 PDF、DOCX、TXT 或粘贴经历，与岗位描述一起保存。「投递看板」默认显示当前岗位所属的类别，可切换个人申请和示例。在「练习记录」可以导出复习笔记。简历与进度只保存在当前浏览器，工作区不会向企业发送申请。
-
-[操作演示](docs/images/walkthrough.gif)　·　[项目 PDF](docs/JobAtlas.pdf)　·　[English](docs/JobAtlas-en.pdf)　·　[工程实测](ENGINEERING.md)　·　[系统架构](docs/architecture.md)　·　[操作手册](docs/runbook.md)
+[官网](https://qjia0033-dev.github.io/JobAtlas/)　·　[项目介绍](https://qjia0033-dev.github.io/JobAtlas/#case)　·　[两页作品 PDF](docs/JobAtlas-zh.pdf)　·　[English](docs/JobAtlas-en.pdf)　·　[演示文稿](docs/JobAtlas.pptx)　·　[工程实测](ENGINEERING.md)　·　[系统架构](docs/architecture.md)　·　[操作手册](docs/runbook.md)
 
 ## 本地运行
 
-可以下载 [单文件工作区](https://github.com/qjia0033-dev/JobAtlas/raw/refs/heads/main/demo/JobAtlas.html)，用浏览器直接打开。开发环境需要 Node.js 22.13 或更高版本。
+使用 Node.js 22.13 或更高版本。运行后打开 [本机工作区](http://127.0.0.1:4173/#workspace)。
 
 ```sh
 npm ci

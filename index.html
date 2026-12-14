@@ -618,6 +618,12 @@
       .actions {
         gap: 20px;
       }
+      .actions small a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: underline;
+      }
       .actions small {
         font-size: 14px;
         color: #666;
@@ -1096,7 +1102,7 @@
                 >
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" /></svg></a
-              ><small>免登录试用</small>
+              ><small><a href="#preparation" id="tryExample">打开示例</a></small>
             </div>
           </div>
           <div class="chart" role="group" aria-label="面试练习主题">
@@ -1623,7 +1629,11 @@
       function syncWorkspace() {
         if (mounted === requested) return
         frame.contentWindow.postMessage(
-          requested === '#memory' ? 'jobatlas:memory' : 'jobatlas:workspace',
+          requested === '#memory'
+            ? 'jobatlas:memory'
+            : requested === '#preparation'
+              ? 'jobatlas:example'
+              : 'jobatlas:workspace',
           '*',
         )
         mounted = requested
@@ -1643,7 +1653,7 @@
         const encoded = document.querySelector('#payload').content.textContent.trim()
         if (encoded)
           frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)))
-        else frame.src = 'demo/JobAtlas.html' + (section === '#memory' ? '#memory' : '#preparation')
+        else frame.src = 'demo/JobAtlas.html' + section
       }
       function route(event) {
         const hash = location.hash
@@ -1654,7 +1664,7 @@
         if (viewer.open && hash !== '#screenshot') viewer.close()
         if (workspace) {
           document.title = hash === '#memory' ? '记忆图谱 · JobAtlas' : '求职工作区 · JobAtlas'
-          openWorkspace(hash === '#memory' ? '#memory' : '#workspace')
+          openWorkspace(hash)
         } else if (!shell.hidden) {
           document.title = '江倩 · JobAtlas 项目介绍'
           launch.textContent = mounted !== null ? '返回工作区' : '进入工作区'
@@ -1667,6 +1677,15 @@
       }
       window.addEventListener('message', (event) => {
         if (event.source !== frame.contentWindow || demo.hidden) return
+        if (event.data === 'jobatlas:sample-opened' && location.hash === '#workspace') {
+          requested = mounted = '#preparation'
+          history.replaceState(null, '', '#preparation')
+        }
+        if (event.data === 'jobatlas:personal' && location.hash === '#preparation') {
+          requested = mounted = '#workspace'
+          history.replaceState(null, '', '#workspace')
+          document.title = '求职工作区 · JobAtlas'
+        }
         if (event.data === 'jobatlas:view-project') location.hash = 'case'
         if (event.data === 'jobatlas:view-home') location.hash = 'home'
       })

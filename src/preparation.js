@@ -1,4 +1,5 @@
 import { roleQuestion } from './core/role-questions.js'
+import { latestRoleAnswers, practiceIdentity } from './core/practice-identity.js'
 import { matches, preparation, source, getFixture } from './workspace.js'
 import { jdText } from './core/task.js'
 import { expandRelationships, validateRelationshipGraph } from './core/relationships.js'
@@ -106,6 +107,7 @@ export function preparationGraph(job, sessions = []) {
     }
   }
   const currentSessions = sessions.filter((x) => x.job === job.id && x.version === resume.versionId)
+  const answers = latestRoleAnswers(currentSessions)
   const reqs = fit.requirements.map((need, i) => {
     const id = node('r' + i, 'requirement', need.text, '', { need, index: i })
     edge(role, id, '岗位要求', need.text)
@@ -115,7 +117,7 @@ export function preparationGraph(job, sessions = []) {
       edge(id, fid, label, need.note, need.status === 'met' ? 'asserted' : 'unknown')
     }
     const drill = roleQuestion(fixture ?? job, need, i, resume)
-    const last = currentSessions.find((x) => x.roleKey === drill.key)
+    const last = answers.get(practiceIdentity(drill.key))
     const questionId = node('d' + i, 'roleQuestion', drill.text, drill.followUp, {
       drill,
       index: i,

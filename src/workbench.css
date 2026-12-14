@@ -1399,3 +1399,268 @@
     display: none;
   }
 }
+
+/* New applications use the same fields in the full-page start view and the dialog. */
+#add .jobInput,
+#add .resumeInput,
+#editPosting,
+.postingInfo:not(:empty) {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+#add .jobInput,
+#add .resumeInput {
+  align-content: start;
+}
+.secondaryFields[open] > label,
+.secondaryFields[open] > .twoFields {
+  margin-top: 12px;
+}
+#editPosting .secondaryFields summary {
+  font-size: 14px;
+}
+.postingInfo:not(:empty) {
+  gap: 5px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.postingInfo a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
+#firstRun {
+  --brand: #121212;
+  --onBrand: #fff;
+  --text: #121212;
+  --sub: #323232;
+  --muted: #626262;
+  --control: #c9c9c9;
+  --side: #fafafa;
+  --soft: #f2f2f2;
+  --line: #dfdfdf;
+  --page: white;
+  --accent: #222;
+  color: var(--text);
+  background: var(--page);
+  min-height: 100dvh;
+  padding: 0 max(5vw, 20px) 32px;
+  overflow: auto;
+}
+:root[data-theme='dark'] #firstRun {
+  --brand: #f6f6f6;
+  --onBrand: #121212;
+  --text: #fafafa;
+  --sub: #ddd;
+  --muted: #b9b9b9;
+  --control: #515151;
+  --side: #242424;
+  --soft: #303030;
+  --line: #373737;
+  --page: #171717;
+  --accent: #eee;
+}
+#firstRun .introBar,
+#firstRun .introBar > div,
+#firstRun .restoreRow {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+#firstRun .introBar {
+  max-width: 1224px;
+  margin: auto;
+  justify-content: space-between;
+  height: 90px;
+}
+#firstRun .introBar .word {
+  padding: 0;
+  color: var(--text);
+}
+#firstRun .word svg {
+  color: currentColor;
+}
+#firstRun .word circle {
+  fill: currentColor;
+}
+#firstRun main {
+  max-width: 1024px;
+  margin: clamp(18px, 4vh, 70px) auto 0;
+}
+#firstRun h1 {
+  font-size: clamp(30px, 3vw, 43px);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+#firstRun h2 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
+}
+#firstRun .welcomeNote {
+  font-size: 15px;
+  margin: 11px 0 32px;
+  color: var(--muted);
+}
+#firstRun #add {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+#firstRun .jobInput {
+  padding-right: 38px;
+}
+#firstRun .resumeInput {
+  padding-left: 38px;
+  border-left: 1px solid var(--line);
+}
+#firstRun #add :is(label, small) {
+  font-size: 14px;
+}
+#firstRun #add :is(input, textarea, select) {
+  border-radius: 7px;
+  font-size: 15px;
+}
+#firstRun #add [name='jdText'] {
+  min-height: 166px;
+}
+#firstRun #add [name='facts'] {
+  min-height: 106px;
+}
+#firstRun #add .dropTarget {
+  padding: 21px 10px;
+}
+#firstRun .saveLine {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+#firstRun .saveLine .primary {
+  min-height: 48px;
+  padding: 10px 21px;
+  font-size: 15px;
+}
+#firstRun .restoreRow {
+  margin-top: 10px;
+  gap: 22px;
+}
+#firstRun .text {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--muted);
+  padding-inline: 0;
+}
+#firstRun .text:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#restoreInfo:not(:empty) {
+  padding: 12px 0;
+  font-weight: 500;
+}
+@media (max-width: 800px) {
+  #firstRun {
+    padding-inline: clamp(18px, 5vw, 32px);
+  }
+  #firstRun .introBar {
+    height: 72px;
+    gap: 8px;
+  }
+  #firstRun .introBar > div {
+    gap: 14px;
+  }
+  #firstRun .introBar .word {
+    display: flex;
+    gap: 4px;
+    font-size: 20px;
+  }
+  #firstRun .introBar .word svg {
+    width: 24px;
+  }
+  #firstRun .introBar .outline {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  #firstRun .introBar .text {
+    font-size: 13px;
+  }
+  #firstRun main {
+    margin-top: 20px;
+  }
+  #firstRun .welcomeNote {
+    font-size: 14px;
+    margin-bottom: 21px;
+  }
+  #firstRun #add {
+    display: block;
+    padding-top: 18px;
+  }
+  #firstRun #add :is(.jobInput, .resumeInput) {
+    gap: 12px;
+    padding: 0;
+    border: none;
+  }
+  #firstRun #add .resumeInput {
+    margin-top: 17px;
+  }
+  #firstRun #add :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  #firstRun #add .twoFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #firstRun #add [name='jdText'] {
+    min-height: 110px;
+    height: 120px;
+  }
+  #firstRun #add [name='facts'] {
+    height: 110px;
+  }
+  #firstRun #add .dropTarget {
+    padding: 14px;
+    gap: 5px;
+  }
+  #firstRun .saveLine {
+    flex-direction: column;
+    margin-top: 22px;
+    padding-top: 16px;
+    gap: 12px;
+  }
+  #firstRun .saveLine button {
+    width: 100%;
+  }
+  #firstRun .saveLine small {
+    align-self: flex-start;
+  }
+  #firstRun .restoreRow {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+}
+@media (max-width: 360px) {
+  #firstRun .introBar > div {
+    gap: 9px;
+  }
+  #firstRun .introBar .word svg {
+    display: none;
+  }
+}
+.ownPosting > p {
+  margin: 12px 0;
+  max-height: 15em;
+  overflow: auto;
+}
+.ownPosting .actions {
+  margin-top: 16px;
+}
+.postingInfo p {
+  max-height: 10em;
+  overflow: auto;
+}

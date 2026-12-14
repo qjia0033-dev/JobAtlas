@@ -17,6 +17,7 @@
 | 拖动节点，连线仍指向原来的材料 | [D3 力导向布局](src/atlas.js)负责显示位置。[图谱交互测试](scripts/atlas-test.js)检查拖动、平移和缩放。 |
 | 共用记忆点的两道题保留各自的作答 | [记忆图谱](src/core/recall.js)按申请、简历版本和题目归并。[复习测试](test/recall.test.js)检查最近作答和自评。 |
 | 写到一半可以继续 | [练习进度](src/core/practice-progress.js)把草稿保存在当前申请和简历版本下。[流程测试](scripts/workflow-test.js)验证切换、刷新和完成练习。 |
+| 真实输入能否在另一台设备上继续 | [浏览器验收脚本](scripts/personal-test.js)在桌面和手机视口用自填资料建岗、核对、练习、记录投递，再删除申请并用[备份](src/core/backup.js)恢复。跨设备需手动导入备份。 |
 | 个人申请单独统计 | [个人申请测试](scripts/application-test.js)用虚构简历走完建岗、作答和笔记导出，并核对看板。 |
 
 ## 如何复测
@@ -32,6 +33,7 @@ npm run test:ai
 npm run test:atlas
 npm run test:graph
 npm run test:recall
+npm run test:personal
 npm run test:application
 npm run test:workflow
 npm run test:browser

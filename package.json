@@ -20,6 +20,7 @@
     "test:atlas": "npm run demo && node scripts/atlas-test.js",
     "test:ai": "npm run demo && node scripts/ai-test.js",
     "test:workflow": "npm run demo && node scripts/workflow-test.js",
+    "test:personal": "npm run demo && node scripts/personal-test.js",
     "test:application": "npm run demo && node scripts/application-test.js",
     "images:home": "npm run demo && node scripts/landing-images.js"
   },

@@ -1,5 +1,6 @@
 import { getFixture, matches, preparation, source } from '../workspace.js'
 import { roleQuestion } from './role-questions.js'
+import { latestRoleAnswers, practiceIdentity } from './practice-identity.js'
 
 function currentQuestions(job, resume) {
   const role = getFixture(job) ?? job
@@ -13,21 +14,25 @@ function currentQuestions(job, resume) {
 
 export function practiceProgress(job, sessions = []) {
   const resume = source(job)
-  const drafts = preparation(job).practiceDrafts
-  const latest = new Map()
-  for (const entry of sessions) {
-    if (entry.job !== job.id || entry.version !== resume.versionId || !entry.roleKey) continue
-    if (typeof entry.answer !== 'string' || !entry.answer.trim() || !Number.isFinite(entry.ts) || entry.ts < 0)
-      continue
-    const previous = latest.get(entry.roleKey)
-    if (!previous || entry.ts > previous.ts) latest.set(entry.roleKey, entry)
+  const latest = latestRoleAnswers(
+    sessions.filter(
+      (x) => x.job === job.id && x.version === resume.versionId && Number.isFinite(x.ts) && x.ts >= 0,
+    ),
+  )
+  const drafts = new Map()
+  for (const [key, draft] of Object.entries(preparation(job).practiceDrafts ?? {})) {
+    const id = practiceIdentity(key)
+    const previous = drafts.get(id)
+    if (!previous || draft.ts > previous.ts) drafts.set(id, draft)
   }
 
-  const items = currentQuestions(job, resume).map((item) => ({
-    ...item,
-    entry: latest.get(item.drill.key) ?? null,
-    draft: drafts?.[item.drill.key] ?? null,
-  }))
+  const items = currentQuestions(job, resume).map((item) => {
+    const id = practiceIdentity(item.drill.key)
+    const entry = latest.get(id) ?? null
+    const draft = drafts.get(id) ?? null
+    // Older builds cleared only the submitted key, leaving the pre-submission draft behind.
+    return { ...item, entry, draft: entry && draft && entry.ts > draft.ts ? null : draft }
+  })
   let done = 0
   let recent = null
   for (const item of items) {
@@ -40,14 +45,16 @@ export function practiceProgress(job, sessions = []) {
 }
 
 export function updateDraft(job, drillKey, { answer, follow }, ts = Date.now()) {
-  if (!currentQuestions(job, source(job)).some(({ drill }) => drill.key === drillKey))
-    throw new Error('当前岗位或简历已变更，请重新打开练习题。')
+  const id = practiceIdentity(drillKey)
+  const current = currentQuestions(job, source(job)).find(({ drill }) => practiceIdentity(drill.key) === id)
+  if (!current) throw new Error('当前岗位或简历已变更，请重新打开练习题。')
   const prep = preparation(job)
-  if (!answer.trim() && !follow.trim()) {
-    delete prep.practiceDrafts?.[drillKey]
-    return
+  const clear = !answer.trim() && !follow.trim()
+  if (!clear && (!Number.isFinite(ts) || ts < 0)) throw new Error('草稿保存时间无效。')
+  for (const key of Object.keys(prep.practiceDrafts ?? {})) {
+    if (practiceIdentity(key) === id) delete prep.practiceDrafts[key]
   }
-  if (!Number.isFinite(ts) || ts < 0) throw new Error('草稿保存时间无效。')
+  if (clear) return
   prep.practiceDrafts ??= {}
-  prep.practiceDrafts[drillKey] = { answer, follow, ts }
+  prep.practiceDrafts[current.drill.key] = { answer, follow, ts }
 }
