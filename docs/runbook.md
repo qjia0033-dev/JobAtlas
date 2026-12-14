@@ -49,9 +49,9 @@ npm run test:graph
 npm run test:recall
 ```
 
-首页默认显示产品实图。点图可查看完整截图，点「进入工作区」打开当前岗位，点工作区左上角的 JobAtlas 可回到首页。改动工作区界面后，运行 `npm run images:home`，用隔离浏览器里的虚构示例重新拍摄桌面和手机图。
+首页展示 AI 产品经理的四道示例题。点图上的编号换题，展开「出题依据」核对岗位要求、简历原文和追问。点页脚的「工作区实图」可放大截图。点「进入工作区」打开当前岗位，点工作区左上角的 JobAtlas 可回到首页。改动工作区界面后，运行 `npm run images:home`，用隔离浏览器里的虚构示例重新拍摄桌面和手机图。
 
-`npm run demo` 生成独立工作区。`npm run showcase` 生成离线作品页 `dist/JobAtlas-Portfolio.html` 和静态站点目录 `dist/site/`。`npm run test:site` 复测作品页和附件。
+`npm run demo` 从同一个虚构岗位更新首页示例并生成独立工作区。`npm run showcase` 生成离线作品页 `dist/JobAtlas-Portfolio.html` 和静态站点目录 `dist/site/`。`npm run test:site` 复测作品页和附件。
 
 ## 常见问题
 

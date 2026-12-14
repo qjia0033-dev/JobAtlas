@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
+import { initial } from '../src/workspace.js'
+import { preparationGraph } from '../src/preparation.js'
+const { nodes } = preparationGraph(initial().apps[0])
 const browser = await chromium.launch()
 const widths = [1440, 1024, 820, 390, 320]
 const size = (width) => ({ width, height: width > 900 ? 900 : 844 })
@@ -33,6 +36,67 @@ async function project(page) {
   assert.equal(hash(page), '#case')
   assert.ok(await page.locator('#landing').isHidden())
   assert.ok(await page.locator('#demo').isHidden())
+}
+
+// After a resize, decode() can still resolve for the previous picture source.
+async function previewSize(page) {
+  await page.waitForFunction(() => {
+    const img = document.querySelector('#preview img')
+    const source = document.querySelector('#preview source')
+    const expected = matchMedia(source.media).matches ? new URL(source.srcset, document.baseURI).href : img.src
+    return img.currentSrc === expected && img.complete && img.naturalWidth > 0
+  })
+  return page.locator('#preview img').evaluate(async (img) => {
+    await img.decode()
+    return [img.naturalWidth, img.naturalHeight]
+  })
+}
+
+async function topics(page) {
+  const landing = page.locator('#landing')
+  const buttons = landing.locator('.chart [data-topic]')
+  const basis = landing.locator('#basis')
+  const reveal = landing.locator('#reveal')
+  const text = (id) => landing.locator('#' + id).innerText()
+  async function check(i, expanded) {
+    const { drill } = nodes.get('d' + i)
+    const { need } = nodes.get('r' + i)
+    const active = landing.locator('.chart [data-topic][aria-pressed=true]')
+    assert.equal(await active.getAttribute('data-topic'), String(i))
+    for (const mark of ['.spine', '.axis']) {
+      assert.equal(await landing.locator(mark + '.active').getAttribute('data-rel'), String(i))
+    }
+    assert.ok((await active.innerText()).includes(drill.label))
+    assert.equal(await text('index'), String(i + 1).padStart(2, '0'))
+    assert.equal(await text('question'), drill.text)
+    assert.equal(await basis.getAttribute('aria-expanded'), String(expanded))
+    assert.equal(await reveal.isVisible(), expanded)
+    if (expanded) {
+      assert.equal(await text('need'), need.text)
+      assert.equal(await text('sourceTitle'), need.sourceIds.length ? '简历原文' : '简历缺口')
+      assert.equal(await text('evidenceText'), need.note)
+      assert.equal(await text('follow'), drill.followUp)
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  assert.equal(await buttons.count(), 4)
+  assert.equal(await landing.locator('.chart .role').innerText(), nodes.get('role').title)
+  await check(2, false)
+  await basis.press('Enter')
+  await check(2, true)
+  for (let i = 0; i < 4; i++) {
+    const topic = landing.locator('.chart [data-topic="' + i + '"]')
+    if (i === 1) await topic.press('Space')
+    else await topic.click()
+    await check(i, true)
+  }
+  await landing.locator('#next').click()
+  await check(0, true)
+  await landing.locator('#back').press('Enter')
+  await check(3, true)
+  await basis.click()
+  await check(3, false)
+  await home(page, true)
 }
 
 let passed = 0
@@ -69,21 +133,12 @@ try {
     }
     for (const width of widths) {
       await page.setViewportSize(size(width))
-      const shot = page.locator('#preview img:visible')
-      // After resize decode() alone can still resolve for the previous source.
-      await page.waitForFunction(() => {
-        const img = document.querySelector('#preview img')
-        const source = document.querySelector('#preview source')
-        const expected = matchMedia(source.media).matches ? new URL(source.srcset, document.baseURI).href : img.src
-        return img.currentSrc === expected && img.complete && img.naturalWidth > 0
-      })
-      await shot.evaluate((img) => img.decode())
-      const picture = await shot.evaluate((img) => [img.naturalWidth, img.naturalHeight])
+      const picture = await previewSize(page)
       const mobile = width <= 660
       assert.equal(picture[0] < picture[1], mobile)
       assert.ok(picture[0] >= width && picture[1] > 0)
       assert.ok(await page.locator('#enter').evaluate((el) => el.getBoundingClientRect().height >= 44))
-      for (const item of [page.locator('#enter'), shot]) {
+      for (const item of [page.locator('#enter'), page.locator('#landing .chart')]) {
         const box = await item.boundingBox()
         assert.ok(
           box && box.y >= 0 && box.y < size(width).height && box.x >= 0 && box.x + box.width <= width,
@@ -94,6 +149,13 @@ try {
       if (portable) await page.screenshot({ path: 'dist/landing-' + width + '.png', fullPage: true })
       passed++
     }
+    await topics(page)
+    passed++
+    await page.setViewportSize(size(1440))
+    await page.reload()
+    await home(page, true)
+    await topics(page)
+    passed++
     // A visitor can view the product and its case study without loading the workspace.
     await page.locator('#caseLink').click()
     await project(page)
@@ -101,8 +163,9 @@ try {
     await home(page, true)
     passed++
     await page.setViewportSize(size(390))
+    await previewSize(page)
     const dialog = page.locator('#viewer')
-    await page.locator('#preview img:visible').click()
+    await page.locator('#preview').click()
     await dialog.waitFor()
     assert.equal(hash(page), '#screenshot')
     await page.locator('#viewer img').evaluate((el) => el.decode())
