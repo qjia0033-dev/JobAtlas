@@ -360,7 +360,7 @@ const intro = (title, note, actions = '') =>
   `<div class="heading"><div><h1>${e(title)}</h1><p>${e(note)}</p></div>${actions}</div>`
 const tag = (s, cl = '') => `<span class="tag ${cl}">${e(s)}</span>`
 const statuses = {
-  met: ['已匹配', 'green'],
+  met: ['已匹配', 'positive'],
   partial: ['部分匹配', 'orange'],
   gap: ['待补充', 'muted'],
   pending: ['待核对', 'blue'],
@@ -553,7 +553,7 @@ function board() {
     )
     .join('')}</div>`
   const groups = [['待投递'], ['已投递', '测评', '笔试'], ['面试'], ['Offer', '已结束']]
-  const colors = ['muted', 'blue', 'orange', 'green']
+  const colors = ['muted', 'blue', 'orange', 'positive']
   const submitted = apps.filter((a) => a.task.submitted).length
   const interview = apps.filter((a) => a.history.some((entry) => entry.to === '面试')).length
   const offers = apps.filter((a) => a.history.some((entry) => entry.to === 'Offer')).length
@@ -612,7 +612,7 @@ function resumes(j) {
       j.position + ' · ' + (r.kind === 'submitted' ? '投递时的版本已锁定' : '切换版本只影响当前岗位'),
       btn('upload', '导入简历', 'primary', 'Upload'),
     ) +
-    `<div class="tiles">${state.resumes.map((v, i) => `<section class="card"><div class="between"><h2>${e(v.versionName)}</h2>${v.versionId === r.versionId ? tag('当前版本', 'green') : ''}</div>${factList(v.facts)}${actions(btn('download:' + i, '导出文本', 'text') + btn('edit:' + i, '另存为新版本', 'outline') + (r.kind !== 'submitted' && v.versionId !== r.versionId ? btn('attach:' + i, '绑定到当前岗位', 'outline') : ''))}</section>`).join('')}</div>`
+    `<div class="tiles">${state.resumes.map((v, i) => `<section class="card"><div class="between"><h2>${e(v.versionName)}</h2>${v.versionId === r.versionId ? tag('当前版本', 'positive') : ''}</div>${factList(v.facts)}${actions(btn('download:' + i, '导出文本', 'text') + btn('edit:' + i, '另存为新版本', 'outline') + (r.kind !== 'submitted' && v.versionId !== r.versionId ? btn('attach:' + i, '绑定到当前岗位', 'outline') : ''))}</section>`).join('')}</div>`
   )
 }
 
@@ -919,7 +919,7 @@ function replay(sample = current()) {
   const fix = result.corrections[0]
   pop(
     '回答复盘 · 虚构示例',
-    `<div class="between">${tag('固定示例 · 已校验引文', 'green')}<b>示例评分 ${result.score} / 100</b></div>
+    `<div class="between">${tag('固定示例 · 已校验引文', 'positive')}<b>示例评分 ${result.score} / 100</b></div>
  <h2>${e(W.demoQuestion.text)}</h2><div class="quote">${e(answer.slice(0, answer.indexOf(fix.quote)))}<mark>${e(fix.quote)}</mark></div>
  <h3>与简历不一致</h3><p>简历原文「${e(fix.sourceQuote)}」，作答却说「${e(fix.quote)}」${e(fix.reason)}</p>
  <h3>可以补充</h3><p>${e(result.missing[0].reason)} 依据「${e(reference.points[1].quote)}」。</p>

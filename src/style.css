@@ -14,7 +14,7 @@
   --onBrand: #fff;
   --tint: #ecece9;
   --highlight: #ffeb9f;
-  --green: #136649;
+  --positive: #2e528e;
   --orange: #934607;
   --red: #b3263a;
   --header: 64px;
@@ -36,7 +36,7 @@
   --accent: #f8f8f3;
   --tint: #383834;
   --highlight: #705818;
-  --green: #89dcbc;
+  --positive: #b5cbff;
   --orange: #ffc68f;
   --red: #ff9baf;
 }
@@ -251,8 +251,8 @@ label {
 .orange {
   color: var(--orange);
 }
-.green {
-  color: var(--green);
+.positive {
+  color: var(--positive);
 }
 .muted {
   color: var(--muted);

@@ -121,12 +121,6 @@
   }
 }
 
-:is([data-kind='roleQuestion'], [data-legend='roleQuestion']) {
-  --dot: #705090;
-}
-:root[data-theme='dark'] :is([data-kind='roleQuestion'], [data-legend='roleQuestion']) {
-  --dot: #ccb6f0;
-}
 #rolePicker {
   width: auto;
   max-width: min(90%, 340px);
@@ -177,11 +171,11 @@
   min-width: 0;
 }
 .atlas {
-  --azure: #4464da;
+  --azure: #4d5ace;
   --copper: #dd8832;
-  --sea: #159b84;
+  --denim: #2879ac;
   --plum: #965ec9;
-  --ink: #1c304e;
+  --ink: #1c3056;
   --canvas: color-mix(in srgb, var(--page) 98%, var(--azure));
   --wire: color-mix(in srgb, var(--ink) 30%, var(--canvas));
   min-width: 0;
@@ -204,9 +198,9 @@
 }
 [data-theme='dark'] .atlas {
   --wire: #596271;
-  --azure: #7994ff;
+  --azure: #939bff;
   --ink: #8198b9;
-  --sea: #40b59b;
+  --denim: #68afe4;
   --copper: #e39c58;
   --plum: #b282df;
 }
@@ -214,13 +208,13 @@
   --dot: #7387a4;
 }
 :is([data-kind='job'], [data-legend='job']) {
-  --dot: var(--ink, #1c304e);
+  --dot: var(--ink, #1c3056);
 }
 :is([data-kind='experience'], [data-legend='experience']),
 :is([data-kind='known'], [data-legend='known']),
 :is([data-kind='note'], [data-legend='note']),
 :is([data-kind='shared'], [data-legend='shared']) {
-  --dot: var(--sea, #159b84);
+  --dot: var(--denim, #2879ac);
 }
 :is([data-kind='fuzzy'], [data-legend='fuzzy']),
 :is([data-kind='requirement'], [data-legend='requirement']) {
@@ -229,7 +223,7 @@
 :is([data-kind='fresh'], [data-legend='fresh']),
 :is([data-kind='roleQuestion'], [data-legend='roleQuestion']),
 :is([data-kind='bank'], [data-legend='bank']) {
-  --dot: var(--azure, #4464da);
+  --dot: var(--azure, #4d5ace);
 }
 :is([data-kind='forgot'], [data-legend='forgot']),
 :is([data-kind='gap'], [data-legend='gap']) {

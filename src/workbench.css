@@ -1,35 +1,35 @@
 /* Workspace surfaces and brand */
 :root {
-  --side: #f7f9fa;
+  --side: #f7f8fb;
   --bar: #fff;
-  --soft: #eff3f5;
-  --line: #e2e7eb;
-  --text: #172531;
-  --sub: #354653;
-  --muted: #60707d;
-  --control: #c5cfd6;
-  --brand: #12695e;
+  --soft: #eef1f6;
+  --line: #e1e6ee;
+  --text: #172133;
+  --sub: #354258;
+  --muted: #5d6b81;
+  --control: #c5cddc;
+  --brand: #1c3056;
   --onBrand: #fff;
-  --tint: #e5f3ef;
+  --tint: #eaf0fa;
   --header: 66px;
   --rail: clamp(304px, 23.5vw, 352px);
-  --green: #11614f;
+  --positive: #2e528e;
   --orange: #9c501e;
 }
 :root[data-theme='dark'] {
-  --page: #141c23;
-  --bar: #151e26;
-  --side: #111921;
-  --soft: #24323d;
-  --line: #303f4b;
-  --text: #ecf1f4;
-  --sub: #d4dde4;
-  --muted: #a3b3c2;
-  --control: #506270;
-  --brand: #81d6bf;
-  --onBrand: #102a25;
-  --tint: #1a3c37;
-  --green: #89d9c0;
+  --page: #141a26;
+  --bar: #171e2c;
+  --side: #111723;
+  --soft: #222d40;
+  --line: #303c51;
+  --text: #ecf0f8;
+  --sub: #d4dbea;
+  --muted: #a9b6ce;
+  --control: #53627c;
+  --brand: #b5cbff;
+  --onBrand: #112343;
+  --tint: #263853;
+  --positive: #b5cbff;
 }
 @media screen {
   #top {
@@ -127,7 +127,7 @@
     font-size: 14px;
   }
   .primary {
-    box-shadow: 0 1px 2px #122a2412;
+    box-shadow: 0 1px 2px #172b4d12;
   }
   .outline {
     background: var(--page);
@@ -227,7 +227,7 @@
   .pinned .application[aria-pressed='true'] {
     background: var(--page);
     border-color: var(--line);
-    box-shadow: 0 1px 3px #1c33350a;
+    box-shadow: 0 1px 3px #162b4f0a;
   }
   .companyMark {
     width: 34px;
@@ -521,7 +521,7 @@
   .atlas {
     border-color: var(--line);
     border-radius: 12px;
-    --canvas: color-mix(in srgb, var(--page) 98%, #5790b0);
+    --canvas: color-mix(in srgb, var(--page) 98%, #3f63a7);
     --wire: color-mix(in srgb, var(--ink) 40%, var(--canvas));
     background-size: 20px 20px;
   }

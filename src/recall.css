@@ -40,7 +40,7 @@
   text-decoration: underline;
 }
 .memCues small {
-  color: var(--green);
+  color: var(--positive);
 }
 #recallAnswer {
   border: 0;

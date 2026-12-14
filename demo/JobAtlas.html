@@ -115,7 +115,7 @@
   --onBrand: #fff;
   --tint: #ecece9;
   --highlight: #ffeb9f;
-  --green: #136649;
+  --positive: #2e528e;
   --orange: #934607;
   --red: #b3263a;
   --header: 64px;
@@ -137,7 +137,7 @@
   --accent: #f8f8f3;
   --tint: #383834;
   --highlight: #705818;
-  --green: #89dcbc;
+  --positive: #b5cbff;
   --orange: #ffc68f;
   --red: #ff9baf;
 }
@@ -352,8 +352,8 @@ label {
 .orange {
   color: var(--orange);
 }
-.green {
-  color: var(--green);
+.positive {
+  color: var(--positive);
 }
 .muted {
   color: var(--muted);
@@ -1734,12 +1734,6 @@ mark {
   }
 }
 
-:is([data-kind='roleQuestion'], [data-legend='roleQuestion']) {
-  --dot: #705090;
-}
-:root[data-theme='dark'] :is([data-kind='roleQuestion'], [data-legend='roleQuestion']) {
-  --dot: #ccb6f0;
-}
 #rolePicker {
   width: auto;
   max-width: min(90%, 340px);
@@ -1790,11 +1784,11 @@ mark {
   min-width: 0;
 }
 .atlas {
-  --azure: #4464da;
+  --azure: #4d5ace;
   --copper: #dd8832;
-  --sea: #159b84;
+  --denim: #2879ac;
   --plum: #965ec9;
-  --ink: #1c304e;
+  --ink: #1c3056;
   --canvas: color-mix(in srgb, var(--page) 98%, var(--azure));
   --wire: color-mix(in srgb, var(--ink) 30%, var(--canvas));
   min-width: 0;
@@ -1817,9 +1811,9 @@ mark {
 }
 [data-theme='dark'] .atlas {
   --wire: #596271;
-  --azure: #7994ff;
+  --azure: #939bff;
   --ink: #8198b9;
-  --sea: #40b59b;
+  --denim: #68afe4;
   --copper: #e39c58;
   --plum: #b282df;
 }
@@ -1827,13 +1821,13 @@ mark {
   --dot: #7387a4;
 }
 :is([data-kind='job'], [data-legend='job']) {
-  --dot: var(--ink, #1c304e);
+  --dot: var(--ink, #1c3056);
 }
 :is([data-kind='experience'], [data-legend='experience']),
 :is([data-kind='known'], [data-legend='known']),
 :is([data-kind='note'], [data-legend='note']),
 :is([data-kind='shared'], [data-legend='shared']) {
-  --dot: var(--sea, #159b84);
+  --dot: var(--denim, #2879ac);
 }
 :is([data-kind='fuzzy'], [data-legend='fuzzy']),
 :is([data-kind='requirement'], [data-legend='requirement']) {
@@ -1842,7 +1836,7 @@ mark {
 :is([data-kind='fresh'], [data-legend='fresh']),
 :is([data-kind='roleQuestion'], [data-legend='roleQuestion']),
 :is([data-kind='bank'], [data-legend='bank']) {
-  --dot: var(--azure, #4464da);
+  --dot: var(--azure, #4d5ace);
 }
 :is([data-kind='forgot'], [data-legend='forgot']),
 :is([data-kind='gap'], [data-legend='gap']) {
@@ -2189,7 +2183,7 @@ body:has(.atlasLarge) #main {
   text-decoration: underline;
 }
 .memCues small {
-  color: var(--green);
+  color: var(--positive);
 }
 #recallAnswer {
   border: 0;
@@ -2260,36 +2254,36 @@ body:has(.atlasLarge) #main {
 
 /* Workspace surfaces and brand */
 :root {
-  --side: #f7f9fa;
+  --side: #f7f8fb;
   --bar: #fff;
-  --soft: #eff3f5;
-  --line: #e2e7eb;
-  --text: #172531;
-  --sub: #354653;
-  --muted: #60707d;
-  --control: #c5cfd6;
-  --brand: #12695e;
+  --soft: #eef1f6;
+  --line: #e1e6ee;
+  --text: #172133;
+  --sub: #354258;
+  --muted: #5d6b81;
+  --control: #c5cddc;
+  --brand: #1c3056;
   --onBrand: #fff;
-  --tint: #e5f3ef;
+  --tint: #eaf0fa;
   --header: 66px;
   --rail: clamp(304px, 23.5vw, 352px);
-  --green: #11614f;
+  --positive: #2e528e;
   --orange: #9c501e;
 }
 :root[data-theme='dark'] {
-  --page: #141c23;
-  --bar: #151e26;
-  --side: #111921;
-  --soft: #24323d;
-  --line: #303f4b;
-  --text: #ecf1f4;
-  --sub: #d4dde4;
-  --muted: #a3b3c2;
-  --control: #506270;
-  --brand: #81d6bf;
-  --onBrand: #102a25;
-  --tint: #1a3c37;
-  --green: #89d9c0;
+  --page: #141a26;
+  --bar: #171e2c;
+  --side: #111723;
+  --soft: #222d40;
+  --line: #303c51;
+  --text: #ecf0f8;
+  --sub: #d4dbea;
+  --muted: #a9b6ce;
+  --control: #53627c;
+  --brand: #b5cbff;
+  --onBrand: #112343;
+  --tint: #263853;
+  --positive: #b5cbff;
 }
 @media screen {
   #top {
@@ -2387,7 +2381,7 @@ body:has(.atlasLarge) #main {
     font-size: 14px;
   }
   .primary {
-    box-shadow: 0 1px 2px #122a2412;
+    box-shadow: 0 1px 2px #172b4d12;
   }
   .outline {
     background: var(--page);
@@ -2487,7 +2481,7 @@ body:has(.atlasLarge) #main {
   .pinned .application[aria-pressed='true'] {
     background: var(--page);
     border-color: var(--line);
-    box-shadow: 0 1px 3px #1c33350a;
+    box-shadow: 0 1px 3px #162b4f0a;
   }
   .companyMark {
     width: 34px;
@@ -2781,7 +2775,7 @@ body:has(.atlasLarge) #main {
   .atlas {
     border-color: var(--line);
     border-radius: 12px;
-    --canvas: color-mix(in srgb, var(--page) 98%, #5790b0);
+    --canvas: color-mix(in srgb, var(--page) 98%, #3f63a7);
     --wire: color-mix(in srgb, var(--ink) 40%, var(--canvas));
     background-size: 20px 20px;
   }
@@ -3787,7 +3781,7 @@ body:has(.atlasLarge) #main {
  ${A?'<button type="button" data-act="project" class="project" aria-label="项目介绍与实现"><b>JQ</b><span>项目介绍</span></button>':""}
  <button class="mobile" data-act="menu" aria-label="申请与检索" aria-controls="assistantPanel" aria-expanded="false">${x("PanelLeft",20)}</button></div>`,U(".deskResources").innerHTML=Ya()}var oB={澄屿科技:'<path d="m3 18 7-12 4 7 3-5 6 10h-6l-3-5-3 5z"/>',棱镜云:'<path d="m12 2 10 6-10 6L2 8zM3 13l2-1 7 4 7-4 2 1-9 6zm0 5 2-1 7 4 7-4 2 1-9 5z"/>',向量工坊:'<path d="M3 5h5l4 9 4-9h5l-7 15h-4z"/>'};function lB(A){let e=Object.hasOwn(oB,A)?oB[A]:null;return`<i class="companyMark${e?" custom brand"+Object.keys(oB).indexOf(A):""}" aria-hidden="true">${e?`<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">${e}</svg>`:G(Array.from(A)[0])}</i>`}var hB=null;function Ka(){let A=hB??jA(_());return{examples:A,items:b.apps.filter(e=>jA(e)===A)}}function xC(A){let e=A.id+":"+L(A).versionId;Pe!==e&&(Pe=e,U("#history").replaceChildren(),Nt.reset(),cB.value="");let{examples:t,items:g}=Ka(),a=g.length===b.apps.length?"":H("switch","切换分组","changeGroup","ChevronDown");U("#context").innerHTML=`<div class="between"><h2>${t?"示例申请":"我的申请"} <span>${g.length}</span>${a}</h2><div class="row quick"><button type="button" data-act="upload" title="导入简历" aria-label="导入简历">${x("FileUp",17)}</button><button type="button" data-act="panel" title="收起侧栏" aria-label="收起侧栏">${x("PanelLeft",17)}</button></div></div>`,U("#advice").innerHTML=`<nav class="pinned" aria-label="切换申请">${g.map(i=>`<button data-act="focus:${b.apps.indexOf(i)}" title="${G(i.company+" · "+i.position)}" class="application" aria-pressed="${i===A}">${lB(i.company)}<span class="companyInfo"><strong>${G(i.position)}</strong><small>${G(i.company)}</small></span><span class="jobState">${G(i.status)}</span></button>`).join("")}</nav>
  <div class="roleTools">${H("add","添加岗位","addRole","Plus")}</div>`;let B=U(".pinned [aria-pressed=true]");if(B){let i=B.parentElement;i.scrollTop=Math.max(0,B.offsetTop+B.offsetHeight-i.clientHeight)}U("#assistantConversation").scrollTop=0}var Ha=matchMedia("(min-width:901px)");function wB(){let A=U(".reader"),e=Ha.matches&&!U("#workspaceLayout").classList.contains("assistant-closed");if(U("#graphRoot")){let a=U("#graphInspector"),B=U(e?"#analysis":"#graphRoot");a.parentElement!==B&&B.append(a);return}if(!A)return;let t=e?U("#analysis"):A,g=U(".match");g.parentElement!==t&&t.append(g),A.classList.toggle("docked",e)}Ha.addEventListener("change",wB);function LC(A){if(!A.trim())throw Error("请输入想查找的关键词。");let e=L(_()).facts.map(g=>({id:g.id,text:[g.title,g.subtitle,...g.bullets].filter(Boolean).join(`
-`)})),t=fA(A.trim(),e,4);U("#error").hidden=!0,Nt.beforeRender(),U("#history").insertAdjacentHTML("beforeend",`<section class="lookup"><b>${G(A.trim())}</b><div class="reply">${t.map(g=>`<p class="pre">${G(g.text)}</p>`).join("")||"<p>没有找到相关原文。</p>"}</div></section>`),cB.value="",Nt.afterRender()}var Ot=new Map;document.addEventListener("input",A=>{let e=A.target.form;e?.id==="tailor"&&Ot.set(Pe,new FormData(e))});function NC(){let A=U("#tailor"),e=Ot.get(Pe);if(!A||!e)return;let t=new Set(e.getAll("accept"));for(let g of A.elements)g.name==="accept"?g.checked=t.has(g.value):e.has(g.name)&&(g.value=e.get(g.name))}function eA(){let A=_();Sa(),Z?.dispose(),da?.(),Z=null,U("#analysis").replaceChildren(),xC(A),U("#main").innerHTML={home:VC,diagnose:XC,cv:vC,board:PC,practice:eQ,jobs:jC,records:BQ}[uA](A),U("#main").dataset.view=uA,wB(),Z?.draw(),da=mt(U(".memoryMap")),NC(),Zt(0,!1);let e=U("#workflow [aria-current]");e&&(U("#workflow").scrollLeft=e.offsetLeft-U("#workflow").offsetLeft-20)}function ZC(A){return'<span class="mark" aria-hidden="true">'+String(A+1).padStart(2,"0")+"</span>"}function sB(A,e){if(A.resumes.some(t=>t.versionName===e.versionName))throw Error("这个简历版本名已使用，请换一个名字。");A.resumes.push(e)}var Ge;function GB(A){let e=JSON.stringify(A);if(localStorage.getItem(je)!==Ge)throw Error("另一个页面已改动记录。请刷新后继续。");localStorage.setItem(je,e),Ge=e,b=A}function z(A){let e=structuredClone(b);A(e,e.apps.find(t=>t.id===e.current)),GB(e)}function kA(A){let e=U("#toast");clearTimeout(ua),e.hidden=!1,e.textContent=A,ua=setTimeout(()=>e.hidden=!0,2500)}function NA(A){let e=T.open?U("#err"):U("#error");e?(e.hidden=!1,T.open?e.textContent=A.message:e.querySelector("span").textContent=A.message):kA(A.message)}function X(A,e,t=!1){_A(),he++,T.className=t?"wide":"",T.innerHTML=`<div class="dialogHead"><h2>${G(A)}</h2><button aria-label="关闭" data-act="close">${x("X")}</button></div><div class="pad">${e}<p id="err" class="warning" role="alert" hidden></p></div>`,T.open||T.showModal(),T.scrollTop=0}function P(A,e="main",t=null){T.open&&T.close(),U("#error").hidden=!0,U("#toast").hidden=!0,_A(),clearInterval(qA),Xe=null,A!=="board"&&(hB=null),uA=A,q=e,zA=t,ce="",dA="",we="",le=new Set,eA(),ka.revealPreview(),U("#workspaceProducts").scrollTop=0,window.scrollTo(0,0)}var ve=(A,e,t="")=>`<div class="heading"><div><h1>${G(A)}</h1><p>${G(e)}</p></div>${t}</div>`,FA=(A,e="")=>`<span class="tag ${e}">${G(A)}</span>`,OC={met:["已匹配","green"],partial:["部分匹配","orange"],gap:["待补充","muted"],pending:["待核对","blue"]},ZA=A=>`<div class="actions">${A}</div>`;function Fa(A){return A.map(e=>`<button class="note-number" data-act="note:${e.n}" aria-label="查看第 ${e.n+1} 条批注">${e.n+1}</button>`).join("")}function TC(A,e){let t=L(A),g={education:"教育经历",kb:"项目经历",discovery:"调研经历","refund-flow":"产品设计",school:"教育经历",funnel:"项目经历",store:"工作经历",research:"其他项目"},a=t.facts.find(B=>["school","education"].includes(B.id));return`<section class="document">
+`)})),t=fA(A.trim(),e,4);U("#error").hidden=!0,Nt.beforeRender(),U("#history").insertAdjacentHTML("beforeend",`<section class="lookup"><b>${G(A.trim())}</b><div class="reply">${t.map(g=>`<p class="pre">${G(g.text)}</p>`).join("")||"<p>没有找到相关原文。</p>"}</div></section>`),cB.value="",Nt.afterRender()}var Ot=new Map;document.addEventListener("input",A=>{let e=A.target.form;e?.id==="tailor"&&Ot.set(Pe,new FormData(e))});function NC(){let A=U("#tailor"),e=Ot.get(Pe);if(!A||!e)return;let t=new Set(e.getAll("accept"));for(let g of A.elements)g.name==="accept"?g.checked=t.has(g.value):e.has(g.name)&&(g.value=e.get(g.name))}function eA(){let A=_();Sa(),Z?.dispose(),da?.(),Z=null,U("#analysis").replaceChildren(),xC(A),U("#main").innerHTML={home:VC,diagnose:XC,cv:vC,board:PC,practice:eQ,jobs:jC,records:BQ}[uA](A),U("#main").dataset.view=uA,wB(),Z?.draw(),da=mt(U(".memoryMap")),NC(),Zt(0,!1);let e=U("#workflow [aria-current]");e&&(U("#workflow").scrollLeft=e.offsetLeft-U("#workflow").offsetLeft-20)}function ZC(A){return'<span class="mark" aria-hidden="true">'+String(A+1).padStart(2,"0")+"</span>"}function sB(A,e){if(A.resumes.some(t=>t.versionName===e.versionName))throw Error("这个简历版本名已使用，请换一个名字。");A.resumes.push(e)}var Ge;function GB(A){let e=JSON.stringify(A);if(localStorage.getItem(je)!==Ge)throw Error("另一个页面已改动记录。请刷新后继续。");localStorage.setItem(je,e),Ge=e,b=A}function z(A){let e=structuredClone(b);A(e,e.apps.find(t=>t.id===e.current)),GB(e)}function kA(A){let e=U("#toast");clearTimeout(ua),e.hidden=!1,e.textContent=A,ua=setTimeout(()=>e.hidden=!0,2500)}function NA(A){let e=T.open?U("#err"):U("#error");e?(e.hidden=!1,T.open?e.textContent=A.message:e.querySelector("span").textContent=A.message):kA(A.message)}function X(A,e,t=!1){_A(),he++,T.className=t?"wide":"",T.innerHTML=`<div class="dialogHead"><h2>${G(A)}</h2><button aria-label="关闭" data-act="close">${x("X")}</button></div><div class="pad">${e}<p id="err" class="warning" role="alert" hidden></p></div>`,T.open||T.showModal(),T.scrollTop=0}function P(A,e="main",t=null){T.open&&T.close(),U("#error").hidden=!0,U("#toast").hidden=!0,_A(),clearInterval(qA),Xe=null,A!=="board"&&(hB=null),uA=A,q=e,zA=t,ce="",dA="",we="",le=new Set,eA(),ka.revealPreview(),U("#workspaceProducts").scrollTop=0,window.scrollTo(0,0)}var ve=(A,e,t="")=>`<div class="heading"><div><h1>${G(A)}</h1><p>${G(e)}</p></div>${t}</div>`,FA=(A,e="")=>`<span class="tag ${e}">${G(A)}</span>`,OC={met:["已匹配","positive"],partial:["部分匹配","orange"],gap:["待补充","muted"],pending:["待核对","blue"]},ZA=A=>`<div class="actions">${A}</div>`;function Fa(A){return A.map(e=>`<button class="note-number" data-act="note:${e.n}" aria-label="查看第 ${e.n+1} 条批注">${e.n+1}</button>`).join("")}function TC(A,e){let t=L(A),g={education:"教育经历",kb:"项目经历",discovery:"调研经历","refund-flow":"产品设计",school:"教育经历",funnel:"项目经历",store:"工作经历",research:"其他项目"},a=t.facts.find(B=>["school","education"].includes(B.id));return`<section class="document">
  <div class="paperTop between"><span class="meta">${x("FileText",16)} ${G(t.versionName)}</span>${H("print","打印简历","text","Printer")}</div>
  <article class="ws-resume-paper">
  <header class="rt-head"><h2>${a?a.id==="education"?"周宁":"沈砚秋":G(t.versionName)}</h2>
@@ -3813,7 +3807,7 @@ body:has(.atlasLarge) #main {
    <label class="choice"><input type="checkbox" name="accept" value="${C}">采纳这条修改</label>
    ${H("locate:"+s,"在简历中查看","text")}</div></details>`}).join(""),i=`<form id="tailor"><div class="diagnosisIntro"><h2>${t.length} 条描述，${g.length} 条建议</h2>
  <p>只保存勾选的修改，原版会保留。</p></div>${B}
- <div class="editBlock">${gA("新版本名称","name",A.company+" · "+A.position+"版",65)}${hA("另存并用于这个岗位")}</div></form>`;return rB(A,H("bind","切换简历","outline"))+IB(A,a.map((o,s)=>({...o,n:s})),i)}function CB(A){U(".reader").classList.toggle("paperOnly",A==="paper"),document.querySelectorAll(".paperViews button").forEach(e=>e.classList.toggle("selected",e.dataset.act==="view:"+A))}function jC(){let A=dA?_i(aA,{position:dA},{today:qe(),apps:b.apps}).map(e=>e.row):aA;return ve("找岗位","虚构岗位用于体验。你也可以粘贴自己的岗位描述。")+`<form class="search" id="search"><input name="query" placeholder="搜索岗位名称或行业" value="${G(dA)}"><button class="primary">搜索</button>${dA?H("nav:jobs","全部岗位","outline"):""}</form><div class="tiles">${A.map(e=>{let t=aA.indexOf(e),g=b.apps.indexOf(OA(b.apps,e));return`<section class="card"><div class="row">${ZC(t)}${e.company} ${FA(e.city)}</div><h2>${e.position}</h2><p class="pre">${G(e.jdText)}</p>${H(g>=0?"focus:"+g:"take:"+t,g>=0?"进入工作区":"准备申请","outline")}</section>`}).join("")||"没有匹配的岗位。"}</div>`}function PC(){let{examples:A,items:e}=Ka(),t=`<div class="scopeSwitch">${[["own","我的申请"],["sample","示例申请"]].map(([n,E])=>`<button type="button" data-act="scope:${n}" aria-pressed="${n==="sample"===A}">${E}</button>`).join("")}</div>`,g=[["待投递"],["已投递","测评","笔试"],["面试"],["Offer","已结束"]],a=["muted","blue","orange","green"],B=e.filter(n=>n.task.submitted).length,i=e.filter(n=>n.history.some(E=>E.to==="面试")).length,o=e.filter(n=>n.history.some(E=>E.to==="Offer")).length,s=[["目标岗位",e.length],["已提交",B],["进入过面试",i],["收到 Offer",o]],C=dA?e.filter(n=>n.status===dA):e,Q=n=>{let E=b.apps.indexOf(n),I=L(n),l=fB(n),h=n.history.at(-1)?.note,c=[n.status,n.status==="面试"?n.round:n.endReason].filter(Boolean).join(" · ");return`<section class="card jobCard">
+ <div class="editBlock">${gA("新版本名称","name",A.company+" · "+A.position+"版",65)}${hA("另存并用于这个岗位")}</div></form>`;return rB(A,H("bind","切换简历","outline"))+IB(A,a.map((o,s)=>({...o,n:s})),i)}function CB(A){U(".reader").classList.toggle("paperOnly",A==="paper"),document.querySelectorAll(".paperViews button").forEach(e=>e.classList.toggle("selected",e.dataset.act==="view:"+A))}function jC(){let A=dA?_i(aA,{position:dA},{today:qe(),apps:b.apps}).map(e=>e.row):aA;return ve("找岗位","虚构岗位用于体验。你也可以粘贴自己的岗位描述。")+`<form class="search" id="search"><input name="query" placeholder="搜索岗位名称或行业" value="${G(dA)}"><button class="primary">搜索</button>${dA?H("nav:jobs","全部岗位","outline"):""}</form><div class="tiles">${A.map(e=>{let t=aA.indexOf(e),g=b.apps.indexOf(OA(b.apps,e));return`<section class="card"><div class="row">${ZC(t)}${e.company} ${FA(e.city)}</div><h2>${e.position}</h2><p class="pre">${G(e.jdText)}</p>${H(g>=0?"focus:"+g:"take:"+t,g>=0?"进入工作区":"准备申请","outline")}</section>`}).join("")||"没有匹配的岗位。"}</div>`}function PC(){let{examples:A,items:e}=Ka(),t=`<div class="scopeSwitch">${[["own","我的申请"],["sample","示例申请"]].map(([n,E])=>`<button type="button" data-act="scope:${n}" aria-pressed="${n==="sample"===A}">${E}</button>`).join("")}</div>`,g=[["待投递"],["已投递","测评","笔试"],["面试"],["Offer","已结束"]],a=["muted","blue","orange","positive"],B=e.filter(n=>n.task.submitted).length,i=e.filter(n=>n.history.some(E=>E.to==="面试")).length,o=e.filter(n=>n.history.some(E=>E.to==="Offer")).length,s=[["目标岗位",e.length],["已提交",B],["进入过面试",i],["收到 Offer",o]],C=dA?e.filter(n=>n.status===dA):e,Q=n=>{let E=b.apps.indexOf(n),I=L(n),l=fB(n),h=n.history.at(-1)?.note,c=[n.status,n.status==="面试"?n.round:n.endReason].filter(Boolean).join(" · ");return`<section class="card jobCard">
     <div class="row">${lB(n.company)}<b>${G(n.company)}</b></div>
     ${H("focus:"+E,G(n.position),"titleButton")}
     <div>${FA(c,a[g.findIndex(u=>u.includes(n.status))])} ${n.city?FA(n.city,"muted"):""}</div>
@@ -3824,7 +3818,7 @@ body:has(.atlasLarge) #main {
     </section>`};return ve("投递看板","跟踪每次申请，面试准备沿用投递时的简历。",H("add","添加岗位","primary","Plus"))+t+`<div class="metrics">${s.map(([n,E])=>`<div class="card"><div><small>${n}</small><strong>${E}</strong></div></div>`).join("")}</div>
  <div class="between boardBar"><div class="filters">${H("tabBoard:main","看板",q==="main"?"selected":"","Columns3")}${H("tabBoard:list","列表",q==="list"?"selected":"","ClipboardList")}</div>
  <select id="boardFilter" aria-label="筛选申请状态"><option value="">全部状态</option>${de.map(n=>`<option ${dA===n?"selected":""}>${n}</option>`).join("")}</select></div>`+(q==="list"?`<div class="asList">${C.map(Q).join("")||"<p>没有符合条件的岗位。</p>"}</div>`:`<div class="board">${g.map((n,E)=>{let I=C.filter(l=>n.includes(l.status));return`<div class="col"><h3>${["待投递","已投递 / 测评","面试","结果"][E]}　${I.length}</h3>${I.map(Q).join("")||"<small>暂无岗位</small>"}</div>`}).join("")}</div>`)}function DB(A){return A.map(e=>`<article class="fact"><strong>${G(e.title)}</strong><small>${G(e.subtitle)}</small><p class="pre">${G(e.bullets.join(`
-`))}</p></article>`).join("")}function vC(A){let e=L(A);return ve("我的简历",A.position+" · "+(e.kind==="submitted"?"投递时的版本已锁定":"切换版本只影响当前岗位"),H("upload","导入简历","primary","Upload"))+`<div class="tiles">${b.resumes.map((t,g)=>`<section class="card"><div class="between"><h2>${G(t.versionName)}</h2>${t.versionId===e.versionId?FA("当前版本","green"):""}</div>${DB(t.facts)}${ZA(H("download:"+g,"导出文本","text")+H("edit:"+g,"另存为新版本","outline")+(e.kind!=="submitted"&&t.versionId!==e.versionId?H("attach:"+g,"绑定到当前岗位","outline"):""))}</section>`).join("")}</div>`}function gA(A,e,t="",g=140,a=0,B=!1){let i=`name="${e}" maxlength="${g}" ${B?"":"required"}`;return`<label>${G(A)}${a?`<textarea ${i} rows="${a}">${G(t)}</textarea>`:`<input ${i} value="${G(t)}">`}</label>`}var hA=A=>`<button class="primary" type="submit">${A}${x("ArrowRight",16)}</button>`;function qC(A){let e=L(_()).versionId,t=A&&!b.resumes.some(g=>g.versionId===XA(A).versionId)?'<option value="sample" selected>'+G(XA(A).versionName)+" · 岗位示例</option>":"";return`<label>使用简历<select name="version">${t}${b.resumes.map((g,a)=>`<option value="${a}" ${!t&&g.versionId===e?"selected":""}>${G(g.versionName)}</option>`).join("")}</select></label>`}function fa(A){let e=IA(A.facts).split(/\r?\n/).filter(g=>g.trim()).map((g,a)=>{let B=g.indexOf("｜"),i=B<0?"经历 "+(a+1):g.slice(0,B).trim(),o=g.slice(B+1).trim();if(!i||i.length>300||!o||o.length>1e3)throw Error("第 "+(a+1)+" 条内容缺失或过长，请核对。");return{id:"fact"+a,title:i,subtitle:"",bullets:[o]}});if(!e.length||e.length>30||!A.name.trim())throw Error("请填写版本名并保留 1 至 30 条经历。");return{versionName:A.name.trim(),versionId:crypto.randomUUID(),facts:e}}function Ja(){return`<label class="dropTarget">${x("Upload",19)}<span>选择或拖入简历</span><small>PDF、DOCX、TXT · 10 MB 以内</small><input type="file" aria-label="选择简历文件" id="file" accept=".pdf,.docx,.txt"></label><p id="readStatus" role="status"></p>`}function zC(){let A=b.resumes.filter(g=>![ae.versionId,oe.versionId].includes(g.versionId)),e=A.at(-1)??b.resumes.find(g=>g.versionId===L(_()).versionId),t=A.length?"我的简历 · "+(A.length+1):"我的简历";X("添加岗位",`<form id="add">
+`))}</p></article>`).join("")}function vC(A){let e=L(A);return ve("我的简历",A.position+" · "+(e.kind==="submitted"?"投递时的版本已锁定":"切换版本只影响当前岗位"),H("upload","导入简历","primary","Upload"))+`<div class="tiles">${b.resumes.map((t,g)=>`<section class="card"><div class="between"><h2>${G(t.versionName)}</h2>${t.versionId===e.versionId?FA("当前版本","positive"):""}</div>${DB(t.facts)}${ZA(H("download:"+g,"导出文本","text")+H("edit:"+g,"另存为新版本","outline")+(e.kind!=="submitted"&&t.versionId!==e.versionId?H("attach:"+g,"绑定到当前岗位","outline"):""))}</section>`).join("")}</div>`}function gA(A,e,t="",g=140,a=0,B=!1){let i=`name="${e}" maxlength="${g}" ${B?"":"required"}`;return`<label>${G(A)}${a?`<textarea ${i} rows="${a}">${G(t)}</textarea>`:`<input ${i} value="${G(t)}">`}</label>`}var hA=A=>`<button class="primary" type="submit">${A}${x("ArrowRight",16)}</button>`;function qC(A){let e=L(_()).versionId,t=A&&!b.resumes.some(g=>g.versionId===XA(A).versionId)?'<option value="sample" selected>'+G(XA(A).versionName)+" · 岗位示例</option>":"";return`<label>使用简历<select name="version">${t}${b.resumes.map((g,a)=>`<option value="${a}" ${!t&&g.versionId===e?"selected":""}>${G(g.versionName)}</option>`).join("")}</select></label>`}function fa(A){let e=IA(A.facts).split(/\r?\n/).filter(g=>g.trim()).map((g,a)=>{let B=g.indexOf("｜"),i=B<0?"经历 "+(a+1):g.slice(0,B).trim(),o=g.slice(B+1).trim();if(!i||i.length>300||!o||o.length>1e3)throw Error("第 "+(a+1)+" 条内容缺失或过长，请核对。");return{id:"fact"+a,title:i,subtitle:"",bullets:[o]}});if(!e.length||e.length>30||!A.name.trim())throw Error("请填写版本名并保留 1 至 30 条经历。");return{versionName:A.name.trim(),versionId:crypto.randomUUID(),facts:e}}function Ja(){return`<label class="dropTarget">${x("Upload",19)}<span>选择或拖入简历</span><small>PDF、DOCX、TXT · 10 MB 以内</small><input type="file" aria-label="选择简历文件" id="file" accept=".pdf,.docx,.txt"></label><p id="readStatus" role="status"></p>`}function zC(){let A=b.resumes.filter(g=>![ae.versionId,oe.versionId].includes(g.versionId)),e=A.at(-1)??b.resumes.find(g=>g.versionId===L(_()).versionId),t=A.length?"我的简历 · "+(A.length+1):"我的简历";X("添加岗位",`<form id="add">
  <div class="twoFields">${gA("公司名称","company","",80)}${gA("岗位名称","position","",80)}</div>
  <label>岗位要求<textarea name="jdText" rows="4" maxlength="8000" required placeholder="粘贴岗位描述，每行一条要求"></textarea></label>
  <details class="secondaryFields"><summary>城市和截止日期（选填）${x("ChevronDown",15)}</summary>
@@ -3868,7 +3862,7 @@ body:has(.atlasLarge) #main {
  <h3>对照行为标准自查</h3>${g.map(a=>`<details open><summary>${a.name} ${x("ChevronDown",16)}</summary>${[1,3,5].map(B=>`<p><b>第 ${B} 级</b>　${G(a.anchors[B])}</p>`).join("")}</details>`).join("")}
  ${A.history.map(a=>`<h3>${G(a.question)}</h3><p class="quote">${G(a.answer)}</p>`).join("")}
  ${e&&A.history.length<t.followUps.length?`<form id="follow" data-id="${A.key}">${gA("追问 · "+t.followUps[A.history.length],"answer","",4e3,3)}${hA("保存补充回答")}</form>`:""}
- ${ZA(H("remember:"+A.key,"存入答案库","outline","Bookmark")+H("train:"+t.id,"再练一次","outline","RefreshCw"))}`,!0)}function xt(A,e){let t=Ce(b.sessions,A).find(g=>g.entry.key===e);if(!t)throw Error("请选择当前岗位练习过的问题。");return t}function BQ(A){let e=Ce(b.sessions,A),t=QA(A);U("#analysis").innerHTML=di(e.length?e:Ut(t),zA,{e:G,preview:!e.length}),U("#findRecall")?.addEventListener("input",a=>{let B=a.target.value.trim().toLowerCase(),i=U(".recallIndex");for(let o of i.querySelectorAll("[data-terms]"))o.hidden=!o.dataset.terms.includes(B);i.querySelector("p").hidden=!!i.querySelector("[data-terms]:not([hidden])")});let g=b.sessions.filter(a=>a.job===A.id&&a.version===L(A).versionId);return ve("练习记录",A.company+" · "+A.position+"　/　"+L(A).versionName,`<div class="recordActions">${e.length?H("notes","导出复习笔记","outline","Download"):""}${H("nav:practice","继续练习","primary","Play")}</div>`)+ui(e,zA,{e:G,btn:H,icon:x,fixture:t})+(g.length?`<section class="card"><h2>全部作答</h2>${g.map(a=>`<button class="record" data-act="record:${a.key}"><div>${G(a.question)}<small>${G(a.name)} · ${new Date(a.ts).toLocaleString("zh-CN")} · ${a.history.length} 次追问</small></div>${x("ChevronRight")}</button>`).join("")}</section>`:"")}function ma(A=_()){let{answer:e,reference:t,result:g}=ai(A),a=g.corrections[0];X("回答复盘 · 虚构示例",`<div class="between">${FA("固定示例 · 已校验引文","green")}<b>示例评分 ${g.score} / 100</b></div>
+ ${ZA(H("remember:"+A.key,"存入答案库","outline","Bookmark")+H("train:"+t.id,"再练一次","outline","RefreshCw"))}`,!0)}function xt(A,e){let t=Ce(b.sessions,A).find(g=>g.entry.key===e);if(!t)throw Error("请选择当前岗位练习过的问题。");return t}function BQ(A){let e=Ce(b.sessions,A),t=QA(A);U("#analysis").innerHTML=di(e.length?e:Ut(t),zA,{e:G,preview:!e.length}),U("#findRecall")?.addEventListener("input",a=>{let B=a.target.value.trim().toLowerCase(),i=U(".recallIndex");for(let o of i.querySelectorAll("[data-terms]"))o.hidden=!o.dataset.terms.includes(B);i.querySelector("p").hidden=!!i.querySelector("[data-terms]:not([hidden])")});let g=b.sessions.filter(a=>a.job===A.id&&a.version===L(A).versionId);return ve("练习记录",A.company+" · "+A.position+"　/　"+L(A).versionName,`<div class="recordActions">${e.length?H("notes","导出复习笔记","outline","Download"):""}${H("nav:practice","继续练习","primary","Play")}</div>`)+ui(e,zA,{e:G,btn:H,icon:x,fixture:t})+(g.length?`<section class="card"><h2>全部作答</h2>${g.map(a=>`<button class="record" data-act="record:${a.key}"><div>${G(a.question)}<small>${G(a.name)} · ${new Date(a.ts).toLocaleString("zh-CN")} · ${a.history.length} 次追问</small></div>${x("ChevronRight")}</button>`).join("")}</section>`:"")}function ma(A=_()){let{answer:e,reference:t,result:g}=ai(A),a=g.corrections[0];X("回答复盘 · 虚构示例",`<div class="between">${FA("固定示例 · 已校验引文","positive")}<b>示例评分 ${g.score} / 100</b></div>
  <h2>${G(me.text)}</h2><div class="quote">${G(e.slice(0,e.indexOf(a.quote)))}<mark>${G(a.quote)}</mark></div>
  <h3>与简历不一致</h3><p>简历原文「${G(a.sourceQuote)}」，作答却说「${G(a.quote)}」${G(a.reason)}</p>
  <h3>可以补充</h3><p>${G(g.missing[0].reason)} 依据「${G(t.points[1].quote)}」。</p>
