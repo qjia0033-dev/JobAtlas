@@ -1,12 +1,12 @@
 # JobAtlas · 岗位题图
 
-**[打开工作区](https://qjia0033-dev.github.io/JobAtlas/)**　·　[试试记忆图谱](https://qjia0033-dev.github.io/JobAtlas/#memory)　·　[项目介绍](https://qjia0033-dev.github.io/JobAtlas/#case)　·　[两页作品 PDF](docs/JobAtlas-zh.pdf)　·　[演示文稿](docs/JobAtlas.pptx)
+**[产品官网](https://qjia0033-dev.github.io/JobAtlas/)**　·　**[直接进入工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace)**　·　[试试记忆图谱](https://qjia0033-dev.github.io/JobAtlas/#memory)　·　[项目介绍](https://qjia0033-dev.github.io/JobAtlas/#case)　·　[两页作品 PDF](docs/JobAtlas-zh.pdf)　·　[演示文稿](docs/JobAtlas.pptx)
 
 **江倩**　独立完成产品设计、UI/UX、开发与测试
 
 左侧的练习清单随岗位切换。点右上角「开始练习」进入第一道未完成的题。有草稿时，点「继续草稿」接着写。用示例体验无需登录或导入简历。
 
-[![AI 产品经理的岗位要求、面试题和简历原文](docs/images/network.png)](https://qjia0033-dev.github.io/JobAtlas/)
+[![AI 产品经理的岗位要求、面试题和简历原文](docs/images/network.png)](https://qjia0033-dev.github.io/JobAtlas/#workspace)
 
 ## 试一道 AI 产品经理面试题
 

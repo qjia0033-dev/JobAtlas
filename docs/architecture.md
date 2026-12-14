@@ -1,6 +1,6 @@
 # JobAtlas · 岗位题图与记忆图谱
 
-[打开工作区](https://qjia0033-dev.github.io/JobAtlas/) · [工程实测](../ENGINEERING.md) · [操作手册](runbook.md)
+[打开工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace) · [工程实测](../ENGINEERING.md) · [操作手册](runbook.md)
 
 每次申请绑定岗位和简历版本。首次记录投递时，[工作区](../src/workspace.js)保存简历副本，之后的练习仍用这份材料。副本缺失就停止读取并提示。
 

@@ -33,7 +33,6 @@ try {
   const page = await browser.newPage({ offline: true })
   const doc = await page.evaluateHandle((source) => new DOMParser().parseFromString(source, 'text/html'), html)
   const images = await doc.evaluate((document, paths) => {
-    document.querySelectorAll('a[data-repository]').forEach((link) => link.remove())
     const templates = document.querySelectorAll('template#payload')
     if (templates.length !== 1 || templates[0].innerHTML.trim()) throw Error('需要唯一且空白的 payload 模板')
     for (const path of paths) {
@@ -41,7 +40,12 @@ try {
       if (!links.length || [...links].some((link) => !link.hasAttribute('download')))
         throw Error('缺少下载链接或 download 属性 ' + path)
     }
-    return [...document.querySelectorAll('img[src^="docs/images/"]')].map((img) => img.getAttribute('src'))
+    return [
+      ...[...document.querySelectorAll('img[src^="docs/images/"]')].map((img) => img.getAttribute('src')),
+      ...[...document.querySelectorAll('picture source[srcset^="docs/images/"]')].map((el) =>
+        el.getAttribute('srcset'),
+      ),
+    ]
   }, downloads)
 
   const assets = await Promise.all(
@@ -54,7 +58,7 @@ try {
       return [path, 'data:' + type + ';base64,' + (await base64(path))]
     }),
   )
-  // Publish just the interviewer's demo and its referenced files. No source repository links.
+  // Both public hosts use the same homepage. The portable file is self-contained.
   const deployable = await doc.evaluate((document) => '<!doctype html>\n' + document.documentElement.outerHTML)
   const site = new URL('dist/site/', root)
   await mkdir(site, { recursive: true })
@@ -68,7 +72,11 @@ try {
   await writeFile(new URL('index.html', site), deployable)
   const output = await doc.evaluate(
     (document, { assets, payload }) => {
+      document.querySelectorAll('a[data-repository]').forEach((link) => link.remove())
       const data = new Map(assets)
+      for (const source of document.querySelectorAll('picture source[srcset^="docs/images/"]')) {
+        source.setAttribute('srcset', data.get(source.getAttribute('srcset')))
+      }
       for (const img of document.querySelectorAll('img[src^="docs/images/"]')) {
         img.setAttribute('src', data.get(img.getAttribute('src')))
       }

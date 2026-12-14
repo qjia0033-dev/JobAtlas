@@ -1,6 +1,6 @@
 # JobAtlas · 从原文核对到练习复盘
 
-[打开工作区](https://qjia0033-dev.github.io/JobAtlas/) · [系统架构](docs/architecture.md) · [操作手册](docs/runbook.md) · [两页作品 PDF](docs/JobAtlas-zh.pdf)
+[打开工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace) · [系统架构](docs/architecture.md) · [操作手册](docs/runbook.md) · [两页作品 PDF](docs/JobAtlas-zh.pdf)
 
 ## 两组数字分别说明什么
 

@@ -2,26 +2,146 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 const browser = await chromium.launch()
+const widths = [1440, 1024, 820, 390, 320]
+const size = (width) => ({ width, height: width > 900 ? 900 : 844 })
+const hash = (page) => new URL(page.url()).hash
+
+async function home(page, fresh = false) {
+  await page.locator('#viewer').waitFor({ state: 'hidden' })
+  await page.locator('#landing').waitFor()
+  assert.ok(['', '#home'].includes(hash(page)))
+  assert.ok(await page.locator('#demo').isHidden())
+  assert.ok(await page.locator('.shell').isHidden())
+  if (fresh) {
+    for (const attr of ['src', 'srcdoc']) {
+      assert.equal(await page.locator('#demo iframe').getAttribute(attr), null)
+    }
+  }
+}
+
+async function inWorkspace(page) {
+  await page.locator('#demo').waitFor()
+  await page.frameLocator('#demo iframe').locator('.network').waitFor()
+  await page.locator('#loading').waitFor({ state: 'hidden' })
+  assert.equal(hash(page), '#workspace')
+  assert.ok(await page.locator('#landing').isHidden())
+  assert.ok(await page.locator('.shell').isHidden())
+}
+
+async function project(page) {
+  await page.locator('.shell .start').waitFor()
+  assert.equal(hash(page), '#case')
+  assert.ok(await page.locator('#landing').isHidden())
+  assert.ok(await page.locator('#demo').isHidden())
+}
+
 let passed = 0
 try {
   for (const [source, portable] of [
     ['index.html', false],
     ['dist/JobAtlas-Portfolio.html', true],
   ]) {
-    const page = await browser.newPage({
-      viewport: { width: 1440, height: 900 },
-      offline: true,
-      reducedMotion: 'reduce',
-    })
+    const url = new URL('../' + source, import.meta.url).href
     const errors = []
-    page.setDefaultTimeout(5000)
-    page.on('pageerror', (e) => errors.push(e.message.slice(0, 100)))
-    page.on('request', (r) => {
-      if (/^https?:/.test(r.url())) errors.push('unexpected web request')
-    })
-    await page.goto(new URL('../' + source, import.meta.url).href)
-    const demo = page.frameLocator('iframe')
-    await demo.locator('.network').waitFor()
+    async function open(width, route = '') {
+      const page = await browser.newPage({ viewport: size(width), offline: true, reducedMotion: 'reduce' })
+      page.setDefaultTimeout(5000)
+      page.on('pageerror', (e) => errors.push(e.message.slice(0, 100)))
+      page.on('request', (r) => {
+        if (/^https?:/.test(r.url())) errors.push('unexpected web request')
+      })
+      await page.goto(url + route)
+      return page
+    }
+    const page = await open(1440)
+    await home(page, true)
+    if (!portable) {
+      const code = page.locator('#landing a[data-repository]')
+      assert.equal(await code.getAttribute('href'), 'https://github.com/qjia0033-dev/JobAtlas')
+      assert.equal(await code.getAttribute('target'), '_blank')
+      passed++
+    }
+    for (const [id, target] of [
+      ['enter', '#workspace'],
+      ['caseLink', '#case'],
+    ]) {
+      assert.equal(await page.locator('#' + id).getAttribute('href'), target)
+    }
+    for (const width of widths) {
+      await page.setViewportSize(size(width))
+      const shot = page.locator('#preview img:visible')
+      // After resize decode() alone can still resolve for the previous source.
+      await page.waitForFunction(() => {
+        const img = document.querySelector('#preview img')
+        const source = document.querySelector('#preview source')
+        const expected = matchMedia(source.media).matches ? new URL(source.srcset, document.baseURI).href : img.src
+        return img.currentSrc === expected && img.complete && img.naturalWidth > 0
+      })
+      await shot.evaluate((img) => img.decode())
+      const picture = await shot.evaluate((img) => [img.naturalWidth, img.naturalHeight])
+      const mobile = width <= 660
+      assert.equal(picture[0] < picture[1], mobile)
+      assert.ok(picture[0] >= width && picture[1] > 0)
+      assert.ok(await page.locator('#enter').evaluate((el) => el.getBoundingClientRect().height >= 44))
+      for (const item of [page.locator('#enter'), shot]) {
+        const box = await item.boundingBox()
+        assert.ok(
+          box && box.y >= 0 && box.y < size(width).height && box.x >= 0 && box.x + box.width <= width,
+          item.toString() + ' outside viewport ' + width,
+        )
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      if (portable) await page.screenshot({ path: 'dist/landing-' + width + '.png', fullPage: true })
+      passed++
+    }
+    // A visitor can view the product and its case study without loading the workspace.
+    await page.locator('#caseLink').click()
+    await project(page)
+    await page.locator('#homeLink').click()
+    await home(page, true)
+    passed++
+    await page.setViewportSize(size(390))
+    const dialog = page.locator('#viewer')
+    await page.locator('#preview img:visible').click()
+    await dialog.waitFor()
+    assert.equal(hash(page), '#screenshot')
+    await page.locator('#viewer img').evaluate((el) => el.decode())
+    assert.equal(await page.locator('#viewer img').evaluate((el) => el.naturalWidth), 780)
+    assert.ok(await page.locator('#demo').isHidden())
+    await page.goBack()
+    await dialog.waitFor({ state: 'hidden' })
+    await home(page, true)
+    await page.goForward()
+    await dialog.waitFor()
+    await page.keyboard.press('Escape')
+    await page.waitForURL((url) => url.hash !== '#screenshot')
+    await home(page, true)
+    passed++
+    await page.locator('#preview').focus()
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'preview')
+    await page.keyboard.press('Enter')
+    await dialog.waitFor()
+    await page.locator('#viewer img').focus()
+    await page.keyboard.press('Space')
+    assert.equal(await page.locator('#viewer img').getAttribute('aria-pressed'), 'true')
+    await page.locator('#viewer [data-close]').click()
+    await page.waitForURL((url) => url.hash !== '#screenshot')
+    await home(page, true)
+    passed++
+    await page.locator('#enter').click()
+    await inWorkspace(page)
+    await page.goBack()
+    await home(page)
+    passed++
+    await page.setViewportSize(size(1440))
+    await page.locator('#enter').click()
+    await inWorkspace(page)
+    await page.goBack()
+    await home(page)
+    await page.goForward()
+    await inWorkspace(page)
+    passed++
+    const demo = page.frameLocator('#demo iframe')
     assert.match(await demo.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
     assert.equal(await demo.locator('#rolePicker option').count(), 9)
     assert.ok(await demo.locator('#rolePicker').isVisible())
@@ -29,26 +149,25 @@ try {
     passed++
     assert.equal(await demo.locator('.network [data-kind=roleQuestion]').count(), 4)
     await demo.locator('[data-act="project"]').click()
-    await page.locator('#demo').waitFor({ state: 'hidden' })
+    await project(page)
     passed++
-    const tab = page.getByRole('tab', { selected: true })
-    for (const width of [1440, 1024, 820, 390, 320]) {
-      await page.setViewportSize({ width, height: width > 900 ? 900 : 844 })
+    const tab = page.locator('.shell').getByRole('tab', { selected: true })
+    const currentPanel = page.locator('.shell figure[role=tabpanel]:visible')
+    for (const width of widths) {
+      await page.setViewportSize(size(width))
       await page.mouse.click(1, 1)
       if (portable) await page.screenshot({ path: 'dist/showcase-' + width + '.png', fullPage: true })
       for (const name of ['graph', 'source', 'copy', 'recall', 'check']) {
         assert.equal(await tab.getAttribute('id'), name)
-        await page.locator('figure:not([hidden]) img').evaluate((img) => img.decode())
-        assert.ok(
-          await page.locator('figure:not([hidden]) img').evaluate((el) => el.naturalWidth > 0 && el.width > 0),
-        )
+        await currentPanel.locator('img').evaluate((img) => img.decode())
+        assert.ok(await currentPanel.locator('img').evaluate((el) => el.naturalWidth > 0 && el.width > 0))
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth))
         await tab.press('ArrowRight')
       }
       assert.equal(await tab.getAttribute('id'), 'graph')
       passed++
     }
-    await page.locator('figure:not([hidden]) button').click()
+    await currentPanel.locator('button').click()
     await page.locator('#viewer img').click()
     assert.ok(await page.locator('.zoomed').isVisible())
     await page.keyboard.press('Escape')
@@ -59,7 +178,7 @@ try {
       for (const filename of ['JobAtlas.pdf', 'JobAtlas.pptx']) {
         const [download] = await Promise.all([
           page.waitForEvent('download'),
-          page.locator('a[download="' + filename + '"]').click(),
+          page.locator('.shell a[download="' + filename + '"]').click(),
         ])
         assert.equal(download.suggestedFilename(), filename)
         const [copy, original] = await Promise.all([readFile(await download.path()), readFile('docs/' + filename)])
@@ -68,9 +187,9 @@ try {
       }
     }
     await page.setViewportSize({ width: 1366, height: 820 })
-    const workspace = page.frameLocator('iframe')
-    await page.locator('.start').click()
-    await workspace.locator('.network').waitFor()
+    const workspace = page.frameLocator('#demo iframe')
+    await page.locator('.shell .start').click()
+    await inWorkspace(page)
     await workspace.locator('#mapSearch input').fill('历史工单')
     await workspace.locator('#mapSearch button').click()
     await workspace.locator('#mapHits [data-act="map:f1"]').click()
@@ -83,27 +202,54 @@ try {
     assert.match(await workspace.locator('.evaluation').innerText(), /32 条岗位要求/)
     await workspace.locator('[data-act="close"]').click()
     await demo.locator('[data-act="project"]').click()
-    await page.locator('#demo').waitFor({ state: 'hidden' })
-    await page.locator('.start').click()
+    await project(page)
+    await page.locator('.shell .start').click()
+    await page.locator('#demo').waitFor()
+    assert.equal(hash(page), '#workspace')
     assert.ok(await workspace.locator('#note-2[open]').isVisible())
     await page.setViewportSize({ width: 390, height: 844 })
     await workspace.locator('[data-act="view:paper"]').click()
     assert.ok(await workspace.locator('.document').isVisible())
     await demo.locator('[data-act="project"]').click()
-    await page.locator('#demo').waitFor({ state: 'hidden' })
-    assert.deepEqual(errors, [])
+    await project(page)
     await page.close()
-    const mem = await browser.newPage({ offline: true, viewport: { width: 390, height: 844 } })
-    mem.setDefaultTimeout(5000)
-    await mem.goto(new URL('../' + source + '#memory', import.meta.url).href)
-    const preview = mem.frameLocator('iframe')
+    const direct = await open(390, '#workspace')
+    await inWorkspace(direct)
+    const app = direct.frameLocator('#demo iframe')
+    const sample = '我把工单按咨询频次分组，先找影响最大的环节。'
+    await app.locator('#practiceNext').click()
+    await app.locator('#rolePractice [name=answer]').fill(sample)
+    await app.locator('dialog[open] [data-act=close]').click()
+    await app.locator('[data-act=homepage]').click()
+    await home(direct)
+    await direct.reload()
+    await home(direct, true)
+    await direct.locator('#enter').focus()
+    await direct.keyboard.press('Enter')
+    await inWorkspace(direct)
+    assert.equal((await app.locator('#practiceNext').innerText()).trim(), '继续草稿')
+    await app.locator('#practiceNext').click()
+    assert.equal(await app.locator('#rolePractice [name=answer]').inputValue(), sample)
+    passed++
+    await direct.close()
+    passed++
+    const mem = await open(390, '#memory')
+    const preview = mem.frameLocator('#demo iframe')
     await preview.locator('.memoryMap').waitFor()
+    assert.equal(hash(mem), '#memory')
     assert.match(await preview.locator('.memCues').innerText(), /200 条工单/)
-    await mem.goto(new URL('../' + source + '#case', import.meta.url).href)
-    assert.ok(await mem.locator('#demo').isHidden())
-    await mem.goto(new URL('../' + source, import.meta.url).href)
-    await preview.locator('#rolePicker').waitFor()
+    await mem.goto(url + '#case')
+    await project(mem)
+    await mem.goto(url)
+    await home(mem)
+    await mem.locator('#enter').click()
+    await inWorkspace(mem)
+    await mem.goto(url + '#memory')
+    await preview.locator('.memoryMap').waitFor()
+    assert.equal(await preview.locator('[data-act=homepage]').isVisible(), true)
+    passed++
     await mem.close()
+    assert.deepEqual(errors, [])
     passed++
   }
   console.log('通过 ' + passed + '，失败 0')

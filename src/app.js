@@ -170,7 +170,7 @@ const resources = () =>
 function topbar() {
   const embedded = window.parent !== window
   $('#top').innerHTML =
-    `<div class="brandArea"><button type="button" class="word" data-act="nav:practice" aria-label="JobAtlas 面试准备">${logo}JobAtlas</button><button type="button" class="openPanel" data-act="panel" aria-label="展开申请与检索">${icon('PanelLeft')}</button></div>
+    `<div class="brandArea"><button type="button" class="word" data-act="${embedded ? 'homepage' : 'nav:practice'}" aria-label="${embedded ? '返回 JobAtlas 首页' : 'JobAtlas 面试准备'}">${logo}JobAtlas</button><button type="button" class="openPanel" data-act="panel" aria-label="展开申请与检索">${icon('PanelLeft')}</button></div>
  <nav class="steps" id="workflow" aria-label="求职工作区">${steps.map(([key, name]) => `<button type="button" data-act="nav:${key}" ${key === screen ? 'aria-current="page"' : ''}>${name}</button>`).join('')}</nav>
  <div class="utilities">
  <nav class="pocket" aria-label="资料库">${resources()}</nav>
@@ -1043,6 +1043,9 @@ function act(action) {
     i = Number(id),
     j = current()
   switch (t) {
+    case 'homepage':
+      window.parent.postMessage('jobatlas:view-home', '*')
+      return
     case 'project':
       window.parent.postMessage('jobatlas:view-project', '*')
       return
@@ -1782,14 +1785,22 @@ try {
   }
   render()
   if (mapView) mapView.select('role', true)
-  routeWindow.addEventListener('hashchange', () => {
-    const hash = routeWindow.location.hash
+  function openSection(hash) {
     if (hash === '#memory') go('records')
-    else if (hash === '#preparation' || !hash) {
+    else if (hash === '#preparation' || hash === '#workspace' || !hash) {
       go('practice', 'graph')
       mapView.select('role', true)
     }
-  })
+  }
+  if (embedded) {
+    window.addEventListener('message', (event) => {
+      if (event.source !== window.parent) return
+      if (event.data === 'jobatlas:memory') openSection('#memory')
+      else if (event.data === 'jobatlas:workspace') openSection('#workspace')
+    })
+  } else {
+    window.addEventListener('hashchange', () => openSection(location.hash))
+  }
   window.addEventListener('storage', (ev) => {
     if (ev.key === key || ev.key === null) checkWorkspace()
   })

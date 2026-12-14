@@ -1,10 +1,10 @@
 # JobAtlas · 操作与排障
 
-[打开工作区](https://qjia0033-dev.github.io/JobAtlas/) · [记忆图谱](https://qjia0033-dev.github.io/JobAtlas/#memory) · [工程实测](../ENGINEERING.md) · [系统架构](architecture.md)
+[打开工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace) · [记忆图谱](https://qjia0033-dev.github.io/JobAtlas/#memory) · [工程实测](../ENGINEERING.md) · [系统架构](architecture.md)
 
 ## 从练习清单开始
 
-1. 首次打开是澄屿科技的 AI 产品经理示例。左侧是这个岗位的练习清单。点右上角「开始练习」进入第一道未完成的题，也可以从清单直接选题。
+1. 在[官网](https://qjia0033-dev.github.io/JobAtlas/)点「进入工作区」，首次进入会看到澄屿科技的 AI 产品经理示例。左侧是这个岗位的练习清单。点右上角「开始练习」进入第一道未完成的题，也可以从清单直接选题。
 2. 选第 3 题「命中率与解决率」，沿连线核对「周宁 · AI 产品版」简历。200 条历史工单中，前五条结果含正确依据的工单从 142 条增至 168 条。离线命中率从 71% 升至 84%，线上解决率还没有测。
 3. 点「回答这道题」，写下主回答，展开追问说明如何设计试点。两处输入都自动保存到本机。关闭后点「继续草稿」可恢复最近的草稿。
 4. 点「完成练习」才会更新进度并把作答放进记忆图谱。点「继续练习」接着练，全部完成后点「复习已练题」。
@@ -48,6 +48,8 @@ npm run test:atlas
 npm run test:graph
 npm run test:recall
 ```
+
+首页默认显示产品实图。点图可查看完整截图，点「进入工作区」打开当前岗位，点工作区左上角的 JobAtlas 可回到首页。改动工作区界面后，运行 `npm run images:home`，用隔离浏览器里的虚构示例重新拍摄桌面和手机图。
 
 `npm run demo` 生成独立工作区。`npm run showcase` 生成离线作品页 `dist/JobAtlas-Portfolio.html` 和静态站点目录 `dist/site/`。`npm run test:site` 复测作品页和附件。
 
