@@ -20,11 +20,11 @@ const short = (s, n) =>
         .join('') + '…'
     : s
 
-export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
-  let selected = graph.defaultId,
+export function graphView({ graph, overviewPanel, btn, e, pop, icon, formField, submit }) {
+  let selected = graph.role,
     page = 0,
     trail = [],
-    overview = false,
+    overview = true,
     overviewEdges = []
   const label = (node) => (node.drill ? node.drill.label : node.type === 'probe' ? node.probe.anchor : node.title)
   const byId = (id) => graph.nodes.get(id)
@@ -33,8 +33,8 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
   function markup() {
     return `<div id="graphRoot">
   <div class="mapToolbar">
-   <form id="mapSearch" role="search">${icon('Search', 17)}<input name="query" placeholder="检索原文、题目和回答" aria-label="检索准备图谱" required maxlength="200"><button type="submit">检索</button></form>
-   ${btn('mapBack', '返回', 'text')}${btn('map:role', '岗位全貌', 'outline')}${btn('clarify', '核对资料' + (graph.gaps.length > graph.confirmed.length ? ' · ' + (graph.gaps.length - graph.confirmed.length) : ''), 'outline')}
+   <form id="mapSearch" role="search">${icon('Search', 17)}<input name="query" placeholder="搜索题目、经历或回答" aria-label="检索准备图谱" required maxlength="200"><button type="submit">检索</button></form>
+   ${btn('mapBack', '上一步', 'text', 'ChevronLeft')}${btn('map:role', '全图', 'text', 'ScanLine')}${btn('clarify', '核对资料' + (graph.gaps.length > graph.confirmed.length ? ' · ' + (graph.gaps.length - graph.confirmed.length) : ''), 'text', 'CheckCircle2')}
   </div>
   <div id="mapHits" hidden></div>
   <div id="graphCanvas" role="group" aria-label="可交互的准备图谱"></div>
@@ -127,7 +127,13 @@ export function graphView({ graph, btn, e, pop, icon, formField, submit }) {
     dispose = mountAtlas(canvas.firstElementChild)
     $('[data-act="mapBack"]').disabled = trail.length === 0
     const box = $('#graphInspector')
-    box.innerHTML = `<div class="inspectorHead" data-kind="${focus.type}"><small>${kinds[focus.type]}</small><h2>${e(focus.title)}</h2></div>
+    box.dataset.focus = focus.type
+    if (overview && focus.type === 'job') {
+      box.innerHTML = overviewPanel()
+      if (box.parentElement.id === 'analysis') $('#assistantConversation').scrollTop = 0
+      return
+    }
+    box.innerHTML = `<button type="button" class="returnMap text" data-act="returnMap">${icon('ChevronLeft', 14)}练习清单</button><div class="inspectorHead" data-kind="${focus.type}"><small>${kinds[focus.type]}</small><h2>${e(focus.title)}</h2></div>
   ${focus.body ? `<p class="pre">${focus.drill ? '<small>追问　</small>' : ''}${e(focus.body)}</p>` : ''}
   ${focus.need ? `<p class="quote">${e(focus.need.note)}</p>` : ''}
   ${focus.answer ? `<p class="quote"><small>我的作答</small>${e(focus.answer)}</p>` : ''}

@@ -45,6 +45,7 @@ export function addJob(state, item, version) {
   if (findTask(state.apps, { ...item, kind: 'pos' })) throw Error('该岗位已在看板中。')
   const app = taskFromJD(item, { now: Date.now() })
   app.industry = item.industry || ''
+  app.example = catalog.includes(item)
   attach(app, version)
   state.apps.push(app)
   state.current = app.id
@@ -65,7 +66,13 @@ export function addExample(s, role) {
   if (!s.resumes.some((v) => v.versionId === version.versionId)) s.resumes.push(structuredClone(version))
   return addJob(s, role, version)
 }
+export function isExample(job) {
+  if (typeof job.example === 'boolean') return job.example
+  // Existing workspaces predate the origin field. Recognize only an exact built-in posting.
+  return catalog.some((j) => j.position === job.position && j.company === job.company && j.jdText === jdText(job))
+}
 export function getFixture(job) {
+  if (!isExample(job)) return
   const fixture = catalog.find(
     (j) => j.position === job.position && j.company === job.company && j.jdText === jdText(job),
   )

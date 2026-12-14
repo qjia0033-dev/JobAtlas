@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="江倩独立设计与开发的岗位题图。用AI 产品经理案例试练，或贴入自己的职位描述，让每条要求对应一道题。"
+      content="江倩独立设计与开发的岗位题图。用 AI 产品经理案例试练，或贴入自己的职位描述，让每条要求对应一道题。"
     />
     <title>江倩 · JobAtlas 岗位题图</title>
     <style>
@@ -229,8 +229,7 @@
       body:has(dialog[open]) {
         overflow: hidden;
       }
-      #viewer[open],
-      #demo[open] {
+      #viewer[open] {
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
         width: 100%;
@@ -440,28 +439,34 @@
         font-size: 16px;
         color: #474743;
       }
-      #demo .bar {
-        padding: 6px 3%;
-        background: #f7f7f5;
+      #demo:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #fff;
+        height: 100dvh;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 9px;
+        color: #60707d;
         font-size: 14px;
+        background: #fff;
+        pointer-events: none;
       }
-      #demo strong span {
-        font-weight: 400;
-        color: #50504d;
-        margin-left: 9px;
+      #loading b {
+        font-size: 23px;
+        letter-spacing: -0.04em;
+        color: #12695e;
       }
-      #demo .try {
-        font-size: 14px;
-        color: #53534f;
-      }
-      #demo .bar button {
-        border-bottom: 1px solid currentColor;
-        padding: 2px 0;
+      body:has(#demo:not([hidden])) {
+        overflow: hidden;
       }
       @media (max-width: 800px) {
-        #demo .try {
-          display: none;
-        }
         .engineering {
           display: block;
           padding: 14px 0 25px;
@@ -484,7 +489,7 @@
     </style>
   </head>
   <body>
-    <div class="shell">
+    <div class="shell" hidden>
       <header>
         <div class="identity"><strong>江倩</strong><span>FDE 作品集</span></div>
         <nav aria-label="项目资料">
@@ -500,7 +505,7 @@
           <h1 id="name">JobAtlas</h1>
           <h2>岗位题图</h2>
           <p class="summary">一条岗位要求，一道面试题。练完后用记忆点回想你的回答。</p>
-          <button class="start" aria-haspopup="dialog">返回工作区</button>
+          <button class="start" aria-controls="demo">返回工作区</button>
           <div class="meta">
             <p><span>独立完成</span>产品设计、交互、开发与测试</p>
             <p><span>技术实现</span>JavaScript、BM25、D3</p>
@@ -525,22 +530,28 @@
           <figure role="tabpanel" id="graph-panel" aria-labelledby="graph">
             <button class="picture" aria-label="放大准备图谱">
               <img
+                loading="lazy"
                 alt="AI 产品经理的岗位要求、练习和简历经历，虚线表示待核对"
                 src="docs/images/network.png"
               />
             </button>
-            <figcaption>我按岗位拆解要求，把每道题和简历原文连起来。图里可以拖动、缩放，点连线就能核对依据。</figcaption>
+            <figcaption>
+              我按岗位拆解要求，把每道题和简历原文连起来。图里可以拖动、缩放，点连线就能核对依据。
+            </figcaption>
           </figure>
           <figure role="tabpanel" id="source-panel" aria-labelledby="source" hidden>
             <button class="picture" aria-label="放大原文核对截图">
-              <img alt="检索命中率来自 200 条历史工单的离线评估" src="docs/images/evidence.png" />
+              <img loading="lazy" alt="检索命中率来自 200 条历史工单的离线评估" src="docs/images/evidence.png" />
             </button>
-            <figcaption>检索命中率从 71% 提高到 84%，能直接写成客服解决率提高吗？我让每条修改建议都能回到原句。</figcaption>
+            <figcaption>
+              检索命中率从 71% 提高到 84%，能直接写成客服解决率提高吗？我让每条修改建议都能回到原句。
+            </figcaption>
           </figure>
 
           <figure role="tabpanel" id="copy-panel" aria-labelledby="copy" hidden>
             <button class="picture fit" aria-label="放大投递版本截图">
               <img
+                loading="lazy"
                 alt="澄屿科技对应为 AI 产品经理单独修改的简历"
                 src="docs/images/submissions.png"
               />
@@ -549,7 +560,7 @@
           </figure>
           <figure role="tabpanel" id="recall-panel" aria-labelledby="recall" hidden>
             <button class="picture" aria-label="放大记忆图谱">
-              <img alt="练过的题关联个人记忆点，展开后核对上次回答" src="docs/images/recall.png" />
+              <img loading="lazy" alt="练过的题关联个人记忆点，展开后核对上次回答" src="docs/images/recall.png" />
             </button>
             <figcaption>
               点「线上解决率」，能找到两道相关题。题目颜色表示上次自评，点开后可以对照自己的作答。
@@ -557,7 +568,11 @@
           </figure>
           <figure role="tabpanel" id="check-panel" aria-labelledby="check" hidden>
             <button class="picture fit" aria-label="放大检索评估截图">
-              <img alt="BM25 检索结果把搜索页原型误当成前端开发的候选经历" src="docs/images/evaluation.png" />
+              <img
+                loading="lazy"
+                alt="BM25 检索结果把搜索页原型误当成前端开发的候选经历"
+                src="docs/images/evaluation.png"
+              />
             </button>
             <figcaption>我用 32 条要求实测 BM25。8 条没有依据，仍有 4 条返回候选，因此保留人工核对。</figcaption>
           </figure>
@@ -599,14 +614,10 @@
       <div class="bar"><span>点图缩放</span><button type="button" data-close>关闭 ×</button></div>
       <div class="sheet"><img alt="" /></div>
     </dialog>
-    <dialog id="demo" aria-label="试用工作区">
-      <div class="bar">
-        <strong>江倩 <span>独立设计与开发</span></strong
-        ><span class="try">选择示例岗位，或粘贴自己的岗位描述</span>
-        <button type="button" data-close>项目介绍与实现</button>
-      </div>
+    <section id="demo" aria-label="求职工作区" hidden>
       <iframe title="JobAtlas 求职工作区"></iframe>
-    </dialog>
+      <div id="loading" role="status"><b>JobAtlas</b>正在打开工作区…</div>
+    </section>
     <template id="payload"></template>
     <script>
       const tabs = [...document.querySelectorAll('[role=tab]')]
@@ -659,8 +670,15 @@
       document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog').close()))
       const demo = document.querySelector('#demo')
       const frame = demo.querySelector('iframe')
-      document.querySelector('.start').onclick = () => {
-        demo.showModal()
+      const shell = document.querySelector('.shell')
+      const launch = document.querySelector('.start')
+      frame.addEventListener('load', () => {
+        if (frame.hasAttribute('src') || frame.hasAttribute('srcdoc'))
+          document.querySelector('#loading').hidden = true
+      })
+      function showApp() {
+        shell.hidden = true
+        demo.hidden = false
         if (frame.hasAttribute('src') || frame.hasAttribute('srcdoc')) return
         const memory = location.hash === '#memory'
         const encoded = document.querySelector('#payload').content.textContent.trim()
@@ -668,16 +686,32 @@
           frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)))
         else frame.src = 'demo/JobAtlas.html' + (memory ? '#memory' : '#preparation')
       }
-      if (location.hash !== '#case') document.querySelector('.start').click()
-      else document.querySelector('.start').textContent = '打开工作区'
-      window.addEventListener('hashchange', () => {
-        if (location.hash === '#case') demo.close()
-        else if (location.hash === '#memory' || !location.hash) {
-          if (frame.hasAttribute('src'))
-            frame.src = 'demo/JobAtlas.html' + (location.hash === '#memory' ? '#memory' : '#preparation')
-          if (!demo.open) document.querySelector('.start').click()
+      function route() {
+        if (location.hash === '#case') {
+          demo.hidden = true
+          shell.hidden = false
+          launch.textContent =
+            frame.hasAttribute('src') || frame.hasAttribute('srcdoc') ? '返回工作区' : '打开工作区'
+          window.scrollTo(0, 0)
+          return
         }
+        showApp()
+      }
+      launch.onclick = () => {
+        history.replaceState(null, '', location.pathname + location.search)
+        showApp()
+      }
+      window.addEventListener('message', (event) => {
+        if (event.source === frame.contentWindow && event.data === 'jobatlas:view-project') location.hash = 'case'
       })
+      window.addEventListener('hashchange', () => {
+        if (location.hash !== '#case' && frame.hasAttribute('src')) {
+          const next = 'demo/JobAtlas.html' + (location.hash === '#memory' ? '#memory' : '#preparation')
+          if (frame.getAttribute('src') !== next) frame.src = next
+        }
+        route()
+      })
+      route()
     </script>
   </body>
 </html>

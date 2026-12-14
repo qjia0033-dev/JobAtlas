@@ -1,0 +1,1401 @@
+/* Workspace surfaces and brand */
+:root {
+  --side: #f7f9fa;
+  --bar: #fff;
+  --soft: #eff3f5;
+  --line: #e2e7eb;
+  --text: #172531;
+  --sub: #354653;
+  --muted: #60707d;
+  --control: #c5cfd6;
+  --brand: #12695e;
+  --onBrand: #fff;
+  --tint: #e5f3ef;
+  --header: 66px;
+  --rail: clamp(304px, 23.5vw, 352px);
+  --green: #11614f;
+  --orange: #9c501e;
+}
+:root[data-theme='dark'] {
+  --page: #141c23;
+  --bar: #151e26;
+  --side: #111921;
+  --soft: #24323d;
+  --line: #303f4b;
+  --text: #ecf1f4;
+  --sub: #d4dde4;
+  --muted: #a3b3c2;
+  --control: #506270;
+  --brand: #81d6bf;
+  --onBrand: #102a25;
+  --tint: #1a3c37;
+  --green: #89d9c0;
+}
+@media screen {
+  #top {
+    padding: 0 26px 0 0;
+    gap: 0;
+    align-items: center;
+  }
+  .brandArea {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    width: var(--rail);
+    padding: 0 24px;
+  }
+  .word {
+    gap: 9px;
+    font-size: 23px;
+    letter-spacing: -1.1px;
+    color: var(--text);
+  }
+  .word svg {
+    color: var(--brand);
+  }
+  .word:hover {
+    color: var(--brand);
+  }
+  #top .utilities {
+    gap: 3px;
+    margin-left: auto;
+    flex: none;
+  }
+  .utilities:before,
+  .pocket {
+    display: none;
+  }
+  .utilities > button {
+    color: var(--muted);
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .utilities .project {
+    margin-left: 10px;
+    color: var(--sub);
+    padding: 3px 2px 3px 13px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .project b {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: var(--tint);
+    color: var(--brand);
+    border-radius: 50%;
+    font: 600 12px Arial;
+  }
+  #top .steps {
+    min-width: 0;
+    flex: 1;
+    position: static;
+    padding: 0 8px 0 22px;
+    gap: clamp(18px, 2.35vw, 44px);
+    border: 0;
+    background: transparent;
+    margin: 0;
+  }
+  #top .steps button {
+    height: calc(var(--header) - 1px);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 0 2px;
+    flex: 0 0 auto;
+    letter-spacing: 0.015em;
+  }
+  #top .steps button:hover {
+    background: none;
+    color: var(--text);
+  }
+  #top .steps button[aria-current] {
+    color: var(--brand);
+    border-bottom: 2px solid;
+    font-weight: 650;
+  }
+  .top {
+    border-bottom: 1px solid var(--line);
+  }
+  .primary,
+  .outline {
+    border-radius: 8px;
+    min-height: 39px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .primary {
+    box-shadow: 0 1px 2px #122a2412;
+  }
+  .outline {
+    background: var(--page);
+    border-color: var(--line);
+    color: var(--sub);
+  }
+  .outline:hover {
+    border-color: var(--control);
+    background: var(--soft);
+  }
+  .text {
+    color: var(--brand);
+  }
+  input:not([type='checkbox'], [type='radio']),
+  textarea,
+  select {
+    border-radius: 8px;
+  }
+  .heading h1 {
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+  }
+  .heading p {
+    font-size: 14px;
+  }
+  .ws-assistant {
+    background: var(--side);
+    padding: 0 19px 18px;
+  }
+  .ws-split-handle:after {
+    width: 3px;
+    height: 24px;
+    background: var(--muted);
+    opacity: 0.24;
+  }
+  .ws-split-handle:before {
+    border: 0;
+  }
+  .ws-split-handle {
+    border-left: 1px solid var(--line);
+  }
+  .ws-context {
+    padding: 21px 3px 11px;
+  }
+  #context h2 {
+    display: flex;
+    gap: 9px;
+    color: var(--sub);
+    align-items: center;
+    line-height: 24px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #context h2 span {
+    font:
+      500 12px/1.4 ui-monospace,
+      monospace;
+    color: var(--muted);
+  }
+  #context .quick {
+    gap: 4px;
+  }
+  #context .quick button {
+    border-radius: 6px;
+    color: var(--muted);
+    padding: 5px;
+  }
+  .scrollArea {
+    margin: 0 -13px;
+  }
+  #assistantConversation {
+    padding: 0 13px 20px;
+  }
+  .pinned {
+    display: grid;
+    gap: 4px;
+    border: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 1px;
+    max-height: 223px;
+    grid-auto-rows: min-content;
+  }
+  .pinned .application {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 11px;
+    min-height: 62px;
+    border-radius: 10px;
+    width: 100%;
+    padding: 9px 11px;
+    position: relative;
+    border: 1px solid transparent;
+  }
+  .pinned .application[aria-pressed='true'] {
+    background: var(--page);
+    border-color: var(--line);
+    box-shadow: 0 1px 3px #1c33350a;
+  }
+  .companyMark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--sub);
+    font-size: 16px;
+    font-weight: 650;
+    font-style: normal;
+    border-radius: 9px;
+  }
+  .companyMark.brand0 {
+    background: #deebff;
+    color: #2d5eac;
+  }
+  .companyMark.brand1 {
+    background: #ece6fb;
+    color: #7556b6;
+  }
+  .companyMark.brand2 {
+    background: #fbebdc;
+    color: #b25b24;
+  }
+  .pinned .application .companyInfo {
+    margin: 0;
+    font-size: 14px;
+    text-align: left;
+    color: var(--text);
+  }
+  .companyInfo small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pinned .application .jobState {
+    font-size: 12px;
+    margin: 0;
+    color: var(--muted);
+  }
+  .application[aria-pressed='true'] .jobState {
+    color: var(--brand);
+  }
+  #advice .roleTools {
+    margin: 6px 0 0;
+  }
+  .roleTools button.addRole {
+    width: 100%;
+    color: var(--muted);
+    min-height: 38px;
+    font-weight: 500;
+    border-radius: 8px;
+    justify-content: flex-start;
+    padding: 6px 19px;
+    gap: 19px;
+  }
+  .roleTools .addRole:hover {
+    color: var(--brand);
+    background: var(--tint);
+  }
+  .deskResources {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+  }
+  .deskResources button,
+  .pocket button {
+    gap: 6px;
+    padding: 4px;
+    color: var(--sub);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .deskResources button[aria-current],
+  .pocket button[aria-current] {
+    background: var(--tint);
+    color: var(--brand);
+  }
+  #assistantForm {
+    border-radius: 16px;
+    background: var(--page);
+    padding: 6px 7px 6px 10px;
+    border-color: var(--line);
+    gap: 3px;
+  }
+  #assistantForm textarea {
+    font-size: 14px;
+    height: 28px;
+    line-height: 24px;
+    padding: 2px;
+  }
+  #assistantForm button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+  }
+  .lookup {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  .lookup p {
+    font-size: 14px;
+  }
+  .reply {
+    line-height: 1.75;
+  }
+  .ws-products {
+    padding-left: clamp(0px, 1vw, 19px);
+    padding-right: 0;
+    background: var(--page);
+  }
+  #main {
+    padding: 0 clamp(21px, 3vw, 52px) 22px 0;
+  }
+  #main > .heading {
+    min-height: 100px;
+    padding-block: 24px;
+  }
+  .prepTitle {
+    align-items: center;
+    gap: 18px;
+  }
+  .prepIdentity {
+    min-width: 0;
+    flex: 1;
+  }
+  .roleHeading,
+  .roleSelect,
+  .metaLine,
+  .metaLine > *,
+  .prepActions,
+  .prepProgress,
+  .saveLine {
+    display: flex;
+    align-items: center;
+  }
+  .roleHeading {
+    gap: 12px;
+  }
+  .roleSelect {
+    cursor: pointer;
+    gap: 9px;
+    position: relative;
+    min-width: 0;
+    border-radius: 6px;
+    max-width: 100%;
+  }
+  .roleSelect:focus-within {
+    outline: 2px solid var(--brand);
+    outline-offset: 4px;
+  }
+  .roleSelect:hover {
+    color: var(--brand);
+  }
+  .roleSelect svg {
+    color: var(--muted);
+  }
+  .roleSelect h1 {
+    font-size: 28px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .roleSelect select#rolePicker {
+    cursor: pointer;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    position: absolute;
+    inset: 0;
+  }
+  .exampleTag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--soft);
+    line-height: 1.65;
+    padding: 0 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .metaLine {
+    column-gap: 17px;
+    row-gap: 3px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+  .metaLine > * {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+  }
+  .metaLine button:hover {
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--brand);
+  }
+  .prepActions {
+    gap: 25px;
+  }
+  .prepProgress {
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 6px 19px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .prepProgress b {
+    font-size: 13px;
+    color: var(--text);
+    text-align: right;
+  }
+  .prepProgress progress {
+    appearance: none;
+    grid-column: 1/-1;
+    width: 100%;
+    height: 5px;
+    border: none;
+    background: var(--soft);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  progress::-webkit-progress-bar {
+    background: var(--soft);
+  }
+  progress::-webkit-progress-value {
+    background: var(--brand);
+    border-radius: 5px;
+  }
+  progress::-moz-progress-bar {
+    background: var(--brand);
+  }
+  #practiceNext {
+    padding: 10px 18px;
+    min-height: 43px;
+    white-space: nowrap;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  #practiceNext svg {
+    fill: currentColor;
+    stroke-width: 1;
+  }
+  #main[data-view='practice'] > .tabs {
+    display: flex;
+    gap: 24px;
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 0;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--line);
+    align-items: stretch;
+  }
+  #main[data-view='practice'] > .tabs button {
+    gap: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--muted);
+    padding: 5px 2px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+    flex: none;
+  }
+  #main[data-view='practice'] > .tabs button.selected {
+    border-bottom: 2px solid var(--brand);
+    color: var(--brand);
+  }
+  #main[data-view='practice'] > .tabs button:hover {
+    color: var(--text);
+  }
+  #graphRoot {
+    position: relative;
+  }
+  #graphCanvas:not([hidden]) {
+    display: block;
+  }
+  .atlas {
+    border-color: var(--line);
+    border-radius: 12px;
+    --canvas: color-mix(in srgb, var(--page) 98%, #5790b0);
+    --wire: color-mix(in srgb, var(--ink) 40%, var(--canvas));
+    background-size: 20px 20px;
+  }
+  .atlas:not(.atlasLarge):not(.memoryMap) {
+    height: clamp(424px, calc(100dvh - 331px), 830px);
+  }
+  .atlas .pointLabel {
+    font-size: 14px;
+    max-width: 154px;
+  }
+  .atlas .pointLabel.strong,
+  .atlas .point.center .pointLabel {
+    font-size: 15px;
+  }
+  .atlas .atlasHead {
+    padding: 17px 20px 0;
+  }
+  .atlas .atlasFoot {
+    padding: 0 20px 13px;
+  }
+  .atlas .atlasTools {
+    border-radius: 8px;
+  }
+  .atlas .atlasTools button {
+    width: 34px;
+    height: 32px;
+  }
+  .atlas:not(.memoryMap) .atlasLegend {
+    gap: 7px 22px;
+  }
+  .atlas .atlasLegend span {
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .mapToolbar {
+    padding: 0 0 14px;
+    gap: 14px;
+  }
+  #mapSearch {
+    min-width: min(240px, 100%);
+    max-width: 396px;
+    background: var(--page);
+    border-radius: 8px;
+    height: 38px;
+    padding-left: 12px;
+  }
+  #mapSearch button {
+    color: var(--brand);
+    font-size: 13px;
+  }
+  .mapToolbar > .text {
+    font-size: 14px;
+    color: var(--muted);
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .mapToolbar > .text:hover {
+    color: var(--brand);
+  }
+  .mapToolbar > .text:first-of-type {
+    margin-left: auto;
+  }
+  .mapToolbar > .text:disabled {
+    opacity: 0.4;
+  }
+  #analysis:not(:empty) {
+    margin-top: 19px;
+    border-top: 1px solid var(--line);
+  }
+  #graphInspector {
+    padding: 20px 1px 0;
+  }
+  #graphInspector > .returnMap {
+    margin-bottom: 14px;
+  }
+  .practiceQueue .inspectorHead {
+    margin-bottom: 12px;
+  }
+  .practiceQueue .inspectorHead h2 {
+    margin: 0;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 450;
+    order: 1;
+    max-width: 60%;
+  }
+  .practiceQueue .inspectorHead small {
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--sub);
+  }
+  .practiceQueue .inspectorHead small:before {
+    display: none;
+  }
+  .queueItem {
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 23px minmax(0, 1fr) 17px;
+    gap: 12px;
+    padding: 11px 8px;
+    border: 0;
+    border-radius: 7px;
+  }
+  .queueItem:has(em) {
+    grid-template-columns: 23px minmax(0, 1fr) 29px;
+  }
+  .queueItem i {
+    font:
+      500 12px/1 ui-monospace,
+      monospace;
+    color: var(--muted);
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--page);
+  }
+  .queueItem i:has(svg) {
+    color: var(--brand);
+    background: var(--tint);
+    border-color: transparent;
+  }
+  .queueItem b,
+  .queueItem small {
+    display: block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .queueItem b {
+    font-size: 14px;
+    font-weight: 530;
+  }
+  .queueItem small {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .queueItem > svg {
+    color: var(--muted);
+  }
+  .queueItem em {
+    font-size: 12px;
+    font-style: normal;
+    color: var(--brand);
+  }
+  .queueItem:hover {
+    background: var(--soft);
+  }
+  .detailLink {
+    padding: 10px 9px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .detailLink:hover {
+    color: var(--brand);
+  }
+  #graphInspector:not(:has(.practiceQueue)) .inspectorHead h2 {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  #graphInspector p {
+    font-size: 14px;
+  }
+  #graphInspector .actions {
+    margin-top: 14px;
+  }
+  #graphInspector .relations .jumpNode {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #analysis .recallIndex {
+    border: none;
+    margin-top: 0;
+  }
+  .memory .memoryMap {
+    height: clamp(380px, calc(100dvh - 510px), 560px);
+  }
+  .memory .memoryMap.atlasLarge {
+    height: auto;
+  }
+  .memCues button {
+    background: var(--soft);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .memory > h3 {
+    font-size: 18px;
+    margin-top: 18px;
+  }
+  #recallAnswer summary {
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .saveLine {
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 18px;
+  }
+  .saveLine small {
+    font-size: 13px;
+  }
+  dialog:has(#rolePractice) {
+    border: 0;
+    width: min(640px, 94vw);
+    box-shadow: 0 12px 72px #081c3040;
+  }
+  #rolePractice > h2 {
+    font-size: 21px;
+    line-height: 1.55;
+    margin: 8px 0 20px;
+  }
+  #rolePractice > small {
+    font-size: 13px;
+  }
+  #rolePractice details {
+    border: 0;
+    background: var(--side);
+    border-radius: 9px;
+    padding: 0 14px;
+  }
+  #rolePractice summary {
+    font-size: 14px;
+    color: var(--sub);
+    padding: 11px 0;
+  }
+  #rolePractice details[open] {
+    padding-bottom: 14px;
+  }
+  #rolePractice label {
+    font-size: 14px;
+    gap: 10px;
+  }
+  #rolePractice textarea {
+    font-size: 16px;
+    line-height: 1.7;
+    background: var(--page);
+    padding: 12px 14px;
+  }
+  #rolePractice .quote {
+    padding: 5px 10px;
+  }
+  .pad #rolePractice .primary {
+    width: auto;
+    min-width: 114px;
+  }
+  dialog::backdrop {
+    background: #14263654;
+    backdrop-filter: blur(3px);
+  }
+  .pocket,
+  .openPanel {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+  .ws-layout:not(.assistant-closed, .ws-preview-collapsed) {
+    grid-template-columns: var(--ws-assistant-size, var(--rail)) 24px minmax(0, 1fr);
+  }
+  .ws-layout:has(.docked):not(.assistant-closed, .ws-preview-collapsed) {
+    grid-template-columns: var(--ws-assistant-size, clamp(330px, 30vw, 470px)) 24px minmax(0, 1fr);
+  }
+  .ws-assistant:has(.match) .pinned {
+    max-height: 138px;
+  }
+  .ws-assistant:has(.match) #advice .roleTools {
+    margin-top: 2px;
+  }
+  .ws-assistant:has(.match) #analysis {
+    margin-top: 8px;
+  }
+  .ws-assistant:has(.match) #analysis .match {
+    padding-top: 12px;
+  }
+  .ws-assistant:has(.match) .application {
+    min-height: 58px;
+  }
+  body:has(.assistant-closed) .openPanel {
+    display: flex;
+  }
+  body:has(.assistant-closed) .pocket {
+    display: flex;
+  }
+}
+@media (max-height: 815px) and (min-width: 901px) {
+  .ws-context {
+    padding-top: 13px;
+    padding-bottom: 6px;
+  }
+  .pinned .application {
+    padding-block: 7px;
+    min-height: 54px;
+  }
+  .pinned {
+    max-height: 172px;
+  }
+  #graphInspector {
+    padding-top: 14px;
+  }
+  .queueItem {
+    padding: 7px 5px;
+    gap: 8px;
+  }
+  .queueItem small {
+    margin-top: 1px;
+  }
+  .practiceQueue .inspectorHead {
+    margin-bottom: 6px;
+  }
+  #analysis:not(:empty) {
+    margin-top: 12px;
+  }
+  #main > .heading {
+    padding-block: 18px;
+    min-height: 90px;
+  }
+  .atlas:not(.atlasLarge):not(.memoryMap) {
+    height: clamp(390px, calc(100dvh - 310px), 550px);
+  }
+}
+@media (max-width: 1100px) {
+  #top .steps {
+    gap: 16px;
+    padding-left: 12px;
+  }
+  #top .steps button {
+    font-size: 14px;
+  }
+  #top {
+    padding-right: 14px;
+  }
+  .project span {
+    display: none;
+  }
+  .prepActions {
+    gap: 12px;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --header: 100px;
+  }
+  #top {
+    height: 99px;
+    flex-wrap: wrap;
+    align-content: space-between;
+    gap: 0;
+    padding: 0 14px;
+  }
+  .brandArea {
+    padding: 0;
+    width: auto;
+    height: 55px;
+  }
+  .word {
+    font-size: 21px;
+  }
+  #top .utilities {
+    gap: 2px;
+  }
+  .utilities .project {
+    padding: 2px 4px;
+    margin-left: 0;
+  }
+  #top .steps {
+    flex-basis: 100%;
+    width: 100%;
+    order: 3;
+    padding: 0;
+    gap: 22px;
+    justify-content: flex-start;
+  }
+  #top .steps button {
+    font-size: 14px;
+    height: 44px;
+    padding: 0 2px;
+  }
+  .deskResources {
+    display: none;
+  }
+  .pocket {
+    display: flex;
+    gap: 3px;
+    margin-right: 9px;
+  }
+  .ws-products {
+    padding: 0;
+  }
+  #main {
+    padding-right: 0;
+  }
+  .prepTitle {
+    flex-wrap: wrap;
+  }
+  #main > .heading {
+    padding: 19px 0;
+  }
+  .atlas .atlasHead {
+    padding: 11px 12px 0;
+  }
+  .atlas .atlasFoot {
+    padding-inline: 12px;
+  }
+  .mapToolbar {
+    gap: 12px;
+  }
+  .ws-assistant {
+    padding: 0 16px 16px;
+  }
+  .pinned .application {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+  .ws-assistant .practiceQueue {
+    display: none;
+  }
+  .atlas .pointLabel {
+    font-size: 13px;
+    max-width: 115px;
+  }
+  .atlas .pointLabel.strong,
+  .atlas .point.center .pointLabel {
+    font-size: 14px;
+  }
+}
+@media (max-width: 650px) {
+  #top .utilities > button {
+    padding: 6px;
+  }
+  .pocket button span {
+    display: none;
+  }
+  .pocket {
+    margin-right: 0;
+    gap: 0;
+  }
+  .pocket button {
+    padding: 6px;
+  }
+  #top .steps {
+    justify-content: space-between;
+    gap: 13px;
+  }
+  #top .steps button {
+    font-size: 13px;
+    padding: 0;
+  }
+  .prepActions {
+    gap: 13px;
+  }
+  .prepIdentity {
+    flex-basis: 100%;
+  }
+  .prepTitle {
+    gap: 12px;
+  }
+  .prepActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .prepProgress {
+    gap: 4px 19px;
+  }
+  .roleSelect h1 {
+    font-size: 24px;
+  }
+  .metaLine {
+    column-gap: 12px;
+    margin-top: 4px;
+  }
+  .metaLine > * {
+    font-size: 13px;
+  }
+  #practiceNext {
+    padding: 8px 14px;
+    font-size: 14px;
+    min-height: 37px;
+  }
+  #main[data-view='practice'] > .tabs {
+    margin: 0 0 12px;
+    gap: 20px;
+  }
+  #main[data-view='practice'] > .tabs button {
+    font-size: 14px;
+    padding-bottom: 10px;
+  }
+  .mapToolbar {
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+  }
+  .mapToolbar > .text {
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .mapToolbar > .text svg {
+    display: none;
+  }
+  #mapSearch {
+    min-width: 0;
+    width: 100%;
+    gap: 4px;
+    height: 35px;
+    padding: 2px 8px;
+  }
+  #mapSearch input {
+    padding-inline: 2px;
+    font-size: 14px;
+  }
+  #mapSearch button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .atlas .atlasLegend,
+  .atlas:not(.memoryMap) .atlasLegend {
+    gap: 4px 9px;
+  }
+  .atlas .atlasLegend span {
+    font-size: 12px;
+  }
+  .atlas .atlasHead {
+    padding: 8px 9px 0;
+  }
+  .atlas .atlasTools button {
+    width: 28px;
+    height: 28px;
+  }
+  .atlas:not(.atlasLarge):not(.memoryMap) {
+    height: 500px;
+  }
+  .atlas .pointLabel,
+  .atlas .pointLabel.strong,
+  .atlas .point.center .pointLabel {
+    max-width: 93px;
+  }
+  #graphInspector {
+    padding-bottom: 30px;
+  }
+}
+@media (max-width: 415px) {
+  #top {
+    padding: 0 10px;
+  }
+  #top .steps {
+    gap: 6px;
+  }
+  #top .steps button {
+    font-size: 13px;
+  }
+  .word {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .word svg {
+    height: 24px;
+    width: 24px;
+  }
+  #top .utilities {
+    gap: 0;
+  }
+  #top .utilities > button,
+  .pocket button {
+    padding-inline: 5px;
+  }
+  .mapToolbar {
+    gap: 10px;
+  }
+  .mapToolbar button[data-act='mapBack'] {
+    display: none;
+  }
+  .mapToolbar {
+    grid-template-columns: 1fr auto auto;
+  }
+  #rolePractice > h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 355px) {
+  #top .utilities > button,
+  .pocket button {
+    padding-inline: 4px;
+  }
+  #top .utilities > button[data-act='evaluation'] {
+    display: none;
+  }
+  .wb {
+    padding-inline: 12px;
+  }
+  .word {
+    font-size: 17px;
+  }
+}
+
+@media screen {
+  .queueLinks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+    gap: 5px;
+    padding: 8px 0;
+  }
+  .queueLinks .detailLink {
+    margin: 0;
+    white-space: nowrap;
+    padding-inline: 4px;
+  }
+  .twoFields {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #add textarea {
+    line-height: 1.6;
+  }
+  #add .secondaryFields {
+    padding: 8px 0;
+    border: 0;
+  }
+  #add .secondaryFields summary {
+    color: var(--muted);
+    font-size: 14px;
+    justify-content: flex-start;
+    gap: 9px;
+  }
+  #add .versionSource {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: var(--soft);
+    border-radius: 10px;
+  }
+  .versionSource button {
+    flex: 1;
+    font-size: 14px;
+    color: var(--muted);
+    border-radius: 7px;
+  }
+  .versionSource [aria-pressed='true'] {
+    color: var(--brand);
+    font-weight: 600;
+    background: var(--page);
+    box-shadow: 0 1px 4px #1424330f;
+  }
+  #add #newVersion {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .dropTarget {
+    border: 1px dashed var(--control);
+    border-radius: 9px;
+    padding: 20px;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: var(--side);
+    font-size: 14px;
+    color: var(--sub);
+    gap: 10px;
+  }
+  .dropTarget:is(.over, :hover, :focus-within) {
+    background: var(--tint);
+    border-color: var(--brand);
+  }
+  .dropTarget input[type='file'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .dropTarget svg {
+    color: var(--brand);
+  }
+  #readStatus:empty {
+    display: none;
+  }
+  .scopeSwitch {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--side);
+    border-radius: 9px;
+    width: fit-content;
+  }
+  .scopeSwitch button {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 24px;
+    padding: 4px 14px;
+    white-space: nowrap;
+  }
+  .scopeSwitch button[aria-pressed='true'] {
+    background: var(--page);
+    color: var(--text);
+    font-weight: 550;
+    border-color: var(--line);
+  }
+  .board .jobCard {
+    border-radius: 10px;
+    border-color: var(--line);
+    background: var(--page);
+  }
+  .board .jobCard .row {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .jobCard button.titleButton {
+    padding-inline: 0;
+  }
+  .board .col {
+    background: var(--side);
+    border-radius: 10px;
+    padding: 13px 12px 14px;
+  }
+  .board .col > h3 {
+    font-size: 14px;
+    font-weight: 550;
+    margin: 1px 4px 15px;
+  }
+  .board .jobCard .companyMark {
+    width: 27px;
+    height: 27px;
+  }
+  .board .jobCard .companyMark svg {
+    width: 20px;
+  }
+  .tiles .card {
+    border: 1px solid var(--line);
+    padding: 19px;
+    border-radius: 10px;
+  }
+  .tiles .card h2 {
+    font-size: 17px;
+  }
+  .tiles .card p {
+    font-size: 14px;
+  }
+  .tiles .card .pre {
+    line-height: 1.8;
+  }
+  .tiles .card > .outline {
+    margin-top: 10px;
+  }
+  .jobCard > .text {
+    color: var(--brand);
+  }
+  .metrics {
+    gap: 12px;
+  }
+  .metrics > .card {
+    background: var(--side);
+    padding: 15px 18px;
+    border: 0;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 125px;
+  }
+  .metrics strong {
+    font-weight: 600;
+    font-size: 20px;
+  }
+  .metrics small {
+    font-size: 13px;
+  }
+  .recordActions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 650px) {
+  .twoFields {
+    gap: 11px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .saveLine small {
+    max-width: 54%;
+  }
+  #main > .heading:has(.recordActions) {
+    flex-wrap: wrap;
+  }
+  .pocket {
+    display: none;
+  }
+  .utilities .project span {
+    display: inline;
+  }
+  .deskResources {
+    display: flex;
+  }
+  .roleTools {
+    padding-block: 3px;
+  }
+  .utilities > .project b {
+    display: none;
+  }
+  #top .utilities > button.project {
+    font-size: 13px;
+    color: var(--brand);
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 650px) {
+  .ws-assistant .deskResources {
+    display: flex;
+  }
+  .ws-assistant .deskResources button {
+    flex: 1;
+    white-space: normal;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 415px) {
+  .mapToolbar button[data-act='mapBack']:not(:disabled) {
+    display: inline-flex;
+  }
+  .mapToolbar:has(button[data-act='mapBack']:not(:disabled)) {
+    grid-template-columns: 1fr auto auto auto;
+  }
+}
+#context h2 .changeGroup {
+  font-size: 12px;
+  color: var(--brand);
+  gap: 2px;
+  padding: 4px 1px;
+}
+#context h2 .changeGroup svg {
+  order: 1;
+}
+.mobileAdd {
+  display: none;
+}
+@media (max-width: 900px) {
+  .mobileAdd {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--brand);
+    padding: 4px 0 4px 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 495px) {
+  #main[data-view='practice'] > .tabs {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  #main[data-view='practice'] > .tabs button {
+    padding-inline: 1px;
+  }
+  #main[data-view='practice'] > .tabs button span {
+    display: none;
+  }
+}

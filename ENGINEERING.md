@@ -16,6 +16,8 @@
 | 修改简历不影响旧申请 | [首次投递保留副本](src/core/task.js)。[版本测试](test/workspace.test.js)覆盖后续改稿和副本缺失。 |
 | 拖动节点，连线仍指向原来的材料 | [D3 力导向布局](src/atlas.js)负责显示位置。[图谱交互测试](scripts/atlas-test.js)检查拖动、平移和缩放。 |
 | 共用记忆点的两道题保留各自的作答 | [记忆图谱](src/core/recall.js)按申请、简历版本和题目归并。[复习测试](test/recall.test.js)检查最近作答和自评。 |
+| 写到一半可以继续 | [练习进度](src/core/practice-progress.js)把草稿保存在当前申请和简历版本下。[流程测试](scripts/workflow-test.js)验证切换、刷新和完成练习。 |
+| 个人申请单独统计 | [个人申请测试](scripts/application-test.js)用虚构简历走完建岗、作答和笔记导出，并核对看板。 |
 
 ## 如何复测
 
@@ -30,6 +32,8 @@ npm run test:ai
 npm run test:atlas
 npm run test:graph
 npm run test:recall
+npm run test:application
+npm run test:workflow
 npm run test:browser
 npm run test:ux
 npm run test:site

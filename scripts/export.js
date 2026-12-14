@@ -48,8 +48,9 @@ const bundle = await build({
     },
   ],
 })
+const workspaceStyle = await read('src/workbench.css')
 const page = html
-  .replace('/*STYLE*/', () => paper + '\n' + css + '\n' + graph + '\n' + memory)
+  .replace('/*STYLE*/', () => paper + '\n' + css + '\n' + graph + '\n' + memory + '\n' + workspaceStyle)
   .replace('/*APP*/', () => bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'))
 
 await mkdir('demo', { recursive: true })

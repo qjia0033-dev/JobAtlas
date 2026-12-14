@@ -18,7 +18,9 @@
     "test:graph": "npm run demo && node scripts/graph-test.js",
     "test:recall": "npm run demo && node scripts/recall-test.js",
     "test:atlas": "npm run demo && node scripts/atlas-test.js",
-    "test:ai": "npm run demo && node scripts/ai-test.js"
+    "test:ai": "npm run demo && node scripts/ai-test.js",
+    "test:workflow": "npm run demo && node scripts/workflow-test.js",
+    "test:application": "npm run demo && node scripts/application-test.js"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

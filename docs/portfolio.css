@@ -38,6 +38,10 @@ header {
   border-bottom: 1.5px solid black;
   font-size: 14px;
 }
+header a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
 header b {
   font-size: 20px;
 }

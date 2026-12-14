@@ -211,6 +211,8 @@ try {
   await act('tour')
   await check('dialog', '示例评分')
   await act('close')
+  await check('.jobHead', '馆藏数据实习生')
+  await check('#context', '我的申请')
   await act('about')
   const other = await p.context().newPage()
   await other.goto(p.url())
@@ -247,11 +249,13 @@ try {
   await at('#assistantInput').fill('探头')
   await act('clearSearch')
   await act('panel')
+  await act('menu')
   await act('nav:library')
   await check('#main', '全部题库 · 100')
   for (const width of [320, 390, 768, 1024]) {
     await p.setViewportSize({ width, height: 844 })
     for (const page of ['jobs', 'cv', 'practice', 'board', 'records', 'home']) {
+      if (width <= 650 && ['jobs', 'cv'].includes(page)) await act('menu')
       await act('nav:' + page)
       await fits()
     }

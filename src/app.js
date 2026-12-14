@@ -1,3 +1,4 @@
+import { practiceProgress, updateDraft } from './core/practice-progress.js'
 import { mountAtlas } from './atlas.js'
 let disposeMemory
 import { recallIndex, recallView, preview as memoryPreview } from './recall-view.js'
@@ -16,6 +17,17 @@ import { guardChatInput, chatScroll } from './core/chat-interactions.js'
 import { mountWorkspaceSplit } from './core/workspace-split.js'
 import { middleEllipsis } from './core/file-name.js'
 import {
+  BookOpen,
+  BriefcaseBusiness,
+  History,
+  Check,
+  CheckCircle2,
+  FileUp,
+  Layers3,
+  MapPin,
+  ScanLine,
+  ChevronLeft,
+  Download,
   Columns3,
   Plus,
   ChevronDown,
@@ -53,6 +65,17 @@ import { recommend } from './core/recommend.js'
 import { rankLexicalDocuments } from './core/search.js'
 import { readFile } from './import.js'
 const icons = {
+  BookOpen,
+  BriefcaseBusiness,
+  History,
+  Check,
+  CheckCircle2,
+  FileUp,
+  Layers3,
+  MapPin,
+  ScanLine,
+  ChevronLeft,
+  Download,
   Columns3,
   Plus,
   ChevronDown,
@@ -116,11 +139,11 @@ let state,
   noticeTimer
 const current = () => state.apps.find((x) => x.id === state.current)
 const steps = [
-  ['home', '岗位匹配'],
-  ['diagnose', '简历诊断'],
   ['practice', '面试准备'],
   ['records', '练习记录'],
-  ['board', '我的投递'],
+  ['home', '岗位匹配'],
+  ['diagnose', '简历诊断'],
+  ['board', '投递看板'],
 ]
 const modal = $('#modal')
 const split = mountWorkspaceSplit()
@@ -131,48 +154,68 @@ $('#assistantClear').innerHTML = icon('Trash2', 16)
 $('#assistantSend').innerHTML = icon('Search', 18)
 const dark = () => document.documentElement.dataset.theme === 'dark'
 let loadedScope = null
+
+const logo = `<svg width="30" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 25 12 5 18 8 9 27Z" fill="currentColor"/><path d="M13 26 21.7 8.5 30 26H23L21.6 22.4H16.7L15 26Z" fill="currentColor"/><circle cx="22" cy="4" r="2.8" fill="#eba650"/></svg>`
+const resources = () =>
+  [
+    ['jobs', '职位库', 'BriefcaseBusiness'],
+    ['cv', '我的简历', 'FileText'],
+    ['library', '能力题库', 'BookOpen'],
+  ]
+    .map(
+      ([key, name, glyph]) =>
+        `<button type="button" title="${name}" aria-label="${name}" data-act="nav:${key}" ${screen === key || (key === 'library' && screen === 'practice' && active === 'bank') ? 'aria-current="page"' : ''}>${icon(glyph, 17)}<span>${name}</span></button>`,
+    )
+    .join('')
 function topbar() {
-  $('#top').innerHTML = `<button class="word" data-act="nav:home">JobAtlas</button>
- <nav class="nav-links" aria-label="主导航">${[
-   ['home', '工作区'],
-   ['jobs', '职位库'],
-   ['cv', '我的简历'],
-   ['library', '能力题库'],
- ]
-   .map(([k, title]) =>
-     btn(
-       'nav:' + k,
-       title,
-       screen === k ||
-         (k === 'home' &&
-           (['diagnose', 'records', 'board'].includes(screen) || (screen === 'practice' && active !== 'bank'))) ||
-         (k === 'library' && screen === 'practice' && active === 'bank')
-         ? 'chosen'
-         : '',
-     ),
-   )
-   .join('')}</nav>
- <div class="utilities"><button aria-label="切换深浅外观" aria-pressed="${dark()}" data-act="theme">${icon(dark() ? 'Sun' : 'Moon')}</button>
- <button aria-label="使用与隐私" title="使用与隐私" data-act="about">${icon('Info', 17)}</button>
- <button class="about" data-act="evaluation" aria-label="检索评估">${icon('ChartNoAxesColumn', 17)}<span>检索评估</span></button>
+  const embedded = window.parent !== window
+  $('#top').innerHTML =
+    `<div class="brandArea"><button type="button" class="word" data-act="nav:practice" aria-label="JobAtlas 面试准备">${logo}JobAtlas</button><button type="button" class="openPanel" data-act="panel" aria-label="展开申请与检索">${icon('PanelLeft')}</button></div>
+ <nav class="steps" id="workflow" aria-label="求职工作区">${steps.map(([key, name]) => `<button type="button" data-act="nav:${key}" ${key === screen ? 'aria-current="page"' : ''}>${name}</button>`).join('')}</nav>
+ <div class="utilities">
+ <nav class="pocket" aria-label="资料库">${resources()}</nav>
+ <button title="切换深浅外观" aria-label="切换深浅外观" aria-pressed="${dark()}" data-act="theme">${icon(dark() ? 'Sun' : 'Moon', 17)}</button>
+ <button title="查看检索评估" aria-label="检索评估" data-act="evaluation">${icon('ChartNoAxesColumn', 18)}</button>
+ <button title="使用与隐私" aria-label="使用与隐私" data-act="about">${icon('Info', 17)}</button>
+ ${embedded ? `<button type="button" data-act="project" class="project" aria-label="项目介绍与实现"><b>JQ</b><span>项目介绍</span></button>` : ''}
  <button class="mobile" data-act="menu" aria-label="申请与检索" aria-controls="assistantPanel" aria-expanded="false">${icon('PanelLeft', 20)}</button></div>`
+  $('.deskResources').innerHTML = resources()
+}
+const marks = {
+  澄屿科技: '<path d="m3 18 7-12 4 7 3-5 6 10h-6l-3-5-3 5z"/>',
+  棱镜云: '<path d="m12 2 10 6-10 6L2 8zM3 13l2-1 7 4 7-4 2 1-9 6zm0 5 2-1 7 4 7-4 2 1-9 5z"/>',
+  向量工坊: '<path d="M3 5h5l4 9 4-9h5l-7 15h-4z"/>',
+}
+function monogram(company) {
+  const mark = Object.hasOwn(marks, company) ? marks[company] : null
+  return `<i class="companyMark${mark ? ' custom brand' + Object.keys(marks).indexOf(company) : ''}" aria-hidden="true">${mark ? `<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">${mark}</svg>` : e(Array.from(company)[0])}</i>`
+}
+let boardExample = null
+function applicationScope() {
+  const examples = boardExample ?? W.isExample(current())
+  return { examples, items: state.apps.filter((a) => W.isExample(a) === examples) }
 }
 function assistant(job) {
-  const r = W.source(job)
-  const scope = job.id + ':' + r.versionId
+  const scope = job.id + ':' + W.source(job).versionId
   if (loadedScope !== scope) {
     loadedScope = scope
     $('#history').replaceChildren()
     scroller.reset()
     input.value = ''
   }
+  const { examples, items } = applicationScope()
+  const switcher =
+    items.length === state.apps.length ? '' : btn('switch', '切换分组', 'changeGroup', 'ChevronDown')
   $('#context').innerHTML =
-    `<div class="between"><h2>我的申请</h2><div class="row quick">${btn('upload', '导入简历', 'text', 'Upload')}${btn('add', '添加岗位', 'text', 'Plus')}<button data-act="panel" aria-label="收起侧栏">${icon('PanelLeft', 17)}</button></div></div>`
+    `<div class="between"><h2>${examples ? '示例申请' : '我的申请'} <span>${items.length}</span>${switcher}</h2><div class="row quick"><button type="button" data-act="upload" title="导入简历" aria-label="导入简历">${icon('FileUp', 17)}</button><button type="button" data-act="panel" title="收起侧栏" aria-label="收起侧栏">${icon('PanelLeft', 17)}</button></div></div>`
   $('#advice').innerHTML =
-    `<nav class="pinned" aria-label="切换申请">${state.apps.map((a, i) => `<button data-act="focus:${i}" title="${e(a.company + ' · ' + a.position)}" class="application" aria-pressed="${a === job}"><strong>${e(a.company)}</strong><small>${e(a.position)}</small><span>${e(a.status)}</span></button>`).join('')}</nav>`
-  const selected = $('#advice [aria-pressed=true]')
-  const list = selected.parentElement
-  list.scrollLeft = selected.offsetLeft - (list.clientWidth - selected.offsetWidth) / 2
+    `<nav class="pinned" aria-label="切换申请">${items.map((a) => `<button data-act="focus:${state.apps.indexOf(a)}" title="${e(a.company + ' · ' + a.position)}" class="application" aria-pressed="${a === job}">${monogram(a.company)}<span class="companyInfo"><strong>${e(a.position)}</strong><small>${e(a.company)}</small></span><span class="jobState">${e(a.status)}</span></button>`).join('')}</nav>
+ <div class="roleTools">${btn('add', '添加岗位', 'addRole', 'Plus')}</div>`
+  const currentButton = $('.pinned [aria-pressed=true]')
+  if (currentButton) {
+    const list = currentButton.parentElement
+    list.scrollTop = Math.max(0, currentButton.offsetTop + currentButton.offsetHeight - list.clientHeight)
+  }
   $('#assistantConversation').scrollTop = 0
 }
 const desktop = matchMedia('(min-width:901px)')
@@ -232,14 +275,6 @@ function render() {
   mapView = null
   $('#analysis').replaceChildren()
   assistant(job)
-  $('#workflow').innerHTML =
-    `<button data-act="panel" class="openPanel" aria-label="展开申请与检索">${icon('PanelLeft')}</button>` +
-    steps
-      .map(
-        ([page, title]) =>
-          `<button type="button" data-act="nav:${page}" ${screen === page ? 'aria-current="page"' : ''}>${title}</button>`,
-      )
-      .join('')
   $('#main').innerHTML = { home, diagnose: diagnosis, cv: resumes, board, practice, jobs: finder, records }[
     screen
   ](job)
@@ -307,6 +342,7 @@ function go(page, tab = 'main', picked = null) {
   closeDrawer()
   clearInterval(clock)
   round = null
+  if (page !== 'board') boardExample = null
   screen = page
   active = tab
   memoryKey = picked
@@ -506,7 +542,16 @@ function finder() {
   )
 }
 function board() {
-  const apps = state.apps
+  const { examples: showSamples, items: apps } = applicationScope()
+  const scopeTabs = `<div class="scopeSwitch">${[
+    ['own', '我的申请'],
+    ['sample', '示例申请'],
+  ]
+    .map(
+      ([k, name]) =>
+        `<button type="button" data-act="scope:${k}" aria-pressed="${(k === 'sample') === showSamples}">${name}</button>`,
+    )
+    .join('')}</div>`
   const groups = [['待投递'], ['已投递', '测评', '笔试'], ['面试'], ['Offer', '已结束']]
   const colors = ['muted', 'blue', 'orange', 'green']
   const submitted = apps.filter((a) => a.task.submitted).length
@@ -520,13 +565,13 @@ function board() {
   ]
   const rows = filter ? apps.filter((a) => a.status === filter) : apps
   const card = (a) => {
-    const i = apps.indexOf(a),
+    const i = state.apps.indexOf(a),
       r = W.source(a)
     const hint = computeHint(a)
     const note = a.history.at(-1)?.note
     const status = [a.status, a.status === '面试' ? a.round : a.endReason].filter(Boolean).join(' · ')
     return `<section class="card jobCard">
-    <div class="row">${mark(i)}<b>${e(a.company)}</b></div>
+    <div class="row">${monogram(a.company)}<b>${e(a.company)}</b></div>
     ${btn('focus:' + i, e(a.position), 'titleButton')}
     <div>${tag(status, colors[groups.findIndex((group) => group.includes(a.status))])} ${a.city ? tag(a.city, 'muted') : ''}</div>
     <small>${icon('FileText', 14)} ${e(r.versionName)}</small>
@@ -537,6 +582,7 @@ function board() {
   }
   return (
     intro('投递看板', '跟踪每次申请，面试准备沿用投递时的简历。', btn('add', '添加岗位', 'primary', 'Plus')) +
+    scopeTabs +
     `<div class="metrics">${metrics.map(([label, value]) => `<div class="card"><div><small>${label}</small><strong>${value}</strong></div></div>`).join('')}</div>
  <div class="between boardBar"><div class="filters">${btn('tabBoard:main', '看板', active === 'main' ? 'selected' : '', 'Columns3')}${btn('tabBoard:list', '列表', active === 'list' ? 'selected' : '', 'ClipboardList')}</div>
  <select id="boardFilter" aria-label="筛选申请状态"><option value="">全部状态</option>${STATUSES.map((t) => `<option ${filter === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>` +
@@ -583,11 +629,52 @@ function versions(role) {
       : ''
   return `<label>使用简历<select name="version">${extra}${state.resumes.map((v, i) => `<option value="${i}" ${!extra && v.versionId === id ? 'selected' : ''}>${e(v.versionName)}</option>`).join('')}</select></label>`
 }
+
+function importedResume(fields) {
+  const facts = redact(fields.facts)
+    .split(/\r?\n/)
+    .filter((x) => x.trim())
+    .map((line, n) => {
+      const k = line.indexOf('｜'),
+        title = k < 0 ? '经历 ' + (n + 1) : line.slice(0, k).trim(),
+        text = line.slice(k + 1).trim()
+      if (!title || title.length > 300 || !text || text.length > 1000)
+        throw Error('第 ' + (n + 1) + ' 条内容缺失或过长，请核对。')
+      return { id: 'fact' + n, title, subtitle: '', bullets: [text] }
+    })
+  if (!facts.length || facts.length > 30 || !fields.name.trim()) throw Error('请填写版本名并保留 1 至 30 条经历。')
+  const v = { versionName: fields.name.trim(), versionId: crypto.randomUUID(), facts }
+
+  return v
+}
+function fileDrop() {
+  return `<label class="dropTarget">${icon('Upload', 19)}<span>选择或拖入简历</span><small>PDF、DOCX、TXT · 10 MB 以内</small><input type="file" aria-label="选择简历文件" id="file" accept=".pdf,.docx,.txt"></label><p id="readStatus" role="status"></p>`
+}
+function addApplication() {
+  const existing = state.resumes.filter((v) => ![W.cv.versionId, W.aiCv.versionId].includes(v.versionId))
+  const selected = existing.at(-1) ?? state.resumes.find((v) => v.versionId === W.source(current()).versionId)
+  const suggestName = existing.length ? '我的简历 · ' + (existing.length + 1) : '我的简历'
+  pop(
+    '添加岗位',
+    `<form id="add">
+ <div class="twoFields">${field('公司名称', 'company', '', 80)}${field('岗位名称', 'position', '', 80)}</div>
+ <label>岗位要求<textarea name="jdText" rows="4" maxlength="8000" required placeholder="粘贴岗位描述，每行一条要求"></textarea></label>
+ <details class="secondaryFields"><summary>城市和截止日期（选填）${icon('ChevronDown', 15)}</summary>
+ <div class="twoFields">${field('工作城市', 'city', '', 40, 0, true)}<label>投递截止日<input type="date" name="deadline"></label></div></details>
+ <div class="versionSource"><button type="button" data-act="resumeSource:saved" aria-pressed="true">已有简历</button><button type="button" data-act="resumeSource:new" aria-pressed="false">导入新简历</button></div>
+ <label id="savedVersion">申请使用的简历<select name="version">${state.resumes.map((v, i) => `<option value="${i}" ${v === selected ? 'selected' : ''}>${e(v.versionName)}${[W.cv.versionId, W.aiCv.versionId].includes(v.versionId) ? '（示例）' : ''}</option>`).join('')}</select></label>
+ <fieldset id="newVersion" hidden disabled>${fileDrop()}${field('简历版本名', 'name', suggestName, 65)}
+ <label>简历原文<textarea name="facts" rows="5" maxlength="30000" required placeholder="也可以直接粘贴，一行一条经历。可用「项目名称｜具体工作」分隔。"></textarea></label></fieldset>
+ <div class="saveLine"><small>简历和作答只保存在当前浏览器</small><button type="submit" class="primary">保存并准备面试</button></div>
+ </form>`,
+    true,
+  )
+}
 function resumeForm(v) {
   pop(
     v ? '另存简历版本' : '导入简历',
     `<form id="import"><p>所有文件均在本机读取。核对内容并删除联系方式后再保存。</p>
- ${v ? '' : `<label class="drop">${icon('Upload', 24)}选择 PDF、DOCX 或 TXT · 最多 10 MB<input id="file" type="file" accept=".pdf,.docx,.txt"></label><p id="readStatus" role="status">也可以直接在下方粘贴经历。</p>`}
+ ${v ? '' : fileDrop()}
  ${field('简历版本名称', 'name', v ? v.versionName + ' · 修改版' : '我的简历', 65)}
  ${field('核对简历原文 · 每行一条经历，可用「标题｜内容」分隔', 'facts', v ? v.facts.map((f) => [f.title, f.subtitle].filter(Boolean).join(' · ') + '｜' + f.bullets.join(' ')).join('\n') : '', 30000, 9)}
  <small>最多 30 条，每条正文不超过 1000 字。保存后可在工作区切换版本。</small>
@@ -596,20 +683,57 @@ function resumeForm(v) {
   )
 }
 function rolePicker(job) {
-  const saved = state.apps.map(
-    (a, n) =>
-      `<option value="saved:${n}" ${a === job ? 'selected' : ''}>${e(a.position)} · ${e(a.company)}</option>`,
-  )
+  const saved = (examples) =>
+    state.apps
+      .map((a, n) =>
+        W.isExample(a) !== examples
+          ? ''
+          : `<option value="saved:${n}" ${a === job ? 'selected' : ''}>${e(a.position)} · ${e(a.company)}</option>`,
+      )
+      .join('')
   const examples = W.catalog
     .map((a, n) =>
       findTask(state.apps, a) ? '' : `<option value="sample:${n}">${e(a.position)} · ${e(a.company)}</option>`,
     )
     .filter(Boolean)
-  return `<div class="roleTools"><select aria-label="切换岗位题图" id="rolePicker"><optgroup label="当前申请">${saved.join('')}</optgroup>${examples.length ? ' <optgroup label="更多示例岗位">' + examples.join('') + '</optgroup>' : ''}</select>${btn('add', '添加岗位', 'text', 'Plus')}</div>`
+
+  return `<div class="roleSelect"><h1>${e(job.position)}</h1>${icon('ChevronDown', 19)}<select aria-label="切换岗位题图" id="rolePicker">${saved(false) ? '<optgroup label="我的申请">' + saved(false) + '</optgroup>' : ''}<optgroup label="示例申请">${saved(true)}</optgroup>${examples.length ? ' <optgroup label="其他示例岗位">' + examples.join('') + '</optgroup>' : ''}</select></div>`
+}
+function nextAction(plan) {
+  const target = plan.next ?? plan.items.find((item) => item.draft)
+  const label = target ? (target.draft ? '继续草稿' : plan.done ? '继续练习' : '开始练习') : '复习已练题'
+  return `<button id="practiceNext" type="button" class="primary" data-act="${target ? 'roleTrain:' + target.id : 'nav:records'}">${icon(target ? 'Play' : 'History', 16)}${label}</button>`
+}
+function prepHeading(job, plan) {
+  const version = W.source(job)
+  return `<div class="prepTitle heading">
+ <div class="prepIdentity">
+ <div class="roleHeading">${rolePicker(job)}${W.isExample(job) ? '<span class="exampleTag">示例</span>' : [W.cv.versionId, W.aiCv.versionId].includes(version.versionId) ? '<span class="exampleTag">示例简历</span>' : ''}${btn('add', '添加岗位', 'mobileAdd', 'Plus')}</div>
+ <div class="metaLine"><button type="button" data-act="detail">${icon('BriefcaseBusiness', 15)}${e(job.company)}</button>${job.city ? `<span>${icon('MapPin', 15)}${e(job.city)}</span>` : ''}<button data-act="bind" type="button">${icon('FileText', 15)}${e(version.versionName)}</button></div>
+ </div>
+ <div class="prepActions"><div class="prepProgress"><span>练习进度</span> <b>${plan.done} / ${plan.total}</b><progress max="${plan.total}" value="${plan.done}"></progress></div>
+ ${nextAction(plan)}</div></div>`
+}
+function queueMarkup(job) {
+  const plan = practiceProgress(job, state.sessions)
+  return `<div class="practiceQueue"><div class="between inspectorHead"><h2>${e(job.position)}</h2><small>练习清单</small></div>
+ <div class="roleQueue">${plan.items
+   .map((item) => {
+     const finished = !!item.entry
+     return `<button class="queueItem" data-queue="${item.id}" data-act="map:${item.id}" title="${e(item.drill.text)}"><i>${finished ? icon('Check', 14) : String(item.index + 1).padStart(2, '0')}</i><span><b>${e(item.drill.label)}</b><small>${e(item.requirement)}</small></span>${item.draft ? '<em>草稿</em>' : finished ? '<em>已练</em>' : icon('ChevronRight', 15)}</button>`
+   })
+   .join('')}</div>
+ <div class="queueLinks"><button data-act="detail" class="detailLink">${icon('FileText', 15)}岗位与简历</button><button type="button" data-act="map:bank" class="detailLink">${icon('Layers3', 15)}按题组练习</button></div></div>`
+}
+function refreshPractice() {
+  if (!mapView || !$('#practiceNext')) return
+  $('#practiceNext').outerHTML = nextAction(practiceProgress(current(), state.sessions))
+  const queue = $('.practiceQueue')
+  if (queue) queue.outerHTML = queueMarkup(current())
 }
 function practice(j) {
   const labels = {
-    graph: '准备图谱',
+    graph: '岗位题图',
     main: '推荐练习',
     bank: '全部题库',
     stories: '我的故事',
@@ -617,7 +741,10 @@ function practice(j) {
     review: '记忆卡',
   }
   const tabs = `<div class="tabs">${Object.entries(labels)
-    .map(([k, t]) => btn('tab:' + k, t, k === active ? 'selected' : ''))
+    .map(([k, t]) => {
+      const title = t.length === 4 ? '<span>' + t.slice(0, 2) + '</span>' + t.slice(2) : t
+      return `<button type="button" class="${k === active ? 'selected' : ''}" aria-label="${t}" aria-pressed="${k === active}" data-act="tab:${k}">${title}</button>`
+    })
     .join('')}</div>`
   const lib = libOf(state),
     r = W.source(j)
@@ -625,6 +752,7 @@ function practice(j) {
   if (active === 'graph') {
     mapView = graphView({
       graph: preparationGraph(j, state.sessions),
+      overviewPanel: () => queueMarkup(current()),
       btn,
       e,
       pop,
@@ -658,7 +786,7 @@ function practice(j) {
   }
   return (
     (active === 'graph'
-      ? `<div class="heading"><div><h1>岗位题图</h1>${rolePicker(j)}</div>${btn('detail', '查看本次简历与岗位', 'outline')}</div>`
+      ? prepHeading(j, practiceProgress(j, state.sessions))
       : intro(
           '面试准备',
           j.company + ' · ' + j.position + '　/　' + r.versionName,
@@ -778,7 +906,7 @@ function records(job) {
     intro(
       '练习记录',
       job.company + ' · ' + job.position + '　/　' + W.source(job).versionName,
-      btn('nav:practice', '继续练习', 'primary', 'Play'),
+      `<div class="recordActions">${rows.length ? btn('notes', '导出复习笔记', 'outline', 'Download') : ''}${btn('nav:practice', '继续练习', 'primary', 'Play')}</div>`,
     ) +
     recallView(rows, memoryKey, { e, btn, icon, fixture: sample }) +
     (list.length
@@ -803,9 +931,12 @@ function replay(sample = current()) {
 
 function exportResume(v) {
   const body = v.facts.map((f) => [f.title, f.subtitle, ...f.bullets].filter(Boolean).join('\n')).join('\n\n')
+  return saveText(body, v.versionName)
+}
+function saveText(body, name) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob(['\uFEFF', body], { type: 'text/plain;charset=utf-8' }))
-  a.download = v.versionName + '.txt'
+  a.download = name + '.txt'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
@@ -912,6 +1043,9 @@ function act(action) {
     i = Number(id),
     j = current()
   switch (t) {
+    case 'project':
+      window.parent.postMessage('jobatlas:view-project', '*')
+      return
     case 'theme':
       document.documentElement.dataset.theme = dark() ? 'light' : 'dark'
       localStorage.setItem('workshop-theme', document.documentElement.dataset.theme)
@@ -1001,20 +1135,23 @@ function act(action) {
     case 'roleTrain': {
       const item = mapView.graph.nodes.get(id)
       if (!item?.drill) throw Error('请选择本次岗位的题目。')
+      const draft = W.preparation(j).practiceDrafts?.[item.drill.key]
       const evidence = mapView.graph.neighbors(id).find((n) => n.node.type === 'experience')
       return pop(
-        '岗位专项练习',
+        item.drill.label,
         `<form id="rolePractice" data-id="${id}">
        <small>${e(j.position)} · ${e(item.requirement)}</small>
        <h2>${e(item.title)}</h2>
        ${evidence ? `<details><summary>查看${e(evidence.link.label)} ${icon('ChevronDown', 14)}</summary><p class="quote pre">${e(evidence.link.reason)}</p></details>` : '<small>简历暂无对应依据，可以讲你会如何处理。</small>'}
-       ${field('我的作答', 'answer', '', 4000, 4)}
-       <details id="roleFollow"><summary>展开追问 ${icon('ChevronDown', 14)}</summary>
-       ${field(item.drill.followUp, 'follow', '', 4000, 3, true)}</details>
-       ${submit('保存到练习记录')}</form>`,
+       ${field('我的作答', 'answer', draft?.answer ?? '', 4000, 5)}
+       <details id="roleFollow" ${draft?.follow ? 'open' : ''}><summary>展开追问 ${icon('ChevronDown', 14)}</summary>
+       ${field(item.drill.followUp, 'follow', draft?.follow ?? '', 4000, 3, true)}</details>
+       <div class="saveLine"><small id="draftStatus" role="status">${draft ? '已恢复本机草稿' : '输入后自动保存草稿'}</small><button type="submit" class="primary">完成练习</button></div></form>`,
         true,
       )
     }
+    case 'returnMap':
+      return mapView.select('role', true)
     case 'map':
     case 'pinQuestion':
     case 'nextNetwork':
@@ -1058,13 +1195,8 @@ function act(action) {
       <p>记录以明文保存在当前浏览器。请使用脱敏资料，重置后将清空所有个人记录。</p>
       ${actions(btn('tour', '查看纠错示例', 'outline') + btn('reset', '重置工作区', 'outline', 'RotateCcw'))}`,
       )
-    case 'tour': {
-      if (W.supportsReplay(j)) return replay(j)
-      const k = state.apps.findIndex((a) => W.supportsReplay(a))
-      if (k < 0) return replay(W.initial(scenario).apps[0])
-      chooseJob(k)
-      return replay()
-    }
+    case 'tour':
+      return replay(W.supportsReplay(j) ? j : W.initial(scenario).apps[0])
     case 'reset':
       return pop(
         '重置工作区？',
@@ -1079,11 +1211,22 @@ function act(action) {
     case 'switch':
       return pop(
         '切换岗位',
-        state.apps
-          .map((a, n) =>
-            btn('focus:' + n, mark(n) + e(a.company + ' · ' + a.position) + icon('ChevronRight'), 'record'),
-          )
-          .join('') + btn('nav:jobs', '找更多岗位', 'outline', 'Plus'),
+        [false, true]
+          .map((examples) => {
+            const buttons = state.apps
+              .map((a, n) =>
+                W.isExample(a) !== examples
+                  ? ''
+                  : btn(
+                      'focus:' + n,
+                      monogram(a.company) + e(a.company + ' · ' + a.position) + icon('ChevronRight'),
+                      'record',
+                    ),
+              )
+              .join('')
+            return buttons ? '<h3>' + (examples ? '示例申请' : '我的申请') + '</h3>' + buttons : ''
+          })
+          .join('') + btn('add', '添加岗位', 'outline', 'Plus'),
       )
     case 'focus':
       return chooseJob(i)
@@ -1093,12 +1236,36 @@ function act(action) {
         `<h3>${e(W.catalog[i].company + ' · ' + W.catalog[i].position)}</h3><p class="pre">${e(W.catalog[i].jdText)}</p><form id="take" data-id="${i}">${versions(W.catalog[i])}${submit('加入工作区')}</form>`,
       )
     case 'add':
-      return pop(
-        '添加岗位',
-        `<form id="add">${field('公司名称', 'company', '', 80)}${field('岗位名称', 'position', '', 80)}${field('工作城市（选填）', 'city', '', 40, 0, true)}<label>投递截止日（选填）<input type="date" name="deadline"></label>${field('粘贴岗位描述 · 每行一项要求，最多 30 项', 'jdText', '', 8000, 6)}${versions()}${submit('创建求职任务')}</form>`,
-      )
+      return addApplication()
+    case 'resumeSource': {
+      const importing = id === 'new'
+      $('#savedVersion').hidden = importing
+      $('#savedVersion select').disabled = importing
+      $('#newVersion').hidden = !importing
+      $('#newVersion').disabled = !importing
+      for (const b of modal.querySelectorAll('.versionSource button'))
+        b.setAttribute('aria-pressed', String(b === modal.querySelector('[data-act="resumeSource:' + id + '"]')))
+      $('#err').hidden = true
+      return
+    }
     case 'tailor':
       return go('diagnose')
+    case 'notes': {
+      const rows = recallItems(state.sessions, j)
+      if (!rows.length) throw Error('当前简历还没有完成的作答。')
+      const header = [j.position, j.company, W.source(j).versionName].join(' · ')
+      const blocks = rows.map(({ entry, cues, count, card }, n) =>
+        [
+          n + 1 + '. ' + entry.question,
+          '练习 ' + count + ' 次' + (card ? '　下次复习 ' + card.due : ''),
+          ...(cues.length ? ['记忆点　' + cues.join(' / ')] : []),
+          '我的回答',
+          entry.answer,
+          ...entry.history.flatMap((turn) => ['追问　' + turn.question, turn.answer]),
+        ].join('\n'),
+      )
+      return saveText([header, ...blocks].join('\n\n'), j.company + '-' + j.position + '-复习笔记')
+    }
     case 'download':
       return exportResume(state.resumes[i])
     case 'upload':
@@ -1116,6 +1283,10 @@ function act(action) {
       return versionList(j)
     case 'verify':
       return verify(i)
+    case 'scope':
+      boardExample = id === 'sample'
+      filter = ''
+      return render()
     case 'tabBoard':
       active = id
       return render()
@@ -1225,7 +1396,22 @@ document.addEventListener('click', (event) => {
     showError(err)
   }
 })
+document.addEventListener('input', (ev) => {
+  const form = ev.target.form
+  if (form?.id !== 'rolePractice') return
+  const item = mapView.graph.nodes.get(form.dataset.id)
+  const data = { answer: form.elements.answer.value, follow: form.elements.follow.value }
+  try {
+    save((_, job) => updateDraft(job, item.drill.key, data))
+    $('#draftStatus').textContent = data.answer.trim() || data.follow.trim() ? '草稿已保存到本机' : '草稿已清空'
+    $('#err').hidden = true
+  } catch (error) {
+    $('#draftStatus').textContent = '草稿未保存'
+    showError(error)
+  }
+})
 modal.addEventListener('close', () => {
+  if ($('#rolePractice')) refreshPractice()
   if (!modal.open) {
     clearInterval(clock)
     uploadTicket++
@@ -1242,18 +1428,33 @@ document.addEventListener('change', async (ev) => {
     $('#endReason').hidden = f.value !== '已结束'
   }
   if (f.id !== 'file' || !f.files.length) return
-  const ticket = ++uploadTicket,
-    form = f.form
-  form.elements.facts.value = ''
-  const locked = [...form.querySelectorAll('button,textarea')]
+  readResume(f.form, f.files[0])
+})
+for (const name of ['dragover', 'dragleave', 'drop'])
+  modal.addEventListener(name, (event) => {
+    const zone = event.target.closest('.dropTarget')
+    if (!zone) return
+    event.preventDefault()
+    zone.classList.toggle('over', name === 'dragover')
+    if (name !== 'drop') return
+    if (event.dataTransfer.files.length !== 1) return showError(Error('一次请选择一份简历。'))
+    if (!zone.querySelector('input').matches(':disabled'))
+      readResume(zone.closest('form'), event.dataTransfer.files[0])
+  })
+async function readResume(form, file) {
+  const ticket = ++uploadTicket
+  // Keep the previous text if parsing the replacement fails.
+  const locked = [
+    ...form.querySelectorAll('button:not(:disabled),textarea:not(:disabled),input[type=file]:not(:disabled)'),
+  ]
   locked.forEach((b) => (b.disabled = true))
   $('#err').hidden = true
   $('#readStatus').textContent = '正在本机读取…'
   try {
-    const { raw, experiences } = await readFile(f.files[0])
+    const { raw, experiences } = await readFile(file)
     if (ticket !== uploadTicket) return
     form.elements.facts.value = raw
-    $('#readStatus').textContent = middleEllipsis(f.files[0].name) + ' 已读出。请核对后保存。'
+    $('#readStatus').textContent = middleEllipsis(file.name) + ' 已读出。请核对后保存。'
     if (experiences) {
       const select = document.createElement('button')
       select.type = 'button'
@@ -1279,7 +1480,7 @@ document.addEventListener('change', async (ev) => {
   } finally {
     if (ticket === uploadTicket) locked.forEach((b) => (b.disabled = false))
   }
-})
+}
 document.addEventListener('change', (event) => {
   if (event.target.id === 'rolePicker') {
     try {
@@ -1330,6 +1531,7 @@ document.addEventListener('submit', async (ev) => {
           : []
         save((s, j) => {
           const v = W.source(j)
+          updateDraft(j, item.drill.key, { answer: '', follow: '' })
           s.sessions.unshift({
             key: crypto.randomUUID(),
             job: j.id,
@@ -1433,12 +1635,15 @@ document.addEventListener('submit', async (ev) => {
       case 'take':
       case 'add': {
         const fromGraph = !!mapView
-        save((s) =>
-          form.id === 'take' && fields.version === 'sample'
-            ? W.addExample(s, W.catalog[id])
-            : W.addJob(s, form.id === 'take' ? W.catalog[id] : fields, s.resumes[fields.version]),
-        )
-        if (fromGraph) {
+        const fresh =
+          form.id === 'add' && !form.querySelector('#newVersion').disabled ? importedResume(fields) : null
+        save((s) => {
+          if (fresh) addVersion(s, fresh)
+          if (form.id === 'take' && fields.version === 'sample') return W.addExample(s, W.catalog[id])
+          const row = form.id === 'take' ? W.catalog[id] : fields
+          W.addJob(s, row, fresh ?? s.resumes[fields.version])
+        })
+        if (fromGraph || fresh) {
           go('practice', 'graph')
           return mapView.select('role', true)
         }
@@ -1457,20 +1662,7 @@ document.addEventListener('submit', async (ev) => {
         return notify('新版本已保存，请重新核对岗位要求。')
       }
       case 'import': {
-        const facts = redact(fields.facts)
-          .split(/\r?\n/)
-          .filter((x) => x.trim())
-          .map((line, n) => {
-            const k = line.indexOf('｜'),
-              title = k < 0 ? '经历 ' + (n + 1) : line.slice(0, k).trim(),
-              text = line.slice(k + 1).trim()
-            if (!title || title.length > 300 || !text || text.length > 1000)
-              throw Error('第 ' + (n + 1) + ' 条内容缺失或过长，请核对。')
-            return { id: 'fact' + n, title, subtitle: '', bullets: [text] }
-          })
-        if (!facts.length || facts.length > 30 || !fields.name.trim())
-          throw Error('请填写版本名并保留 1 至 30 条经历。')
-        const v = { versionName: fields.name.trim(), versionId: crypto.randomUUID(), facts }
+        const v = importedResume(fields)
         save((s) => addVersion(s, v))
         modal.close()
         go('cv')

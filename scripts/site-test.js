@@ -25,8 +25,11 @@ try {
     assert.match(await demo.locator('#rolePicker option:checked').innerText(), /AI 产品经理/)
     assert.equal(await demo.locator('#rolePicker option').count(), 9)
     assert.ok(await demo.locator('#rolePicker').isVisible())
+    assert.ok(await page.locator('#loading').isHidden())
+    passed++
     assert.equal(await demo.locator('.network [data-kind=roleQuestion]').count(), 4)
-    await page.locator('#demo [data-close]').click()
+    await demo.locator('[data-act="project"]').click()
+    await page.locator('#demo').waitFor({ state: 'hidden' })
     passed++
     const tab = page.getByRole('tab', { selected: true })
     for (const width of [1440, 1024, 820, 390, 320]) {
@@ -35,6 +38,7 @@ try {
       if (portable) await page.screenshot({ path: 'dist/showcase-' + width + '.png', fullPage: true })
       for (const name of ['graph', 'source', 'copy', 'recall', 'check']) {
         assert.equal(await tab.getAttribute('id'), name)
+        await page.locator('figure:not([hidden]) img').evaluate((img) => img.decode())
         assert.ok(
           await page.locator('figure:not([hidden]) img').evaluate((el) => el.naturalWidth > 0 && el.width > 0),
         )
@@ -78,13 +82,15 @@ try {
     await workspace.locator('[data-act="evaluation"]').click()
     assert.match(await workspace.locator('.evaluation').innerText(), /32 条岗位要求/)
     await workspace.locator('[data-act="close"]').click()
-    await page.locator('#demo [data-close]').click()
+    await demo.locator('[data-act="project"]').click()
+    await page.locator('#demo').waitFor({ state: 'hidden' })
     await page.locator('.start').click()
     assert.ok(await workspace.locator('#note-2[open]').isVisible())
     await page.setViewportSize({ width: 390, height: 844 })
     await workspace.locator('[data-act="view:paper"]').click()
     assert.ok(await workspace.locator('.document').isVisible())
-    await page.locator('#demo [data-close]').click()
+    await demo.locator('[data-act="project"]').click()
+    await page.locator('#demo').waitFor({ state: 'hidden' })
     assert.deepEqual(errors, [])
     await page.close()
     const mem = await browser.newPage({ offline: true, viewport: { width: 390, height: 844 } })
@@ -98,7 +104,6 @@ try {
     await mem.goto(new URL('../' + source, import.meta.url).href)
     await preview.locator('#rolePicker').waitFor()
     await mem.close()
-    passed++
     passed++
   }
   console.log('通过 ' + passed + '，失败 0')
