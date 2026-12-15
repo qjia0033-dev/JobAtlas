@@ -2,11 +2,11 @@
 
 [打开工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace) · [系统架构](docs/architecture.md) · [操作手册](docs/runbook.md) · [两页作品 PDF](docs/JobAtlas-zh.pdf)
 
-## 两组数字分别说明什么
+## 为什么支持换词查找
 
-**200 条历史工单是虚构简历里的项目案例。** 周宁应聘澄屿科技的 AI 产品经理。同一批工单中，前五条检索结果包含正确依据的工单从 142 条增至 168 条。离线命中率从 71% 到 84%，提高 13 个百分点。线上解决率还需要用户问题处理结果才能计算。
+[两套固定样本](eval/README.md)包含 7 份模拟简历和 56 条岗位要求。旧版会因为一句话里出现了「的」，把统计成交金额的经历推荐给要求排查重复记账的岗位。
 
-**32 条岗位要求用于复测 JobAtlas。** [评估脚本](eval/run.js)用四份虚构简历检索原文，再与事先标注的依据比对。[结果](eval/README.md)显示，8 条没有对应经历的要求中，仍有 4 条返回候选。因此，检索结果由本人核对。
+我把中文改为按连续两个汉字查找，保留英文技术名。只靠单字推荐的情况由 9 次变为 0 次。同时，42 项有对应经历的要求中，第一条找对的次数从 32 次降为 28 次。用户可以[换词查找、比对原文并选择其他经历](src/matching-view.js)。[完整记录](eval/comparison.json)保留每次搜索的前几条结果和分数。
 
 ## 如何验证设计
 
@@ -35,6 +35,7 @@ npm run test:graph
 npm run test:recall
 npm run test:personal
 npm run test:application
+npm run test:matching
 npm run test:workflow
 npm run test:browser
 npm run test:ux

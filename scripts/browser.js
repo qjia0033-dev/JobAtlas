@@ -195,7 +195,7 @@ try {
   await click('dialog[open] [data-act="attach:2"]')
   await check('.match', '0 / 2')
   await click('.match [data-act="verify:0"]')
-  await click('#verify input')
+  await click('#verify input[name=fact]')
   await submit('verify')
   await check('.match', '1 / 2')
   await p.reload()

@@ -9,6 +9,7 @@
     "start": "node scripts/export.js && node scripts/serve.js",
     "test": "node --test test/*.test.js",
     "demo": "node scripts/export.js",
+    "test:matching": "npm run demo && node scripts/matching-test.js",
     "test:browser": "npm run demo && node scripts/browser.js",
     "test:ux": "npm run demo && node scripts/ux-test.js",
     "portfolio": "node scripts/portfolio.js",

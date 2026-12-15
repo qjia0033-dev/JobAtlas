@@ -44,6 +44,7 @@ test('示例与自建岗位的题面、顺序和标识与题图一致，读取�
         drill: graph.nodes.get(id).drill,
         entry: null,
         draft: null,
+        draftSourceChanged: false,
       })
     }
   }

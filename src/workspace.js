@@ -8,7 +8,7 @@ import {
   validateTrainingCoach,
   validateTrainingContext,
 } from './core/training.js'
-import { rankLexicalDocuments } from './core/search.js'
+import { resumeIndex } from './core/resume-search.js'
 import { pickQuestions } from './core/questions-for-job.js'
 import { emptyInterview } from './core/library.js'
 import { redact } from './core/redact.js'
@@ -93,6 +93,9 @@ export function getFixture(job) {
   )
     return fixture
 }
+export function searchResume(job, query, limit = 3) {
+  return resumeIndex(source(job).facts)(query, limit)
+}
 export function matches(job) {
   const { facts } = source(job),
     fixture = getFixture(job)
@@ -124,28 +127,32 @@ export function matches(job) {
     )
     return { ...fit, summary: summarizeFit(fit) }
   }
-  const docs = facts.map((f) => ({ id: f.id, text: f.title + '\n' + f.bullets.join('\n') }))
+  const search = resumeIndex(facts)
+  const { notes } = preparation(job)
   return {
     requirements: jdText(job)
       .split('\n')
       .map((s) => s.trim())
       .filter(Boolean)
       .map((text, i) => {
-        const manual = preparation(job).notes[i]
+        const candidates = search(text)
+        const manual = notes[i]
         if (manual) {
           const f = facts.find((f) => f.id === manual)
           return {
             text,
+            candidates,
             note: f ? f.bullets.join('\n') : '已标记为待补充。',
             sourceIds: f ? [f.id] : [],
             status: f ? 'met' : 'gap',
           }
         }
-        const [hit] = rankLexicalDocuments(text, docs, 1)
+        const [hit] = candidates
         return {
           text,
+          candidates,
           status: 'pending',
-          note: hit ? hit.text : '没有找到相同词语，请自行核对。',
+          note: hit ? hit.title + '\n' + hit.text : '没有找到相同的字词。你可以自己选一段经历，或标记为待补充。',
           sourceIds: hit ? [hit.id] : [],
         }
       }),

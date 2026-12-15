@@ -12,7 +12,7 @@ const counts = ['直接术语', '中文改写', '无证据'].map((kind) => {
 // Do not publish the editorial interpretation against a different test result.
 assert.deepEqual(counts, [
   [12, 12],
-  [4, 12],
+  [0, 12],
   [4, 8],
 ])
 assert.ok(rows.some((x) => x.factId === null && x.first === 'prototype'))

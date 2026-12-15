@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!src/
+!scripts/
+!eval/
+!docs/
+!index.html
+**/.env*
+**/.DS_Store

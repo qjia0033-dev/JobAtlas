@@ -1,0 +1,3292 @@
+{
+  "node": "24.13.0",
+  "icu": "77.1",
+  "overall": {
+    "name": "合计",
+    "before": {
+      "total": 56,
+      "positive": 42,
+      "negative": 14,
+      "top1": 32,
+      "top3": 37,
+      "mrr3": 0.8174603174603176,
+      "wrong": 7,
+      "empty": 3,
+      "extra": 8,
+      "singleHan": 9,
+      "pending": 56
+    },
+    "now": {
+      "total": 56,
+      "positive": 42,
+      "negative": 14,
+      "top1": 28,
+      "top3": 29,
+      "mrr3": 0.6785714285714286,
+      "wrong": 5,
+      "empty": 9,
+      "extra": 7,
+      "singleHan": 0,
+      "pending": 56
+    }
+  },
+  "groups": [
+    {
+      "name": "原有岗位",
+      "file": "cases.json",
+      "jobs": 4,
+      "rows": [
+        {
+          "position": "数据分析师",
+          "kind": "直接术语",
+          "text": "掌握 SQL 并能统计各渠道成交金额",
+          "factId": "sql",
+          "first": "sql",
+          "candidate": {
+            "id": "sql",
+            "title": "订单统计",
+            "text": "编写 SQL，按周计算不同渠道的成交金额。"
+          },
+          "ranked": [
+            {
+              "id": "sql",
+              "title": "订单统计",
+              "text": "编写 SQL，按周计算不同渠道的成交金额。",
+              "score": 8.437543676087516,
+              "terms": [
+                "统计",
+                "SQL",
+                "渠道",
+                "成交",
+                "交金",
+                "金额"
+              ]
+            },
+            {
+              "id": "survey",
+              "title": "客户反馈",
+              "text": "把售后问卷的开放题归类，统计各类投诉占比。",
+              "score": 2.2979191693197305,
+              "terms": [
+                "统计",
+                "计各"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "sql",
+            "candidate": {
+              "id": "sql",
+              "title": "订单统计",
+              "text": "编写 SQL，按周计算不同渠道的成交金额。"
+            },
+            "ranked": [
+              {
+                "id": "sql",
+                "title": "订单统计",
+                "text": "编写 SQL，按周计算不同渠道的成交金额。",
+                "score": 7.05812760027637,
+                "terms": [
+                  "统计",
+                  "sql",
+                  "渠道",
+                  "成交",
+                  "金额"
+                ]
+              },
+              {
+                "id": "dashboard",
+                "title": "经营看板",
+                "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+                "score": 1.4398422119785987,
+                "terms": [
+                  "并"
+                ]
+              },
+              {
+                "id": "funnel",
+                "title": "注册漏斗",
+                "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+                "score": 1.3297749987186267,
+                "terms": [
+                  "各"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "sql",
+            "title": "订单统计",
+            "text": "编写 SQL，按周计算不同渠道的成交金额。"
+          }
+        },
+        {
+          "position": "数据分析师",
+          "kind": "直接术语",
+          "text": "使用 Power BI 搭建经营看板",
+          "factId": "dashboard",
+          "first": "dashboard",
+          "candidate": {
+            "id": "dashboard",
+            "title": "经营看板",
+            "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。"
+          },
+          "ranked": [
+            {
+              "id": "dashboard",
+              "title": "经营看板",
+              "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+              "score": 7.185866556960374,
+              "terms": [
+                "经营",
+                "营看",
+                "看板",
+                "Power",
+                "BI"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "dashboard",
+            "candidate": {
+              "id": "dashboard",
+              "title": "经营看板",
+              "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。"
+            },
+            "ranked": [
+              {
+                "id": "dashboard",
+                "title": "经营看板",
+                "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+                "score": 5.759368847914395,
+                "terms": [
+                  "经营",
+                  "看板",
+                  "power",
+                  "bi"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "dashboard",
+            "title": "经营看板",
+            "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。"
+          }
+        },
+        {
+          "position": "数据分析师",
+          "kind": "直接术语",
+          "text": "分析注册漏斗中的用户流失",
+          "factId": "funnel",
+          "first": "funnel",
+          "candidate": {
+            "id": "funnel",
+            "title": "注册漏斗",
+            "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。"
+          },
+          "ranked": [
+            {
+              "id": "funnel",
+              "title": "注册漏斗",
+              "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+              "score": 6.925789366759369,
+              "terms": [
+                "注册",
+                "册漏",
+                "漏斗",
+                "用户",
+                "流失"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "funnel",
+            "candidate": {
+              "id": "funnel",
+              "title": "注册漏斗",
+              "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。"
+            },
+            "ranked": [
+              {
+                "id": "funnel",
+                "title": "注册漏斗",
+                "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+                "score": 5.841361784592074,
+                "terms": [
+                  "注册",
+                  "漏斗",
+                  "用户",
+                  "流失"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "funnel",
+            "title": "注册漏斗",
+            "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。"
+          }
+        },
+        {
+          "position": "数据分析师",
+          "kind": "中文改写",
+          "text": "排查账目中多记的款项",
+          "factId": "quality",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "sql",
+            "candidate": {
+              "id": "sql",
+              "title": "订单统计",
+              "text": "编写 SQL，按周计算不同渠道的成交金额。"
+            },
+            "ranked": [
+              {
+                "id": "sql",
+                "title": "订单统计",
+                "text": "编写 SQL，按周计算不同渠道的成交金额。",
+                "score": 0.5925114031415784,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "quality",
+                "title": "数据质检",
+                "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。",
+                "score": 0.5170215584604599,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "survey",
+                "title": "客户反馈",
+                "text": "把售后问卷的开放题归类，统计各类投诉占比。",
+                "score": 0.5170215584604599,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "quality",
+            "title": "数据质检",
+            "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。"
+          }
+        },
+        {
+          "position": "数据分析师",
+          "kind": "中文改写",
+          "text": "将顾客的文字意见按问题类型汇总",
+          "factId": "survey",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "sql",
+            "candidate": {
+              "id": "sql",
+              "title": "订单统计",
+              "text": "编写 SQL，按周计算不同渠道的成交金额。"
+            },
+            "ranked": [
+              {
+                "id": "sql",
+                "title": "订单统计",
+                "text": "编写 SQL，按周计算不同渠道的成交金额。",
+                "score": 2.116445632691932,
+                "terms": [
+                  "按",
+                  "的"
+                ]
+              },
+              {
+                "id": "quality",
+                "title": "数据质检",
+                "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。",
+                "score": 0.5170215584604599,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "survey",
+                "title": "客户反馈",
+                "text": "把售后问卷的开放题归类，统计各类投诉占比。",
+                "score": 0.5170215584604599,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "survey",
+            "title": "客户反馈",
+            "text": "把售后问卷的开放题归类，统计各类投诉占比。"
+          }
+        },
+        {
+          "position": "数据分析师",
+          "kind": "中文改写",
+          "text": "找出新访客在哪一步放弃创建账号",
+          "factId": "funnel",
+          "first": "quality",
+          "candidate": {
+            "id": "quality",
+            "title": "数据质检",
+            "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。"
+          },
+          "ranked": [
+            {
+              "id": "quality",
+              "title": "数据质检",
+              "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。",
+              "score": 1.3287982816264392,
+              "terms": [
+                "找出"
+              ]
+            },
+            {
+              "id": "funnel",
+              "title": "注册漏斗",
+              "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+              "score": 1.2805173589997214,
+              "terms": [
+                "出新"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "funnel",
+            "candidate": {
+              "id": "funnel",
+              "title": "注册漏斗",
+              "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。"
+            },
+            "ranked": [
+              {
+                "id": "funnel",
+                "title": "注册漏斗",
+                "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+                "score": 2.6595499974372534,
+                "terms": [
+                  "新",
+                  "在"
+                ]
+              },
+              {
+                "id": "quality",
+                "title": "数据质检",
+                "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。",
+                "score": 2.6595499974372534,
+                "terms": [
+                  "号",
+                  "找出"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "funnel",
+            "title": "注册漏斗",
+            "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。"
+          }
+        },
+        {
+          "position": "数据分析师",
+          "kind": "无证据",
+          "text": "预测下一季度的区域销售金额",
+          "factId": null,
+          "first": "dashboard",
+          "candidate": {
+            "id": "dashboard",
+            "title": "经营看板",
+            "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。"
+          },
+          "ranked": [
+            {
+              "id": "dashboard",
+              "title": "经营看板",
+              "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+              "score": 4.311519934176225,
+              "terms": [
+                "区域",
+                "域销",
+                "销售"
+              ]
+            },
+            {
+              "id": "sql",
+              "title": "订单统计",
+              "text": "编写 SQL，按周计算不同渠道的成交金额。",
+              "score": 1.4982718461229616,
+              "terms": [
+                "金额"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "dashboard",
+            "candidate": {
+              "id": "dashboard",
+              "title": "经营看板",
+              "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。"
+            },
+            "ranked": [
+              {
+                "id": "dashboard",
+                "title": "经营看板",
+                "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+                "score": 2.8796844239571975,
+                "terms": [
+                  "区域",
+                  "销售"
+                ]
+              },
+              {
+                "id": "sql",
+                "title": "订单统计",
+                "text": "编写 SQL，按周计算不同渠道的成交金额。",
+                "score": 2.116445632691932,
+                "terms": [
+                  "的",
+                  "金额"
+                ]
+              },
+              {
+                "id": "quality",
+                "title": "数据质检",
+                "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。",
+                "score": 0.5170215584604599,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "数据分析师",
+          "kind": "无证据",
+          "text": "熟悉 Kubernetes 集群运维",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "产品设计师",
+          "kind": "直接术语",
+          "text": "使用 Figma 绘制交互原型",
+          "factId": "prototype",
+          "first": "prototype",
+          "candidate": {
+            "id": "prototype",
+            "title": "搜索页面原型",
+            "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。"
+          },
+          "ranked": [
+            {
+              "id": "prototype",
+              "title": "搜索页面原型",
+              "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。",
+              "score": 4.174995846058869,
+              "terms": [
+                "原型",
+                "Figma",
+                "交互"
+              ]
+            },
+            {
+              "id": "icons",
+              "title": "图标交付",
+              "text": "绘制购物车及收银台图标，并按规格导出 SVG 文件。",
+              "score": 1.4191564750358143,
+              "terms": [
+                "绘制"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "prototype",
+            "candidate": {
+              "id": "prototype",
+              "title": "搜索页面原型",
+              "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。"
+            },
+            "ranked": [
+              {
+                "id": "prototype",
+                "title": "搜索页面原型",
+                "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。",
+                "score": 4.137457812752781,
+                "terms": [
+                  "原型",
+                  "figma",
+                  "交互"
+                ]
+              },
+              {
+                "id": "icons",
+                "title": "图标交付",
+                "text": "绘制购物车及收银台图标，并按规格导出 SVG 文件。",
+                "score": 1.3445198658629298,
+                "terms": [
+                  "绘制"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "prototype",
+            "title": "搜索页面原型",
+            "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。"
+          }
+        },
+        {
+          "position": "产品设计师",
+          "kind": "直接术语",
+          "text": "维护组件库和按钮状态规范",
+          "factId": "system",
+          "first": "system",
+          "candidate": {
+            "id": "system",
+            "title": "组件库",
+            "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。"
+          },
+          "ranked": [
+            {
+              "id": "system",
+              "title": "组件库",
+              "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。",
+              "score": 5.676625900143257,
+              "terms": [
+                "组件",
+                "件库",
+                "按钮",
+                "状态"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "system",
+            "candidate": {
+              "id": "system",
+              "title": "组件库",
+              "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。"
+            },
+            "ranked": [
+              {
+                "id": "system",
+                "title": "组件库",
+                "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。",
+                "score": 8.067119195177579,
+                "terms": [
+                  "组",
+                  "件",
+                  "库",
+                  "按钮",
+                  "和",
+                  "状态"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "system",
+            "title": "组件库",
+            "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。"
+          }
+        },
+        {
+          "position": "产品设计师",
+          "kind": "直接术语",
+          "text": "执行可用性测试",
+          "factId": "research",
+          "first": "research",
+          "candidate": {
+            "id": "research",
+            "title": "可用性测试",
+            "text": "观察六位顾客自助结账，记录每一次操作失败的位置。"
+          },
+          "ranked": [
+            {
+              "id": "research",
+              "title": "可用性测试",
+              "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+              "score": 5.260925061239357,
+              "terms": [
+                "可用",
+                "用性",
+                "性测",
+                "测试"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "research",
+            "candidate": {
+              "id": "research",
+              "title": "可用性测试",
+              "text": "观察六位顾客自助结账，记录每一次操作失败的位置。"
+            },
+            "ranked": [
+              {
+                "id": "research",
+                "title": "可用性测试",
+                "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+                "score": 2.8312333720638896,
+                "terms": [
+                  "可用性",
+                  "测试"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "research",
+            "title": "可用性测试",
+            "text": "观察六位顾客自助结账，记录每一次操作失败的位置。"
+          }
+        },
+        {
+          "position": "产品设计师",
+          "kind": "中文改写",
+          "text": "改善浅色背景上小字难以看清的问题",
+          "factId": "contrast",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "contrast",
+            "candidate": {
+              "id": "contrast",
+              "title": "无障碍检查",
+              "text": "检测正文与底色之间的对比度，调深灰色文字。"
+            },
+            "ranked": [
+              {
+                "id": "contrast",
+                "title": "无障碍检查",
+                "text": "检测正文与底色之间的对比度，调深灰色文字。",
+                "score": 0.5653445493502779,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "research",
+                "title": "可用性测试",
+                "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+                "score": 0.5503971317705114,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "prototype",
+                "title": "搜索页面原型",
+                "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。",
+                "score": 0.536219758599548,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "contrast",
+            "title": "无障碍检查",
+            "text": "检测正文与底色之间的对比度，调深灰色文字。"
+          }
+        },
+        {
+          "position": "产品设计师",
+          "kind": "中文改写",
+          "text": "跟踪用户付款时卡在哪一步",
+          "factId": "research",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": {
+            "id": "research",
+            "title": "可用性测试",
+            "text": "观察六位顾客自助结账，记录每一次操作失败的位置。"
+          }
+        },
+        {
+          "position": "产品设计师",
+          "kind": "中文改写",
+          "text": "让不同平台的操作控件保持相同大小",
+          "factId": "system",
+          "first": "research",
+          "candidate": {
+            "id": "research",
+            "title": "可用性测试",
+            "text": "观察六位顾客自助结账，记录每一次操作失败的位置。"
+          },
+          "ranked": [
+            {
+              "id": "research",
+              "title": "可用性测试",
+              "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+              "score": 1.3152312653098392,
+              "terms": [
+                "操作"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "research",
+            "candidate": {
+              "id": "research",
+              "title": "可用性测试",
+              "text": "观察六位顾客自助结账，记录每一次操作失败的位置。"
+            },
+            "ranked": [
+              {
+                "id": "research",
+                "title": "可用性测试",
+                "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+                "score": 1.9660138178024562,
+                "terms": [
+                  "操作",
+                  "的"
+                ]
+              },
+              {
+                "id": "system",
+                "title": "组件库",
+                "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。",
+                "score": 1.3445198658629298,
+                "terms": [
+                  "件"
+                ]
+              },
+              {
+                "id": "contrast",
+                "title": "无障碍检查",
+                "text": "检测正文与底色之间的对比度，调深灰色文字。",
+                "score": 0.5653445493502779,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "system",
+            "title": "组件库",
+            "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。"
+          }
+        },
+        {
+          "position": "产品设计师",
+          "kind": "无证据",
+          "text": "负责搜索页面的前端开发",
+          "factId": null,
+          "first": "prototype",
+          "candidate": {
+            "id": "prototype",
+            "title": "搜索页面原型",
+            "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。"
+          },
+          "ranked": [
+            {
+              "id": "prototype",
+              "title": "搜索页面原型",
+              "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。",
+              "score": 4.694556369615117,
+              "terms": [
+                "搜索",
+                "索页",
+                "页面"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "prototype",
+            "candidate": {
+              "id": "prototype",
+              "title": "搜索页面原型",
+              "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。"
+            },
+            "ranked": [
+              {
+                "id": "prototype",
+                "title": "搜索页面原型",
+                "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。",
+                "score": 5.193917635312967,
+                "terms": [
+                  "搜索",
+                  "页",
+                  "面",
+                  "的"
+                ]
+              },
+              {
+                "id": "contrast",
+                "title": "无障碍检查",
+                "text": "检测正文与底色之间的对比度，调深灰色文字。",
+                "score": 0.5653445493502779,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "research",
+                "title": "可用性测试",
+                "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+                "score": 0.5503971317705114,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "产品设计师",
+          "kind": "无证据",
+          "text": "制作三维角色动画",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "供应链运营",
+          "kind": "直接术语",
+          "text": "管理库存盘点与差异登记",
+          "factId": "inventory",
+          "first": "inventory",
+          "candidate": {
+            "id": "inventory",
+            "title": "库存盘点",
+            "text": "每月核对系统记录与仓库实物数量，并登记差异。"
+          },
+          "ranked": [
+            {
+              "id": "inventory",
+              "title": "库存盘点",
+              "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+              "score": 7.162806464129967,
+              "terms": [
+                "库存",
+                "存盘",
+                "盘点",
+                "登记",
+                "差异"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "inventory",
+            "candidate": {
+              "id": "inventory",
+              "title": "库存盘点",
+              "text": "每月核对系统记录与仓库实物数量，并登记差异。"
+            },
+            "ranked": [
+              {
+                "id": "inventory",
+                "title": "库存盘点",
+                "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+                "score": 8.1885713118002,
+                "terms": [
+                  "库存",
+                  "盘",
+                  "点",
+                  "与",
+                  "登记",
+                  "差异"
+                ]
+              },
+              {
+                "id": "buying",
+                "title": "采购比价",
+                "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+                "score": 0.8084828190866515,
+                "terms": [
+                  "与"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "inventory",
+            "title": "库存盘点",
+            "text": "每月核对系统记录与仓库实物数量，并登记差异。"
+          }
+        },
+        {
+          "position": "供应链运营",
+          "kind": "直接术语",
+          "text": "完成供应商报价对比和采购比价",
+          "factId": "buying",
+          "first": "buying",
+          "candidate": {
+            "id": "buying",
+            "title": "采购比价",
+            "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。"
+          },
+          "ranked": [
+            {
+              "id": "buying",
+              "title": "采购比价",
+              "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+              "score": 9.177143214110407,
+              "terms": [
+                "采购",
+                "购比",
+                "比价",
+                "对比",
+                "供应",
+                "应商",
+                "报价"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "buying",
+            "candidate": {
+              "id": "buying",
+              "title": "采购比价",
+              "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。"
+            },
+            "ranked": [
+              {
+                "id": "buying",
+                "title": "采购比价",
+                "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+                "score": 7.20959758961367,
+                "terms": [
+                  "采购",
+                  "比价",
+                  "对比",
+                  "供应",
+                  "商",
+                  "报价"
+                ]
+              },
+              {
+                "id": "delivery",
+                "title": "物流跟进",
+                "text": "联系承运商追查迟到的包裹，并主动通知收货人。",
+                "score": 0.943898675881562,
+                "terms": [
+                  "商"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "buying",
+            "title": "采购比价",
+            "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。"
+          }
+        },
+        {
+          "position": "供应链运营",
+          "kind": "直接术语",
+          "text": "组织仓库新员工培训",
+          "factId": "packing",
+          "first": "packing",
+          "candidate": {
+            "id": "packing",
+            "title": "发货流程",
+            "text": "编写打包操作手册，并组织仓库新员工实操培训。"
+          },
+          "ranked": [
+            {
+              "id": "packing",
+              "title": "发货流程",
+              "text": "编写打包操作手册，并组织仓库新员工实操培训。",
+              "score": 9.500054857608447,
+              "terms": [
+                "组织",
+                "织仓",
+                "仓库",
+                "库新",
+                "新员",
+                "员工",
+                "培训"
+              ]
+            },
+            {
+              "id": "inventory",
+              "title": "库存盘点",
+              "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+              "score": 0.904687100652485,
+              "terms": [
+                "仓库"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "packing",
+            "candidate": {
+              "id": "packing",
+              "title": "发货流程",
+              "text": "编写打包操作手册，并组织仓库新员工实操培训。"
+            },
+            "ranked": [
+              {
+                "id": "packing",
+                "title": "发货流程",
+                "text": "编写打包操作手册，并组织仓库新员工实操培训。",
+                "score": 6.556453034093161,
+                "terms": [
+                  "组织",
+                  "仓库",
+                  "新",
+                  "员工",
+                  "培训"
+                ]
+              },
+              {
+                "id": "inventory",
+                "title": "库存盘点",
+                "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+                "score": 0.9182647347743381,
+                "terms": [
+                  "仓库"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "packing",
+            "title": "发货流程",
+            "text": "编写打包操作手册，并组织仓库新员工实操培训。"
+          }
+        },
+        {
+          "position": "供应链运营",
+          "kind": "中文改写",
+          "text": "跟催未按期送达的快件",
+          "factId": "delivery",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "returns",
+            "candidate": {
+              "id": "returns",
+              "title": "退货处理",
+              "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。"
+            },
+            "ranked": [
+              {
+                "id": "returns",
+                "title": "退货处理",
+                "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。",
+                "score": 0.7131906496181274,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "delivery",
+                "title": "物流跟进",
+                "text": "联系承运商追查迟到的包裹，并主动通知收货人。",
+                "score": 0.5811265001696093,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "buying",
+                "title": "采购比价",
+                "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+                "score": 0.49775553574570164,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "delivery",
+            "title": "物流跟进",
+            "text": "联系承运商追查迟到的包裹，并主动通知收货人。"
+          }
+        },
+        {
+          "position": "供应链运营",
+          "kind": "中文改写",
+          "text": "检查账面结存是否和现场清点结果一致",
+          "factId": "inventory",
+          "first": "returns",
+          "candidate": {
+            "id": "returns",
+            "title": "退货处理",
+            "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。"
+          },
+          "ranked": [
+            {
+              "id": "returns",
+              "title": "退货处理",
+              "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。",
+              "score": 1.3336502714571103,
+              "terms": [
+                "检查"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "inventory",
+            "candidate": {
+              "id": "inventory",
+              "title": "库存盘点",
+              "text": "每月核对系统记录与仓库实物数量，并登记差异。"
+            },
+            "ranked": [
+              {
+                "id": "inventory",
+                "title": "库存盘点",
+                "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+                "score": 1.4540613154051722,
+                "terms": [
+                  "点"
+                ]
+              },
+              {
+                "id": "returns",
+                "title": "退货处理",
+                "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。",
+                "score": 1.3115838865685192,
+                "terms": [
+                  "检查"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "inventory",
+            "title": "库存盘点",
+            "text": "每月核对系统记录与仓库实物数量，并登记差异。"
+          }
+        },
+        {
+          "position": "供应链运营",
+          "kind": "中文改写",
+          "text": "将逆向入库时发现的残次品隔离",
+          "factId": "returns",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "returns",
+            "candidate": {
+              "id": "returns",
+              "title": "退货处理",
+              "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。"
+            },
+            "ranked": [
+              {
+                "id": "returns",
+                "title": "退货处理",
+                "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。",
+                "score": 2.0247745361866465,
+                "terms": [
+                  "的",
+                  "品"
+                ]
+              },
+              {
+                "id": "delivery",
+                "title": "物流跟进",
+                "text": "联系承运商追查迟到的包裹，并主动通知收货人。",
+                "score": 0.5811265001696093,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "buying",
+                "title": "采购比价",
+                "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+                "score": 0.49775553574570164,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "returns",
+            "title": "退货处理",
+            "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。"
+          }
+        },
+        {
+          "position": "供应链运营",
+          "kind": "无证据",
+          "text": "与供应商谈判并签订采购合同",
+          "factId": null,
+          "first": "buying",
+          "candidate": {
+            "id": "buying",
+            "title": "采购比价",
+            "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。"
+          },
+          "ranked": [
+            {
+              "id": "buying",
+              "title": "采购比价",
+              "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+              "score": 3.933061377475889,
+              "terms": [
+                "采购",
+                "供应",
+                "应商"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "buying",
+            "candidate": {
+              "id": "buying",
+              "title": "采购比价",
+              "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。"
+            },
+            "ranked": [
+              {
+                "id": "buying",
+                "title": "采购比价",
+                "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+                "score": 4.177411546384111,
+                "terms": [
+                  "采购",
+                  "与",
+                  "供应",
+                  "商"
+                ]
+              },
+              {
+                "id": "delivery",
+                "title": "物流跟进",
+                "text": "联系承运商追查迟到的包裹，并主动通知收货人。",
+                "score": 1.5250251760511713,
+                "terms": [
+                  "商",
+                  "并"
+                ]
+              },
+              {
+                "id": "inventory",
+                "title": "库存盘点",
+                "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+                "score": 1.483609284124616,
+                "terms": [
+                  "与",
+                  "并"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "供应链运营",
+          "kind": "无证据",
+          "text": "独立办理出口报关",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "直接术语",
+          "text": "通过 REST API 完成接口集成",
+          "factId": "integration",
+          "first": "integration",
+          "candidate": {
+            "id": "integration",
+            "title": "接口集成",
+            "text": "使用 REST API 将工单系统接入内部通知服务。"
+          },
+          "ranked": [
+            {
+              "id": "integration",
+              "title": "接口集成",
+              "text": "使用 REST API 将工单系统接入内部通知服务。",
+              "score": 7.488465075692266,
+              "terms": [
+                "接口",
+                "口集",
+                "集成",
+                "REST",
+                "API"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "integration",
+            "candidate": {
+              "id": "integration",
+              "title": "接口集成",
+              "text": "使用 REST API 将工单系统接入内部通知服务。"
+            },
+            "ranked": [
+              {
+                "id": "integration",
+                "title": "接口集成",
+                "text": "使用 REST API 将工单系统接入内部通知服务。",
+                "score": 5.924806327454466,
+                "terms": [
+                  "接口",
+                  "集成",
+                  "rest",
+                  "api"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "integration",
+            "title": "接口集成",
+            "text": "使用 REST API 将工单系统接入内部通知服务。"
+          }
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "直接术语",
+          "text": "用 Python 迁移历史数据",
+          "factId": "migration",
+          "first": "migration",
+          "candidate": {
+            "id": "migration",
+            "title": "历史数据迁移",
+            "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。"
+          },
+          "ranked": [
+            {
+              "id": "migration",
+              "title": "历史数据迁移",
+              "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。",
+              "score": 6.931471805599453,
+              "terms": [
+                "历史",
+                "史数",
+                "数据",
+                "迁移",
+                "Python"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "migration",
+            "candidate": {
+              "id": "migration",
+              "title": "历史数据迁移",
+              "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。"
+            },
+            "ranked": [
+              {
+                "id": "migration",
+                "title": "历史数据迁移",
+                "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。",
+                "score": 6.700300432516995,
+                "terms": [
+                  "历史",
+                  "数据",
+                  "迁移",
+                  "用",
+                  "python"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "migration",
+            "title": "历史数据迁移",
+            "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。"
+          }
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "直接术语",
+          "text": "开展需求访谈并绘制流程图",
+          "factId": "discovery",
+          "first": "discovery",
+          "candidate": {
+            "id": "discovery",
+            "title": "需求访谈",
+            "text": "与一线客服座谈，画出工单从受理到关闭的流程图。"
+          },
+          "ranked": [
+            {
+              "id": "discovery",
+              "title": "需求访谈",
+              "text": "与一线客服座谈，画出工单从受理到关闭的流程图。",
+              "score": 6.931471805599453,
+              "terms": [
+                "需求",
+                "求访",
+                "访谈",
+                "流程",
+                "程图"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "discovery",
+            "candidate": {
+              "id": "discovery",
+              "title": "需求访谈",
+              "text": "与一线客服座谈，画出工单从受理到关闭的流程图。"
+            },
+            "ranked": [
+              {
+                "id": "discovery",
+                "title": "需求访谈",
+                "text": "与一线客服座谈，画出工单从受理到关闭的流程图。",
+                "score": 6.700300432516995,
+                "terms": [
+                  "需求",
+                  "访",
+                  "谈",
+                  "流程",
+                  "图"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "discovery",
+            "title": "需求访谈",
+            "text": "与一线客服座谈，画出工单从受理到关闭的流程图。"
+          }
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "中文改写",
+          "text": "交付视频教程和答疑文档",
+          "factId": "handoff",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": {
+            "id": "handoff",
+            "title": "上线交接",
+            "text": "为客服组长录制操作演示，编写常见问题手册。"
+          }
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "中文改写",
+          "text": "组织小范围用户验证并向开发团队报告问题",
+          "factId": "pilot",
+          "first": "handoff",
+          "candidate": {
+            "id": "handoff",
+            "title": "上线交接",
+            "text": "为客服组长录制操作演示，编写常见问题手册。"
+          },
+          "ranked": [
+            {
+              "id": "handoff",
+              "title": "上线交接",
+              "text": "为客服组长录制操作演示，编写常见问题手册。",
+              "score": 1.4398422119785987,
+              "terms": [
+                "问题"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "handoff",
+            "candidate": {
+              "id": "handoff",
+              "title": "上线交接",
+              "text": "为客服组长录制操作演示，编写常见问题手册。"
+            },
+            "ranked": [
+              {
+                "id": "handoff",
+                "title": "上线交接",
+                "text": "为客服组长录制操作演示，编写常见问题手册。",
+                "score": 1.4812015818636164,
+                "terms": [
+                  "问题"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "pilot",
+            "title": "试点验收",
+            "text": "邀请两个业务小组按真实场景试用系统，整理反馈交由研发修复。"
+          }
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "中文改写",
+          "text": "检查换库前后每条信息是否一致",
+          "factId": "migration",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": {
+            "id": "migration",
+            "title": "历史数据迁移",
+            "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。"
+          }
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "无证据",
+          "text": "负责工单系统上线后的全天候故障值守",
+          "factId": null,
+          "first": "integration",
+          "candidate": {
+            "id": "integration",
+            "title": "接口集成",
+            "text": "使用 REST API 将工单系统接入内部通知服务。"
+          },
+          "ranked": [
+            {
+              "id": "integration",
+              "title": "接口集成",
+              "text": "使用 REST API 将工单系统接入内部通知服务。",
+              "score": 3.389330822635273,
+              "terms": [
+                "工单",
+                "单系",
+                "系统"
+              ]
+            },
+            {
+              "id": "handoff",
+              "title": "上线交接",
+              "text": "为客服组长录制操作演示，编写常见问题手册。",
+              "score": 1.4398422119785987,
+              "terms": [
+                "上线"
+              ]
+            },
+            {
+              "id": "discovery",
+              "title": "需求访谈",
+              "text": "与一线客服座谈，画出工单从受理到关闭的流程图。",
+              "score": 0.8754687373538999,
+              "terms": [
+                "工单"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "integration",
+            "candidate": {
+              "id": "integration",
+              "title": "接口集成",
+              "text": "使用 REST API 将工单系统接入内部通知服务。"
+            },
+            "ranked": [
+              {
+                "id": "integration",
+                "title": "接口集成",
+                "text": "使用 REST API 将工单系统接入内部通知服务。",
+                "score": 3.352010141732804,
+                "terms": [
+                  "工",
+                  "单",
+                  "系统"
+                ]
+              },
+              {
+                "id": "discovery",
+                "title": "需求访谈",
+                "text": "与一线客服座谈，画出工单从受理到关闭的流程图。",
+                "score": 2.1863310840726005,
+                "terms": [
+                  "工",
+                  "的"
+                ]
+              },
+              {
+                "id": "handoff",
+                "title": "上线交接",
+                "text": "为客服组长录制操作演示，编写常见问题手册。",
+                "score": 1.4812015818636164,
+                "terms": [
+                  "上线"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "解决方案工程师",
+          "kind": "无证据",
+          "text": "训练大语言模型",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": null
+        }
+      ],
+      "sha256": "6c87feaab67a3c5f5f78cbe5715765a81a139d4654f10b4e3b58a035116dc1cc",
+      "before": {
+        "total": 32,
+        "positive": 24,
+        "negative": 8,
+        "top1": 16,
+        "top3": 20,
+        "mrr3": 0.7430555555555557,
+        "wrong": 5,
+        "empty": 3,
+        "extra": 4,
+        "singleHan": 7,
+        "pending": 32
+      },
+      "now": {
+        "total": 32,
+        "positive": 24,
+        "negative": 8,
+        "top1": 12,
+        "top3": 13,
+        "mrr3": 0.5208333333333334,
+        "wrong": 4,
+        "empty": 8,
+        "extra": 4,
+        "singleHan": 0,
+        "pending": 32
+      }
+    },
+    {
+      "name": "新增岗位",
+      "file": "transfer.json",
+      "jobs": 3,
+      "rows": [
+        {
+          "position": "AI 产品经理",
+          "kind": "直接术语",
+          "text": "组织一线坐席访谈",
+          "factId": "research",
+          "first": "research",
+          "candidate": {
+            "id": "research",
+            "title": "坐席访谈",
+            "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。"
+          },
+          "ranked": [
+            {
+              "id": "research",
+              "title": "坐席访谈",
+              "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。",
+              "score": 3.954336577903164,
+              "terms": [
+                "坐席",
+                "席访",
+                "访谈"
+              ]
+            },
+            {
+              "id": "trial",
+              "title": "灰度试用",
+              "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+              "score": 0.9421189869428139,
+              "terms": [
+                "坐席"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "research",
+            "candidate": {
+              "id": "research",
+              "title": "坐席访谈",
+              "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。"
+            },
+            "ranked": [
+              {
+                "id": "research",
+                "title": "坐席访谈",
+                "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。",
+                "score": 3.992610682757368,
+                "terms": [
+                  "坐席",
+                  "访",
+                  "谈"
+                ]
+              },
+              {
+                "id": "trial",
+                "title": "灰度试用",
+                "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+                "score": 0.9210133537480336,
+                "terms": [
+                  "坐席"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "research",
+            "title": "坐席访谈",
+            "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。"
+          }
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "直接术语",
+          "text": "设计转人工入口和对话记录交接流程",
+          "factId": "design",
+          "first": "design",
+          "candidate": {
+            "id": "design",
+            "title": "人工接管",
+            "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。"
+          },
+          "ranked": [
+            {
+              "id": "design",
+              "title": "人工接管",
+              "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+              "score": 11.5692736531561,
+              "terms": [
+                "人工",
+                "设计",
+                "计转",
+                "转人",
+                "工入",
+                "入口",
+                "对话",
+                "话记",
+                "记录"
+              ]
+            },
+            {
+              "id": "trial",
+              "title": "灰度试用",
+              "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+              "score": 0.9421189869428139,
+              "terms": [
+                "入口"
+              ]
+            },
+            {
+              "id": "research",
+              "title": "坐席访谈",
+              "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。",
+              "score": 0.8701160073021438,
+              "terms": [
+                "记录"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "design",
+            "candidate": {
+              "id": "design",
+              "title": "人工接管",
+              "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。"
+            },
+            "ranked": [
+              {
+                "id": "design",
+                "title": "人工接管",
+                "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+                "score": 8.548308804187768,
+                "terms": [
+                  "人工",
+                  "设计",
+                  "转",
+                  "入口",
+                  "对话",
+                  "记录",
+                  "和"
+                ]
+              },
+              {
+                "id": "trial",
+                "title": "灰度试用",
+                "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+                "score": 0.9210133537480336,
+                "terms": [
+                  "入口"
+                ]
+              },
+              {
+                "id": "feedback",
+                "title": "反馈分析",
+                "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+                "score": 0.8794221837343239,
+                "terms": [
+                  "和"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "design",
+            "title": "人工接管",
+            "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。"
+          }
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "直接术语",
+          "text": "为问答评测标注政策条款",
+          "factId": "review",
+          "first": "review",
+          "candidate": {
+            "id": "review",
+            "title": "问答评测",
+            "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。"
+          },
+          "ranked": [
+            {
+              "id": "review",
+              "title": "问答评测",
+              "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+              "score": 8.541492275861781,
+              "terms": [
+                "问答",
+                "答评",
+                "评测",
+                "标注",
+                "政策",
+                "策条",
+                "条款"
+              ]
+            },
+            {
+              "id": "feedback",
+              "title": "反馈分析",
+              "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+              "score": 0.5440164750409945,
+              "terms": [
+                "政策"
+              ]
+            },
+            {
+              "id": "design",
+              "title": "人工接管",
+              "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+              "score": 0.5198100728885441,
+              "terms": [
+                "政策"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "review",
+            "candidate": {
+              "id": "review",
+              "title": "问答评测",
+              "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。"
+            },
+            "ranked": [
+              {
+                "id": "review",
+                "title": "问答评测",
+                "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+                "score": 8.5123566299755,
+                "terms": [
+                  "问答",
+                  "评",
+                  "测",
+                  "标",
+                  "注",
+                  "政策",
+                  "条款"
+                ]
+              },
+              {
+                "id": "design",
+                "title": "人工接管",
+                "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+                "score": 1.89128179854213,
+                "terms": [
+                  "为",
+                  "政策"
+                ]
+              },
+              {
+                "id": "feedback",
+                "title": "反馈分析",
+                "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+                "score": 0.5414305039974108,
+                "terms": [
+                  "政策"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "review",
+            "title": "问答评测",
+            "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。"
+          }
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "中文改写",
+          "text": "解释为什么用户会给回答差评",
+          "factId": "feedback",
+          "first": "feedback",
+          "candidate": {
+            "id": "feedback",
+            "title": "反馈分析",
+            "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。"
+          },
+          "ranked": [
+            {
+              "id": "feedback",
+              "title": "反馈分析",
+              "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+              "score": 1.3992056918374614,
+              "terms": [
+                "用户"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "feedback",
+            "candidate": {
+              "id": "feedback",
+              "title": "反馈分析",
+              "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。"
+            },
+            "ranked": [
+              {
+                "id": "feedback",
+                "title": "反馈分析",
+                "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+                "score": 1.3925545965690018,
+                "terms": [
+                  "用户"
+                ]
+              },
+              {
+                "id": "review",
+                "title": "问答评测",
+                "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+                "score": 1.3323866111195493,
+                "terms": [
+                  "评"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "feedback",
+            "title": "反馈分析",
+            "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。"
+          }
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "中文改写",
+          "text": "先向一组同事开放功能并追踪使用情况",
+          "factId": "trial",
+          "first": "trial",
+          "candidate": {
+            "id": "trial",
+            "title": "灰度试用",
+            "text": "先在夜班小组开放新入口，按日统计坐席使用次数。"
+          },
+          "ranked": [
+            {
+              "id": "trial",
+              "title": "灰度试用",
+              "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+              "score": 2.98366848152762,
+              "terms": [
+                "开放",
+                "使用"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "trial",
+            "candidate": {
+              "id": "trial",
+              "title": "灰度试用",
+              "text": "先在夜班小组开放新入口，按日统计坐席使用次数。"
+            },
+            "ranked": [
+              {
+                "id": "trial",
+                "title": "灰度试用",
+                "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+                "score": 2.9168274418938744,
+                "terms": [
+                  "开放",
+                  "使用"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "trial",
+            "title": "灰度试用",
+            "text": "先在夜班小组开放新入口，按日统计坐席使用次数。"
+          }
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "中文改写",
+          "text": "核查回答里引用的退费规定对不对",
+          "factId": "review",
+          "first": "review",
+          "candidate": {
+            "id": "review",
+            "title": "问答评测",
+            "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。"
+          },
+          "ranked": [
+            {
+              "id": "review",
+              "title": "问答评测",
+              "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+              "score": 1.336947033828873,
+              "terms": [
+                "引用"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "review",
+            "candidate": {
+              "id": "review",
+              "title": "问答评测",
+              "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。"
+            },
+            "ranked": [
+              {
+                "id": "review",
+                "title": "问答评测",
+                "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+                "score": 1.8504235743777537,
+                "terms": [
+                  "的",
+                  "引用"
+                ]
+              },
+              {
+                "id": "feedback",
+                "title": "反馈分析",
+                "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+                "score": 0.5414305039974108,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "design",
+                "title": "人工接管",
+                "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+                "score": 0.5294754634282826,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "review",
+            "title": "问答评测",
+            "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。"
+          }
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "无证据",
+          "text": "对退款时效做随机对照实验",
+          "factId": null,
+          "first": "research",
+          "candidate": {
+            "id": "research",
+            "title": "坐席访谈",
+            "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。"
+          },
+          "ranked": [
+            {
+              "id": "research",
+              "title": "坐席访谈",
+              "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。",
+              "score": 0.5357010058233161,
+              "terms": [
+                "退款"
+              ]
+            },
+            {
+              "id": "design",
+              "title": "人工接管",
+              "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+              "score": 0.5198100728885441,
+              "terms": [
+                "退款"
+              ]
+            },
+            {
+              "id": "review",
+              "title": "问答评测",
+              "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+              "score": 0.5198100728885441,
+              "terms": [
+                "退款"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "research",
+            "candidate": {
+              "id": "research",
+              "title": "坐席访谈",
+              "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。"
+            },
+            "ranked": [
+              {
+                "id": "research",
+                "title": "坐席访谈",
+                "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。",
+                "score": 0.5414305039974108,
+                "terms": [
+                  "退款"
+                ]
+              },
+              {
+                "id": "design",
+                "title": "人工接管",
+                "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+                "score": 0.5294754634282826,
+                "terms": [
+                  "退款"
+                ]
+              },
+              {
+                "id": "review",
+                "title": "问答评测",
+                "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+                "score": 0.5180369632582045,
+                "terms": [
+                  "退款"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "AI 产品经理",
+          "kind": "无证据",
+          "text": "能独立完成模型训练与量化",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "直接术语",
+          "text": "使用 Python 对接 REST API",
+          "factId": "source",
+          "first": "source",
+          "candidate": {
+            "id": "source",
+            "title": "接入订单系统",
+            "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。"
+          },
+          "ranked": [
+            {
+              "id": "source",
+              "title": "接入订单系统",
+              "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+              "score": 5.968969816904406,
+              "terms": [
+                "使用",
+                "Python",
+                "REST",
+                "API"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "source",
+            "candidate": {
+              "id": "source",
+              "title": "接入订单系统",
+              "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。"
+            },
+            "ranked": [
+              {
+                "id": "source",
+                "title": "接入订单系统",
+                "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+                "score": 6.5978715582711365,
+                "terms": [
+                  "接",
+                  "使用",
+                  "python",
+                  "rest",
+                  "api"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "source",
+            "title": "接入订单系统",
+            "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。"
+          }
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "直接术语",
+          "text": "使用 Docker Compose 完成服务部署",
+          "factId": "deploy",
+          "first": "deploy",
+          "candidate": {
+            "id": "deploy",
+            "title": "客户机房部署",
+            "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。"
+          },
+          "ranked": [
+            {
+              "id": "deploy",
+              "title": "客户机房部署",
+              "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+              "score": 5.38142995158753,
+              "terms": [
+                "部署",
+                "Docker",
+                "Compose",
+                "服务"
+              ]
+            },
+            {
+              "id": "source",
+              "title": "接入订单系统",
+              "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+              "score": 1.4922424542261015,
+              "terms": [
+                "使用"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "deploy",
+            "candidate": {
+              "id": "deploy",
+              "title": "客户机房部署",
+              "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。"
+            },
+            "ranked": [
+              {
+                "id": "deploy",
+                "title": "客户机房部署",
+                "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+                "score": 5.396350614458738,
+                "terms": [
+                  "部署",
+                  "docker",
+                  "compose",
+                  "服务"
+                ]
+              },
+              {
+                "id": "source",
+                "title": "接入订单系统",
+                "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+                "score": 1.3195743116542273,
+                "terms": [
+                  "使用"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "deploy",
+            "title": "客户机房部署",
+            "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。"
+          }
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "直接术语",
+          "text": "利用接口日志定位慢查询",
+          "factId": "logs",
+          "first": "logs",
+          "candidate": {
+            "id": "logs",
+            "title": "超时排查",
+            "text": "按请求编号关联接口日志和数据库查询记录，定位慢查询。"
+          },
+          "ranked": [
+            {
+              "id": "logs",
+              "title": "超时排查",
+              "text": "按请求编号关联接口日志和数据库查询记录，定位慢查询。",
+              "score": 10.095375897097504,
+              "terms": [
+                "接口",
+                "口日",
+                "日志",
+                "查询",
+                "定位",
+                "位慢",
+                "慢查"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "logs",
+            "candidate": {
+              "id": "logs",
+              "title": "超时排查",
+              "text": "按请求编号关联接口日志和数据库查询记录，定位慢查询。"
+            },
+            "ranked": [
+              {
+                "id": "logs",
+                "title": "超时排查",
+                "text": "按请求编号关联接口日志和数据库查询记录，定位慢查询。",
+                "score": 7.419955567898596,
+                "terms": [
+                  "接口",
+                  "日志",
+                  "查询",
+                  "定位",
+                  "慢"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "logs",
+            "title": "超时排查",
+            "text": "按请求编号关联接口日志和数据库查询记录，定位慢查询。"
+          }
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "中文改写",
+          "text": "验证门店员工只能查看权限内的资料",
+          "factId": "access",
+          "first": "access",
+          "candidate": {
+            "id": "access",
+            "title": "权限验收",
+            "text": "按门店与区域经理两种身份核对各自可见的客户记录。"
+          },
+          "ranked": [
+            {
+              "id": "access",
+              "title": "权限验收",
+              "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+              "score": 2.73559346871842,
+              "terms": [
+                "权限",
+                "门店"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "access",
+            "candidate": {
+              "id": "access",
+              "title": "权限验收",
+              "text": "按门店与区域经理两种身份核对各自可见的客户记录。"
+            },
+            "ranked": [
+              {
+                "id": "access",
+                "title": "权限验收",
+                "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+                "score": 4.23678099751209,
+                "terms": [
+                  "权限",
+                  "门",
+                  "店"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "access",
+            "title": "权限验收",
+            "text": "按门店与区域经理两种身份核对各自可见的客户记录。"
+          }
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "中文改写",
+          "text": "避免同一笔订单被反复导入",
+          "factId": "source",
+          "first": "source",
+          "candidate": {
+            "id": "source",
+            "title": "接入订单系统",
+            "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。"
+          },
+          "ranked": [
+            {
+              "id": "source",
+              "title": "接入订单系统",
+              "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+              "score": 1.4288766271220612,
+              "terms": [
+                "订单"
+              ]
+            },
+            {
+              "id": "training",
+              "title": "系统交接",
+              "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。",
+              "score": 0.8637871678413941,
+              "terms": [
+                "订单"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "source",
+            "candidate": {
+              "id": "source",
+              "title": "接入订单系统",
+              "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。"
+            },
+            "ranked": [
+              {
+                "id": "source",
+                "title": "接入订单系统",
+                "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+                "score": 1.3402406471766506,
+                "terms": [
+                  "订单"
+                ]
+              },
+              {
+                "id": "training",
+                "title": "系统交接",
+                "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。",
+                "score": 0.9356811068443975,
+                "terms": [
+                  "订单"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "source",
+            "title": "接入订单系统",
+            "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。"
+          }
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "中文改写",
+          "text": "教客户导出明细并提供书面指引",
+          "factId": "training",
+          "first": "training",
+          "candidate": {
+            "id": "training",
+            "title": "系统交接",
+            "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。"
+          },
+          "ranked": [
+            {
+              "id": "training",
+              "title": "系统交接",
+              "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。",
+              "score": 1.36779673435921,
+              "terms": [
+                "导出"
+              ]
+            },
+            {
+              "id": "deploy",
+              "title": "客户机房部署",
+              "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+              "score": 1.1791033538254903,
+              "terms": [
+                "客户"
+              ]
+            },
+            {
+              "id": "access",
+              "title": "权限验收",
+              "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+              "score": 0.8637871678413941,
+              "terms": [
+                "客户"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "deploy",
+            "candidate": {
+              "id": "deploy",
+              "title": "客户机房部署",
+              "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。"
+            },
+            "ranked": [
+              {
+                "id": "deploy",
+                "title": "客户机房部署",
+                "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+                "score": 2.5304575969220147,
+                "terms": [
+                  "客户",
+                  "并"
+                ]
+              },
+              {
+                "id": "training",
+                "title": "系统交接",
+                "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。",
+                "score": 1.4816399339916737,
+                "terms": [
+                  "导出"
+                ]
+              },
+              {
+                "id": "access",
+                "title": "权限验收",
+                "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+                "score": 0.891866694973432,
+                "terms": [
+                  "客户"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "training",
+            "title": "系统交接",
+            "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。"
+          }
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "无证据",
+          "text": "精通 C++ 图形编程",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": null,
+            "candidate": null,
+            "ranked": []
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "客户现场开发工程师",
+          "kind": "无证据",
+          "text": "维护客户机房的物理服务器",
+          "factId": null,
+          "first": "deploy",
+          "candidate": {
+            "id": "deploy",
+            "title": "客户机房部署",
+            "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。"
+          },
+          "ranked": [
+            {
+              "id": "deploy",
+              "title": "客户机房部署",
+              "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+              "score": 6.25865319112905,
+              "terms": [
+                "客户",
+                "户机",
+                "机房",
+                "服务"
+              ]
+            },
+            {
+              "id": "access",
+              "title": "权限验收",
+              "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+              "score": 0.8637871678413941,
+              "terms": [
+                "客户"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "deploy",
+            "candidate": {
+              "id": "deploy",
+              "title": "客户机房部署",
+              "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。"
+            },
+            "ranked": [
+              {
+                "id": "deploy",
+                "title": "客户机房部署",
+                "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+                "score": 6.2718281814468195,
+                "terms": [
+                  "客户",
+                  "机",
+                  "房",
+                  "服务"
+                ]
+              },
+              {
+                "id": "access",
+                "title": "权限验收",
+                "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+                "score": 2.3041270274774623,
+                "terms": [
+                  "的",
+                  "客户"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "直接术语",
+          "text": "负责分店排班和轮休",
+          "factId": "shift",
+          "first": "shift",
+          "candidate": {
+            "id": "shift",
+            "title": "排班",
+            "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。"
+          },
+          "ranked": [
+            {
+              "id": "shift",
+              "title": "排班",
+              "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+              "score": 6.227806230229954,
+              "terms": [
+                "排班",
+                "分店",
+                "和轮",
+                "轮休"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "shift",
+            "candidate": {
+              "id": "shift",
+              "title": "排班",
+              "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。"
+            },
+            "ranked": [
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 7.262731576903334,
+                "terms": [
+                  "排班",
+                  "分",
+                  "店",
+                  "和",
+                  "轮",
+                  "休"
+                ]
+              },
+              {
+                "id": "closing",
+                "title": "闭店交接",
+                "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。",
+                "score": 0.8714630339293017,
+                "terms": [
+                  "店"
+                ]
+              },
+              {
+                "id": "supplies",
+                "title": "补货计划",
+                "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。",
+                "score": 0.8519720615004651,
+                "terms": [
+                  "和"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "shift",
+            "title": "排班",
+            "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。"
+          }
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "直接术语",
+          "text": "根据预订人数做补货计划",
+          "factId": "supplies",
+          "first": "supplies",
+          "candidate": {
+            "id": "supplies",
+            "title": "补货计划",
+            "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。"
+          },
+          "ranked": [
+            {
+              "id": "supplies",
+              "title": "补货计划",
+              "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。",
+              "score": 8.112187795395956,
+              "terms": [
+                "补货",
+                "货计",
+                "计划",
+                "预订",
+                "订人",
+                "人数"
+              ]
+            },
+            {
+              "id": "shift",
+              "title": "排班",
+              "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+              "score": 1.4276419974084706,
+              "terms": [
+                "根据"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "supplies",
+            "candidate": {
+              "id": "supplies",
+              "title": "补货计划",
+              "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。"
+            },
+            "ranked": [
+              {
+                "id": "supplies",
+                "title": "补货计划",
+                "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。",
+                "score": 5.396350614458738,
+                "terms": [
+                  "补货",
+                  "计划",
+                  "预订",
+                  "人数"
+                ]
+              },
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 1.3799513772611827,
+                "terms": [
+                  "根据"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "supplies",
+            "title": "补货计划",
+            "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。"
+          }
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "直接术语",
+          "text": "闭店后清点现金并登记差额",
+          "factId": "closing",
+          "first": "closing",
+          "candidate": {
+            "id": "closing",
+            "title": "闭店交接",
+            "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。"
+          },
+          "ranked": [
+            {
+              "id": "closing",
+              "title": "闭店交接",
+              "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。",
+              "score": 6.642883156792692,
+              "terms": [
+                "闭店",
+                "清点",
+                "点现",
+                "现金",
+                "差额"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "closing",
+            "candidate": {
+              "id": "closing",
+              "title": "闭店交接",
+              "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。"
+            },
+            "ranked": [
+              {
+                "id": "closing",
+                "title": "闭店交接",
+                "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。",
+                "score": 9.51414598809382,
+                "terms": [
+                  "闭",
+                  "店",
+                  "后",
+                  "清",
+                  "点",
+                  "现金",
+                  "差额",
+                  "并"
+                ]
+              },
+              {
+                "id": "discount",
+                "title": "周末促销",
+                "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。",
+                "score": 0.891866694973432,
+                "terms": [
+                  "并"
+                ]
+              },
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 0.8714630339293017,
+                "terms": [
+                  "店"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "closing",
+            "title": "闭店交接",
+            "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。"
+          }
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "中文改写",
+          "text": "统计顾客实际用了几张券",
+          "factId": "discount",
+          "first": "discount",
+          "candidate": {
+            "id": "discount",
+            "title": "周末促销",
+            "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。"
+          },
+          "ranked": [
+            {
+              "id": "discount",
+              "title": "周末促销",
+              "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。",
+              "score": 2.7040625984653186,
+              "terms": [
+                "统计",
+                "实际"
+              ]
+            },
+            {
+              "id": "service",
+              "title": "投诉处理",
+              "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+              "score": 1.482929338099849,
+              "terms": [
+                "顾客"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "discount",
+            "candidate": {
+              "id": "discount",
+              "title": "周末促销",
+              "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。"
+            },
+            "ranked": [
+              {
+                "id": "discount",
+                "title": "周末促销",
+                "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。",
+                "score": 5.649041330016121,
+                "terms": [
+                  "券",
+                  "统计",
+                  "实际",
+                  "张"
+                ]
+              },
+              {
+                "id": "service",
+                "title": "投诉处理",
+                "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+                "score": 1.4122603325040302,
+                "terms": [
+                  "顾客"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "discount",
+            "title": "周末促销",
+            "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。"
+          }
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "中文改写",
+          "text": "解决外卖少送东西的客诉",
+          "factId": "service",
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "service",
+            "candidate": {
+              "id": "service",
+              "title": "投诉处理",
+              "text": "接听顾客来电，核实漏送的商品，协调骑手补送。"
+            },
+            "ranked": [
+              {
+                "id": "service",
+                "title": "投诉处理",
+                "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+                "score": 2.822424560601274,
+                "terms": [
+                  "送",
+                  "的"
+                ]
+              },
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 0.8714630339293017,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "service",
+            "title": "投诉处理",
+            "text": "接听顾客来电，核实漏送的商品，协调骑手补送。"
+          }
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "中文改写",
+          "text": "交班前核实钱箱里的钱和账面是否一致",
+          "factId": "closing",
+          "first": "service",
+          "candidate": {
+            "id": "service",
+            "title": "投诉处理",
+            "text": "接听顾客来电，核实漏送的商品，协调骑手补送。"
+          },
+          "ranked": [
+            {
+              "id": "service",
+              "title": "投诉处理",
+              "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+              "score": 1.482929338099849,
+              "terms": [
+                "核实"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "service",
+            "candidate": {
+              "id": "service",
+              "title": "投诉处理",
+              "text": "接听顾客来电，核实漏送的商品，协调骑手补送。"
+            },
+            "ranked": [
+              {
+                "id": "service",
+                "title": "投诉处理",
+                "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+                "score": 2.3041270274774623,
+                "terms": [
+                  "核实",
+                  "的"
+                ]
+              },
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 1.7429260678586034,
+                "terms": [
+                  "的",
+                  "和"
+                ]
+              },
+              {
+                "id": "supplies",
+                "title": "补货计划",
+                "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。",
+                "score": 0.8519720615004651,
+                "terms": [
+                  "和"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": {
+            "id": "closing",
+            "title": "闭店交接",
+            "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。"
+          }
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "无证据",
+          "text": "签订新店的租赁合同",
+          "factId": null,
+          "first": null,
+          "candidate": null,
+          "ranked": [],
+          "baseline": {
+            "first": "service",
+            "candidate": {
+              "id": "service",
+              "title": "投诉处理",
+              "text": "接听顾客来电，核实漏送的商品，协调骑手补送。"
+            },
+            "ranked": [
+              {
+                "id": "service",
+                "title": "投诉处理",
+                "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+                "score": 0.891866694973432,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 0.8714630339293017,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        },
+        {
+          "position": "连锁门店运营",
+          "kind": "无证据",
+          "text": "负责优惠券系统的开发",
+          "factId": null,
+          "first": "discount",
+          "candidate": {
+            "id": "discount",
+            "title": "周末促销",
+            "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。"
+          },
+          "ranked": [
+            {
+              "id": "discount",
+              "title": "周末促销",
+              "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。",
+              "score": 2.7040625984653186,
+              "terms": [
+                "优惠",
+                "惠券"
+              ]
+            }
+          ],
+          "baseline": {
+            "first": "discount",
+            "candidate": {
+              "id": "discount",
+              "title": "周末促销",
+              "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。"
+            },
+            "ranked": [
+              {
+                "id": "discount",
+                "title": "周末促销",
+                "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。",
+                "score": 2.8245206650080603,
+                "terms": [
+                  "优惠",
+                  "券"
+                ]
+              },
+              {
+                "id": "service",
+                "title": "投诉处理",
+                "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+                "score": 0.891866694973432,
+                "terms": [
+                  "的"
+                ]
+              },
+              {
+                "id": "shift",
+                "title": "排班",
+                "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+                "score": 0.8714630339293017,
+                "terms": [
+                  "的"
+                ]
+              }
+            ]
+          },
+          "status": "pending",
+          "expected": null
+        }
+      ],
+      "sha256": "af5637f335c3a98106e6033a775077e5402500b3fd6107d3e45ce3f8a2e4d7c9",
+      "before": {
+        "total": 24,
+        "positive": 18,
+        "negative": 6,
+        "top1": 16,
+        "top3": 17,
+        "mrr3": 0.9166666666666666,
+        "wrong": 2,
+        "empty": 0,
+        "extra": 4,
+        "singleHan": 2,
+        "pending": 24
+      },
+      "now": {
+        "total": 24,
+        "positive": 18,
+        "negative": 6,
+        "top1": 16,
+        "top3": 16,
+        "mrr3": 0.8888888888888888,
+        "wrong": 1,
+        "empty": 1,
+        "extra": 3,
+        "singleHan": 0,
+        "pending": 24
+      }
+    }
+  ]
+}

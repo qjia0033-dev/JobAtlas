@@ -1050,6 +1050,18 @@
           font-size: 1rem;
         }
       }
+
+.watchTour,#tour button{display:inline-flex;align-items:center;gap:8px;color:#303030;background:none;border:0;font:inherit;font-size:14px;cursor:pointer;padding:0;min-height:44px}
+.watchTour:hover,#tour button:hover{text-decoration:underline;text-underline-offset:4px}
+.watchTour{margin-top:10px}
+#tour{position:fixed;inset:0;width:min(94vw,1180px);height:fit-content;max-height:95dvh;padding:0;background:#fff;color:#151515;border:0;border-radius:10px;margin:auto;overflow:auto}
+#tour::backdrop{background:rgba(0,0,0,.66)}
+#tour>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px;font-size:14px}
+#tour video{display:block;width:100%;max-height:calc(94dvh - 55px);background:#111}
+#tour p{padding:16px}
+@media (max-width:760px){.watchTour{font-size:13px;margin-top:2px}#tour>div{padding:0 10px;font-size:12px}}
+@media print{.watchTour,#tour{display:none!important}}
+
     </style>
   </head>
   <body>
@@ -1102,8 +1114,9 @@
                 >
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" /></svg></a
-              ><small><a href="#preparation" id="tryExample">打开示例</a></small>
+              ><small><a href="#preparation" id="tryExample">练一道题</a></small>
             </div>
+            <button class="watchTour" type="button" aria-haspopup="dialog" aria-controls="tour" data-watch><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="9"/><path d="M8 6.4 13.2 10 8 13.6Z" fill="currentColor" stroke="none"/></svg>看两分钟操作</button>
           </div>
           <div class="chart" role="group" aria-label="面试练习主题">
             <svg viewBox="0 0 680 480" aria-hidden="true">
@@ -1272,7 +1285,7 @@
       <footer class="credit">
         <span>江倩　独立设计与开发</span>
         <div>
-          <span class="disclaimer">虚构示例<span>，仅供练习</span></span>
+          <span class="disclaimer">AI 产品经理 · 示例</span>
           <button
             id="preview"
             type="button"
@@ -1312,6 +1325,7 @@
         </div>
       </footer>
     </div>
+    <dialog id="tour" aria-labelledby="tourTitle"><div><strong id="tourTitle">JobAtlas　/　操作视频</strong><form method="dialog"><button aria-label="关闭视频">关闭　×</button></form></div><video data-file="https://qjia0033-dev.github.io/JobAtlas/docs/walkthrough.mp4" preload="none" controls playsinline aria-label="JobAtlas 中文操作视频"></video></dialog>
     <div class="shell" hidden>
       <header>
         <div class="identity">
@@ -1337,7 +1351,7 @@
         <section class="intro" aria-labelledby="name">
           <h1 id="name">JobAtlas</h1>
           <h2>岗位题图</h2>
-          <p class="summary">一条岗位要求，一道面试题。练完后用记忆点回想你的回答。</p>
+          <p class="summary">给每份申请留下投递时的简历。面试前，按这份简历练习。</p>
           <a href="#workspace" class="start" aria-controls="demo">进入工作区</a>
           <div class="meta">
             <p><span>江倩独立完成</span>产品设计、交互、开发与测试</p>
@@ -1357,7 +1371,7 @@
               记忆图谱
             </button>
             <button role="tab" id="check" aria-selected="false" aria-controls="check-panel" tabindex="-1">
-              检索评估
+              匹配测试
             </button>
           </div>
           <figure role="tabpanel" id="graph-panel" aria-labelledby="graph">
@@ -1369,7 +1383,7 @@
               />
             </button>
             <figcaption>
-              我按岗位拆解要求，把每道题和简历原文连起来。图里可以拖动、缩放，点连线就能核对依据。
+              选一道面试题，沿线就能查到岗位要求和简历原文。换一个岗位，面试题也跟着换。
             </figcaption>
           </figure>
           <figure role="tabpanel" id="source-panel" aria-labelledby="source" hidden>
@@ -1408,15 +1422,15 @@
             </figcaption>
           </figure>
           <figure role="tabpanel" id="check-panel" aria-labelledby="check" hidden>
-            <button class="picture fit" aria-label="放大检索评估截图">
+            <button class="picture fit" aria-label="放大简历核对截图">
               <img
                 loading="lazy"
-                alt="BM25 检索结果把搜索页原型误当成前端开发的候选经历"
-                src="docs/images/evaluation.png"
+                alt="改搜「重复录入」，在简历里找回逐条核对流水号的经历"
+                src="docs/images/matching.png"
               />
             </button>
             <figcaption>
-              我用 32 条要求实测 BM25。8 条没有依据，仍有 4 条返回候选，因此保留人工核对。
+              岗位写「多记的款项」，简历写「重复录入」。搜后面四个字，就能找到核对流水号的项目。
             </figcaption>
           </figure>
         </section>
@@ -1424,26 +1438,24 @@
       <section class="engineering" aria-label="独立开发内容">
         <h2>我做了什么</h2>
         <div>
-          <h3>产品与交互</h3>
-          <p>我把投递、练习、复习按岗位串起来。求职者能沿着一道题找回投递时的简历，也能从原句反查追问。</p>
+          <h3>每次投了哪一版</h3>
+          <p>同一份简历常常要改好几版。我在记录投递时存一份副本，让面试题始终对应发给这家公司的那份简历。</p>
         </div>
         <div>
-          <h3>检索与题图</h3>
+          <h3>题目怎么来</h3>
           <p>
-            我在浏览器里解析 PDF、DOCX 和 TXT，用 BM25
-            检索候选原文，再通过带出处的连线展示关联。待核对的内容用虚线标出。
+            浏览器在本机读简历，把相同的字词画出来。选好经历后，主问题和追问就用这段经历来出题。
           </p>
         </div>
         <div>
-          <h3>验证与交付</h3>
+          <h3>换个说法再查</h3>
           <p>
-            我用 32 条标注样本测检索，用 Playwright
-            验证跨岗位隔离。九个虚构岗位各有四组定制题。自填岗位按要求和核对状态生成练习。
+            我用 56 项要求测试。过去只对上单个汉字就推荐的情况有 9 次，现在是 0 次。有经历却没找到的情况从 3 次增到 9 次，所以我加了换词查找。
           </p>
         </div>
       </section>
       <footer>
-        <span>支持自填岗位。示例内容虚构，练习和简历只保存在当前浏览器。</span
+        <span>简历和练习保存在当前浏览器，可导出备份。</span
         ><a
           data-repository
           href="https://github.com/qjia0033-dev/JobAtlas/blob/main/ENGINEERING.md"
@@ -1689,6 +1701,28 @@
         if (event.data === 'jobatlas:view-project') location.hash = 'case'
         if (event.data === 'jobatlas:view-home') location.hash = 'home'
       })
+
+// Load video only on request. Closing the dialog stops playback.
+const walkthrough = document.querySelector('#tour')
+const player = walkthrough.querySelector('video')
+for (const button of document.querySelectorAll('[data-watch]')) {
+  button.addEventListener('click', () => {
+    if (!player.getAttribute('src')) player.src = player.dataset.file
+    walkthrough.showModal()
+    player.play().catch(error => {
+      if (error.name !== 'AbortError') {
+        const message = document.createElement('p')
+        message.setAttribute('role', 'alert')
+        message.textContent = '视频未能播放，请检查网络后重新打开。'
+        walkthrough.querySelector('[role=alert]')?.remove()
+        walkthrough.append(message)
+      }
+    })
+  })
+}
+player.addEventListener('playing',()=>walkthrough.querySelector('[role=alert]')?.remove())
+walkthrough.addEventListener('close', () => player.pause())
+
       window.addEventListener('hashchange', route)
       route()
     </script>

@@ -1664,3 +1664,30 @@
   max-height: 10em;
   overflow: auto;
 }
+
+.sheetLine {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+#verify { display:grid; gap:12px; }
+#verify p { margin:0 0 4px }
+#verify .choice { margin:0; padding:14px; align-items:start; gap:12px; line-height:1.55 }
+#verify .choice input { margin-top:3px; flex-shrink:0; accent-color:currentColor }
+#verify .choice small { display:block; white-space:pre-wrap; margin-top:5px; color:var(--text);line-height:1.75 }
+#verify .choice:has(:checked) { border-color:var(--text); background:var(--side) }
+#verify details .choice {margin-bottom:10px}
+#verify .terms {background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:600}
+#verify .gapChoice{color:var(--muted)}
+#verify button[type=submit] {justify-self:end; min-width:100px}
+.evaluation summary small,.evaluation .quote small {display:block;margin-top:6px}
+.evaluation .quote, .evaluation p {font-size:14px;line-height:1.7}
+.evaluation .quote {border-color:var(--text)}
+@media(max-width:520px){.evaluation dl {gap:5px;font-size:12px}.evaluation dd {font-size:18px}}
+
+#verify .ranked {display:grid;gap:10px;min-width:0}
+#verify .ranked p {font-size:14px;color:var(--muted)}
+#verify .choice span{min-width:0;overflow-wrap:anywhere}
+#findExperience {width:100%;min-width:0}

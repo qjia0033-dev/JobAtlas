@@ -1,34 +1,37 @@
-# JobAtlas · 求职工作区
+# JobAtlas ｜ 求职工作区
 
-导入简历，粘贴岗位要求，按每份申请准备面试、跟进投递。
+同一份简历改了几版，面试前怎么找回投给这家公司的那一份？我把简历、面试题和上次写到一半的回答都存在这份申请里。
 
-**[进入工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace)**　·　[看 AI 产品经理示例](https://qjia0033-dev.github.io/JobAtlas/#preparation)　·　[下载离线版](https://github.com/qjia0033-dev/JobAtlas/raw/refs/heads/main/demo/JobAtlas.html)
+**[打开工作区](https://qjia0033-dev.github.io/JobAtlas/#workspace)**　·　[练一道 AI 产品经理面试题](https://qjia0033-dev.github.io/JobAtlas/#preparation)　·　[看两分钟操作](https://qjia0033-dev.github.io/JobAtlas/docs/walkthrough.mp4)　·　[下载离线版](https://github.com/qjia0033-dev/JobAtlas/raw/refs/heads/main/demo/JobAtlas.html)
 
-[![准备第一份申请，左边填岗位要求，右边导入自己的简历](docs/images/application.png)](https://qjia0033-dev.github.io/JobAtlas/#workspace)
+[![从 AI 产品经理的岗位要求找到面试题和简历原文](docs/images/network.png)](https://qjia0033-dev.github.io/JobAtlas/#preparation)
 
-## 每次申请都能找回当时的简历
+## 岗位写「多记的款项」，简历写「重复录入」
 
-- **投递前**　导入 PDF、DOCX、TXT 或粘贴经历。岗位要求每行一条，逐条核对简历原文，缺少依据的可以标成「待补充」。
-- **准备面试**　从岗位题图选一条要求，沿线查看关联经历，练习主问题和追问。草稿自动保存，完成的回答会进入记忆图谱。
-- **投递后**　在看板记录进度、截止日和跟进备注。首次记录投递会锁定当时的简历。以后改稿，旧申请仍能接着练。
+旧版把「订单统计」排在第一位。查了匹配记录，两段话只对上了一个「的」字。我改了中文查找方式，还让求职者自己换词查。输入「重复录入」，就能选中核对流水号的那段经历。
 
-免登录。资料以明文保存在当前浏览器。换设备或清除浏览器数据前，请在「使用与隐私」导出备份。工作区不代投简历。
+<img src="docs/images/matching.png" alt="改搜重复录入，选中真正查过重复交易的经历" width="530">
 
-## 我做了哪些设计
+我用 7 份模拟简历、56 项岗位要求[比较了两版检索](eval/README.md)。只靠单个汉字推荐经历的情况从 9 次降到 0 次。有相关经历的 42 项要求中，第一条选对的次数从 32 次降到 28 次，漏掉的从 3 次增至 9 次。遇到换了说法的经历，可以展开其他段落，或重新搜索。
 
-**江倩**　独立完成产品设计、UI/UX、开发与测试
+## 从投递到面试
 
-| 我遇到的问题 | 实现与验证 |
-| --- | --- |
-| 检索到的经历真的符合岗位要求吗？ | [32 条虚构岗位要求的测试](eval/README.md)中，8 条缺少依据的要求里有 4 条仍返回候选。于是我保留原文和手动核对，让用户决定是否采纳。 |
-| 改一份简历，会影响以前的投递吗？ | [投递时保存副本](src/core/task.js)，[按申请和版本关联练习](src/core/practice-identity.js)。投递前未写完的答案可以继续。 |
-| 一段经历能回答哪些问题？ | [岗位题图](src/preparation.js)连接要求、经历和追问。[记忆图谱](src/core/recall.js)通过共享记忆点串起已练题目，按自评安排复习。 |
+| 要做的事 | 在哪里完成 |
+|---|---|
+| 新建申请 | [导入 PDF、DOCX、TXT](https://qjia0033-dev.github.io/JobAtlas/#workspace)，或粘贴简历。岗位要求每行写一条。 |
+| 核对经历 | 在「岗位匹配」选原文，缺少经历的标成待补充。导出准备清单，带走题目、追问和自己的回答。 |
+| 根据岗位练习 | 在[岗位题图](https://qjia0033-dev.github.io/JobAtlas/#preparation)沿线查看经历，回答主问题和追问。首次记录投递会保存当时的简历，换一份工作也能回头继续练。 |
+| 复习 | 点[记忆图谱](https://qjia0033-dev.github.io/JobAtlas/#memory)上的一个记忆点，回看相关问题和历次作答。 |
 
-[![在记忆图谱中按记忆点回看自己的作答，图中使用虚构资料](docs/images/recall.png)](https://qjia0033-dev.github.io/JobAtlas/#memory)
+资料保存在本机浏览器。换设备前，在「使用与隐私」导出备份。
 
-[官网](https://qjia0033-dev.github.io/JobAtlas/)　·　[项目介绍](https://qjia0033-dev.github.io/JobAtlas/#case)　·　[两页作品 PDF](docs/JobAtlas-zh.pdf)　·　[English](docs/JobAtlas-en.pdf)　·　[演示文稿](docs/JobAtlas.pptx)　·　[工程实测](ENGINEERING.md)　·　[系统架构](docs/architecture.md)　·　[操作手册](docs/runbook.md)
+**江倩**　独立负责产品设计、交互与开发。浏览器在本机解析简历，用 BM25 查找经历，用 D3 展示关联。
+
+[产品案例](https://qjia0033-dev.github.io/JobAtlas/#case) · [架构与数据流](docs/architecture.md) · [评测记录](eval/comparison.json) · [工程测试](ENGINEERING.md) · [部署与使用](docs/runbook.md) · [中文 PDF](docs/JobAtlas-zh.pdf) · [English](docs/JobAtlas-en.pdf) · [演示稿](docs/JobAtlas.pptx)
 
 ## 本地运行
+
+用 Docker 启动 `docker compose up --build`，打开 [localhost:4173](http://127.0.0.1:4173/)。
 
 使用 Node.js 22.13 或更高版本。运行后打开 [本机工作区](http://127.0.0.1:4173/#workspace)。
 

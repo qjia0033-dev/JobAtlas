@@ -71,7 +71,8 @@ import { trainingContextKey } from './core/training.js'
 import { jdText, findTask } from './core/task.js'
 import { today, STATUSES, canTransition, computeHint, ROUNDS, END_REASONS } from './core/status.js'
 import { recommend } from './core/recommend.js'
-import { rankLexicalDocuments } from './core/search.js'
+import { applicationSheet, evaluationView, evidencePicker } from './matching-view.js'
+import { resumeIndex } from './core/resume-search.js'
 import { readFile } from './import.js'
 const icons = {
   BookOpen,
@@ -184,7 +185,7 @@ function topbar() {
  <div class="utilities">
  <nav class="pocket" aria-label="资料库">${resources()}</nav>
  <button title="切换深浅外观" aria-label="切换深浅外观" aria-pressed="${dark()}" data-act="theme">${icon(dark() ? 'Sun' : 'Moon', 17)}</button>
- <button title="查看检索评估" aria-label="检索评估" data-act="evaluation">${icon('ChartNoAxesColumn', 18)}</button>
+ <button title="查看简历匹配测试" aria-label="简历匹配测试" data-act="evaluation">${icon('ChartNoAxesColumn', 18)}</button>
  <button title="使用与隐私" aria-label="使用与隐私" data-act="about">${icon('Info', 17)}</button>
  ${embedded ? `<button type="button" data-act="project" class="project" aria-label="项目介绍与实现"><b>JQ</b><span>项目介绍</span></button>` : ''}
  <button class="mobile" data-act="menu" aria-label="申请与检索" aria-controls="assistantPanel" aria-expanded="false">${icon('PanelLeft', 20)}</button></div>`
@@ -246,16 +247,12 @@ function placeReview() {
 desktop.addEventListener('change', placeReview)
 function searchResume(query) {
   if (!query.trim()) throw Error('请输入想查找的关键词。')
-  const docs = W.source(current()).facts.map((f) => ({
-    id: f.id,
-    text: [f.title, f.subtitle, ...f.bullets].filter(Boolean).join('\n'),
-  }))
-  const rows = rankLexicalDocuments(query.trim(), docs, 4)
+  const rows = W.searchResume(current(), query.trim(), 4)
   $('#error').hidden = true
   scroller.beforeRender()
   $('#history').insertAdjacentHTML(
     'beforeend',
-    `<section class="lookup"><b>${e(query.trim())}</b><div class="reply">${rows.map((r) => `<p class="pre">${e(r.text)}</p>`).join('') || '<p>没有找到相关原文。</p>'}</div></section>`,
+    `<section class="lookup"><b>${e(query.trim())}</b><div class="reply">${rows.map((r) => `<p class="pre">${e(r.title)}<br>${e(r.text)}</p>`).join('') || '<p>没有找到相关原文。</p>'}</div></section>`,
   )
   input.value = ''
   scroller.afterRender()
@@ -457,10 +454,10 @@ function evidence(j, fit) {
           : item.status === 'gap'
             ? btn('stories', '整理相关经历', 'text')
             : ''
-        : btn('verify:' + i, '选择原文并核对', 'text')
+        : btn('verify:' + i, item.status === 'pending' ? '核对经历' : '重新选择', 'text')
       return `<details id="note-${i}" class="req" name="requirements" ${i === 0 ? 'open' : ''}>
   <summary><span class="note-number">${i + 1}</span><span>${e(item.text)}<small class="${color}">${label}</small></span>${icon('ChevronDown', 15)}</summary>
-  <div class="proof"><p>${item.status === 'pending' && f ? '候选原文 · ' : ''}${e(item.note)}</p><div class="row">${f ? btn('locate:' + i, '查看原文', 'text') : ''}${practice}</div></div>
+  <div class="proof"><p>${item.status === 'pending' && f ? '待核对 · ' : ''}${e(item.note)}</p><div class="row">${f ? btn('locate:' + i, '查看原文', 'text') : ''}${practice}</div></div>
   </details>`
     })
     .join('')
@@ -493,6 +490,7 @@ function home(j) {
   const example = W.supportsReplay(j) ? btn('replay', '查看纠错示例', 'text') : ''
   const annotations = `<div class="need"><div class="between"><h2>岗位要求</h2>${btn('bind', r.kind === 'submitted' ? '查看投递版' : '切换简历', 'text')}</div>${evidence(j, fit)}</div>
   <div class="between resultLine">${score}${example}</div>
+  <div class="between sheetLine"><span>岗位、简历和面试题</span>${btn('sheet', '导出准备清单', 'text', 'Download')}</div>
   <div class="progressRow between"><span>${j.task.submitted ? '投递版本已锁定' : '尚未记录投递'}</span>${btn('stage:' + state.apps.indexOf(j), '更新状态', 'outline')}</div>`
   return (
     taskHeader(
@@ -1029,16 +1027,10 @@ function questionRow(q, i, r, lib) {
  ${actions(btn('train:' + q.id, '开始练习', 'outline', 'Play') + btn('editAnswer:' + q.id, '编辑我的答案', 'outline'))}</div></details>`
 }
 function suggestEvidence(q, r) {
-  const docs = r.facts.map((f) => ({ id: f.id, text: f.title + ' · ' + f.bullets.join(' ') }))
-  const index = C.bm25Index(docs.map((f) => C.tokenize(f.text)))
-  const terms = C.tokenize(C.queryText(q))
-  const best = docs
-    .map((d, i) => ({ ...d, score: C.bm25(index, i, terms) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)[0]
+  const [best] = resumeIndex(r.facts)(C.queryText(q), 1)
   return best
-    ? `<div class="quote"><small>相关简历原文 · 请自行判断相关性</small>${e(best.text)}</div>`
-    : '<p>没有匹配的经历，请自行选择真实例子。</p>'
+    ? `<div class="quote"><small>简历里的相关经历 · ${e(best.title)}</small>${e(best.text)}</div>`
+    : '<p>没有找到相关经历，可以从自己的项目里选一个例子。</p>'
 }
 function story(s, i) {
   const keys = { title: '标题', situation: '情境', task: '任务', action: '行动', result: '结果' }
@@ -1204,62 +1196,12 @@ function detail(job) {
   )
 }
 function verify(i) {
-  const item = W.matches(current()).requirements[i]
-  pop(
-    '核对原文',
-    `<h3>${e(item.text)}</h3><p>选一条确实支持这个要求的经历。没有证据时，可标记为待补充。</p><form id="verify" data-id="${i}">${W.source(
-      current(),
-    )
-      .facts.map(
-        (f) =>
-          `<label class="choice"><input required type="radio" name="fact" value="${e(f.id)}"><span>${e(f.title)}<small>${e(f.bullets.join(' '))}</small></span></label>`,
-      )
-      .join(
-        '',
-      )}<label class="choice"><input type="radio" name="fact" value="gap">待补充</label>${submit('确认')}</form>`,
-  )
+  evidencePicker(current(), i, e, submit, pop)
 }
 function evaluation() {
-  const rows = samples.flatMap(retrieve)
-  const rate = (kind) => {
-    const set = rows.filter((x) => x.kind === kind)
-    const hits = set.filter((x) => (kind === '无证据' ? x.first !== null : x.first === x.factId))
-    return hits.length + ' / ' + set.length
-  }
-  const missed = rows.filter((x) => x.factId !== x.first)
-  const featured = (x) => x.candidate?.id === 'prototype' && x.factId === null
-  // Open the same counterexample as the case study if this browser reproduces it.
-  missed.sort((a, b) => Number(featured(b)) - Number(featured(a)))
-  pop(
-    '检索评估',
-    `<div class="evaluation">
- <h2>哪些要求容易匹配错？</h2>
- <p>用 ${samples.length} 份虚构简历和 ${rows.length} 条岗位要求，在本机复测 BM25。</p>
- <dl>${[
-   ['直接术语', '第一条就找对'],
-   ['中文改写', '第一条就找对'],
-   ['无证据', '仍返回候选'],
- ]
-   .map(([kind, label]) => `<div><dt>${kind}</dt><dd>${rate(kind)}<small>${label}</small></dd></div>`)
-   .join('')}</dl>
- <p>全部结果需本人核对。不同浏览器的分词可能有差异。</p>
- <h3>查看偏差 · ${missed.length} 条</h3>
- ${missed
-   .map((x) => {
-     const target = samples.find((s) => s.position === x.position).facts.find((f) => f.id === x.factId)
-     const selected = featured(x)
-     return `<details name="case" ${selected ? 'open' : ''}><summary><span>${e(x.text)}<small>${e(x.position)} · ${e(x.kind)}</small></span>${icon('ChevronDown', 16)}</summary>
- <div class="quote"><small>检索结果</small>${x.candidate ? e(x.candidate.title + ' · ' + x.candidate.text) : '未返回候选'}</div>
- <p>预先标注　${target ? e(target.title + ' · ' + target.text) : '没有支持这条要求的经历。'}</p>
- ${selected ? '<p>原型能说明交互设计经验，无法证明候选人写过前端代码。</p>' : ''}
- </details>`
-   })
-   .join('')}
- </div>`,
-    true,
-  )
+  const rows = samples.flatMap(sample => retrieve(sample))
+  pop('简历匹配测试', evaluationView(rows, samples, e, icon), true)
 }
-
 function act(action) {
   const [t, id, g] = action.split(':'),
     i = Number(id),
@@ -1426,13 +1368,14 @@ function act(action) {
     case 'roleTrain': {
       const item = mapView.graph.nodes.get(id)
       if (!item?.drill) throw Error('请选择本次岗位的题目。')
-      const draft = practiceProgress(j, state.sessions).items[item.index].draft
+      const {draft,draftSourceChanged} = practiceProgress(j, state.sessions).items[item.index]
       const evidence = mapView.graph.neighbors(id).find((n) => n.node.type === 'experience')
       return pop(
         item.drill.label,
         `<form id="rolePractice" data-id="${id}">
        <small>${e(j.position)} · ${e(item.requirement)}</small>
        <h2>${e(item.title)}</h2>
+       ${draftSourceChanged ? '<p class="warning">推荐的经历变了。草稿已保留，提交前请再读一遍简历原文。</p>' : ''}
        ${evidence ? `<details><summary>查看${e(evidence.link.label)} ${icon('ChevronDown', 14)}</summary><p class="quote pre">${e(evidence.link.reason)}</p></details>` : '<small>简历暂无对应依据，可以讲你会如何处理。</small>'}
        ${field('我的作答', 'answer', draft?.answer ?? '', 4000, 5)}
        <details id="roleFollow" ${draft?.follow ? 'open' : ''}><summary>展开追问 ${icon('ChevronDown', 14)}</summary>
@@ -1476,6 +1419,8 @@ function act(action) {
     }
     case 'close':
       return modal.close()
+    case 'sheet':
+      return saveText(applicationSheet(j,state.sessions), j.company + '-' + j.position + '-面试准备')
     case 'evaluation':
       return evaluation()
     case 'about':
@@ -2018,6 +1963,7 @@ document.addEventListener('submit', async (ev) => {
       case 'verify':
         save((s, j) => {
           const prep = W.preparation(j)
+          if (!W.matches(j).requirements[id]?.candidates || (fields.fact !== 'gap' && !W.source(j).facts.some(f=>f.id===fields.fact))) throw Error('这段经历已经变更。请重新核对当前简历。')
           if (prep.notes[id] !== fields.fact && practiceProgress(j, s.sessions).items[id].draft)
             throw Error('这道题还有草稿。请先在面试准备里完成练习，或清空该题的回答和追问，再更换原文。')
           prep.notes[id] = fields.fact

@@ -1,15 +1,12 @@
-// roleQuestion encodes a ten-field tuple. Freezing the same resume changes only
-// its storage kind. Keep the version, content hash and every question field.
+// A suggestion is not a decision. Reindexing the same resume may change the
+// suggested passage, never the user's answer. Confirmed IDs stay in the key.
 export function practiceIdentity(key) {
   if (!key.startsWith('["')) return key // Earlier records used opaque question IDs.
   const tuple = JSON.parse(key)
-  if (
-    tuple.length !== 10 ||
-    typeof tuple[7] !== 'string' ||
-    !tuple[7].startsWith('submitted|' + tuple[6] + '|')
-  )
-    return key
-  tuple[7] = 'bound' + tuple[7].slice('submitted'.length)
+  if (tuple.length !== 10 || typeof tuple[7] !== 'string') return key
+  if (tuple[4] === 'pending') tuple[5] = []
+  if (tuple[7].startsWith('submitted|' + tuple[6] + '|'))
+    tuple[7] = 'bound' + tuple[7].slice('submitted'.length)
   return JSON.stringify(tuple)
 }
 

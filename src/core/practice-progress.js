@@ -23,15 +23,20 @@ export function practiceProgress(job, sessions = []) {
   for (const [key, draft] of Object.entries(preparation(job).practiceDrafts ?? {})) {
     const id = practiceIdentity(key)
     const previous = drafts.get(id)
-    if (!previous || draft.ts > previous.ts) drafts.set(id, draft)
+    if (!previous || draft.ts > previous.draft.ts) drafts.set(id, { key, draft })
   }
 
   const items = currentQuestions(job, resume).map((item) => {
     const id = practiceIdentity(item.drill.key)
     const entry = latest.get(id) ?? null
-    const draft = drafts.get(id) ?? null
+    const stored = drafts.get(id)
     // Older builds cleared only the submitted key, leaving the pre-submission draft behind.
-    return { ...item, entry, draft: entry && draft && entry.ts > draft.ts ? null : draft }
+    const draft = stored && (!entry || stored.draft.ts >= entry.ts) ? stored.draft : null
+    // The only part of the canonical question identity removed apart from
+    // the submission prefix is the unconfirmed recommendation.
+    const draftSourceChanged = !!draft &&
+      JSON.stringify(JSON.parse(stored.key)[5]) !== JSON.stringify(JSON.parse(item.drill.key)[5])
+    return { ...item, entry, draft, draftSourceChanged }
   })
   let done = 0
   let recent = null
