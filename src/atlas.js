@@ -8,7 +8,15 @@ import {
   BriefcaseBusiness,
   Check,
   MessageCircle,
+  MessageSquareText,
   FileText,
+  FileCheck,
+  BookOpen,
+  Library,
+  CornerDownRight,
+  CircleHelp,
+  Minus,
+  X,
   Target,
   Lightbulb,
 } from 'lucide'
@@ -24,11 +32,25 @@ const glyph = (paths, size = 16) =>
     .join('')}</svg>`
 const symbols = {
   job: BriefcaseBusiness,
-  experience: FileText,
-  roleQuestion: MessageCircle,
   requirement: Target,
+  roleQuestion: MessageCircle,
+  question: MessageCircle,
+  experience: FileText,
+  probe: CornerDownRight,
+  gap: CircleHelp,
+  note: FileCheck,
+  answer: MessageSquareText,
+  story: BookOpen,
+  bank: Library,
+  fresh: MessageCircle,
   known: Check,
+  fuzzy: Minus,
+  forgot: X,
   shared: Lightbulb,
+}
+// Use the same mark in the graph, legend and detail panel, even in monochrome.
+export function nodeMark(kind, size) {
+  return `<i class="nodeMark${size ? ' orb' : ''}" aria-hidden="true">${kind === 'cue' ? '' : glyph(symbols[kind], size ?? 12)}</i>`
 }
 const compact = (text, n) =>
   Array.from(text).length > n
@@ -39,6 +61,7 @@ const compact = (text, n) =>
 
 // All coordinates are local to the graph. Labels and controls remain native buttons.
 export function atlas({ nodes, edges, legend, mode, foot = '', actions = '' }, e) {
+  const descriptions = new Map(legend)
   const controls = [
     ['out', '缩小', ZoomOut],
     ['fit', '复位图谱', Scan],
@@ -65,9 +88,9 @@ export function atlas({ nodes, edges, legend, mode, foot = '', actions = '' }, e
                   : kind === 'requirement'
                     ? 24
                     : 19
-    const symbol = symbols[key] ?? (question ? MessageCircle : null)
-    return `<button type="button" class="point${selected ? ' center' : ''}" data-node="${e(id)}" data-kind="${key}" data-act="${e(action)}" aria-label="${e(label)}" aria-pressed="${!!selected}" title="${e(title)}" style="--diam:${size}px">
-    <span class="orb">${symbol ? glyph(symbol, size > 40 ? 21 : size >= 30 ? 16 : 14) : ''}</span>
+    const description = descriptions.get(key)
+    return `<button type="button" class="point${selected ? ' center' : ''}" data-node="${e(id)}" data-kind="${key}" data-act="${e(action)}" aria-label="${e(label)}" aria-description="${e(description)}" aria-pressed="${!!selected}" title="${e(title)}" style="--diam:${size}px">
+    ${nodeMark(key, size > 40 ? 21 : size >= 30 ? 17 : 14)}
     <span class="pointLabel${large ? ' strong' : ''}">${e(compact(label, kind === 'job' ? 18 : 15))}${subtitle ? '<small>' + e(subtitle) + '</small>' : ''}</span>
    </button>`
   })
@@ -76,7 +99,7 @@ export function atlas({ nodes, edges, legend, mode, foot = '', actions = '' }, e
       `<g data-a="${e(a)}" data-b="${e(b)}" ${status === 'unknown' ? 'class="uncertain"' : ''} ${action ? 'data-act="' + e(action) + '"' : ''}><path class="ink"/><path class="hit"/>${label ? '<title>' + e(label) + '</title>' : ''}</g>`,
   )
   return `<section class="atlas ${mode}" aria-label="${mode === 'memoryMap' ? '记忆点关系网' : '岗位关系网'}">
-  <div class="atlasHead"><div class="atlasLegend">${legend.map(([k, name]) => `<span data-legend="${k}">${e(name)}</span>`).join('')}</div>
+  <div class="atlasHead"><div class="atlasLegend">${legend.map(([k, name]) => `<span data-legend="${k}">${nodeMark(k)}${e(name)}</span>`).join('')}</div>
   <div class="atlasTools">${controls.map(([key, name, shape]) => `<button type="button" title="${name}" aria-label="${name}" data-zoom="${key}">${glyph(shape)}</button>`).join('')}</div></div>
   <div class="atlasPan"><div class="atlasWorld">
    <svg class="wires" aria-hidden="true" width="100%" height="100%">${wires.join('')}</svg>

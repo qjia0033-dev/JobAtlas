@@ -165,7 +165,7 @@ $('#assistantSend').innerHTML = icon('Search', 18)
 const dark = () => document.documentElement.dataset.theme === 'dark'
 let loadedScope = null
 
-const logo = `<svg width="30" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 25 12 5 18 8 9 27Z" fill="currentColor"/><path d="M13 26 21.7 8.5 30 26H23L21.6 22.4H16.7L15 26Z" fill="currentColor"/><circle cx="22" cy="4" r="2.8" fill="#eba650"/></svg>`
+const logo = `<svg width="30" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 25 12 5 18 8 9 27Z" fill="currentColor"/><path d="M13 26 21.7 8.5 30 26H23L21.6 22.4H16.7L15 26Z" fill="currentColor"/><circle cx="22" cy="4" r="2.8" fill="currentColor"/></svg>`
 const resources = () =>
   [
     ['jobs', '职位库', 'BriefcaseBusiness'],
@@ -198,7 +198,7 @@ const marks = {
 }
 function monogram(company) {
   const mark = Object.hasOwn(marks, company) ? marks[company] : null
-  return `<i class="companyMark${mark ? ' custom brand' + Object.keys(marks).indexOf(company) : ''}" aria-hidden="true">${mark ? `<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">${mark}</svg>` : e(Array.from(company)[0])}</i>`
+  return `<i class="companyMark" aria-hidden="true">${mark ? `<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">${mark}</svg>` : e(Array.from(company)[0])}</i>`
 }
 let boardExample = null
 function applicationScope() {
@@ -2051,9 +2051,7 @@ function checkWorkspace() {
   location.reload()
 }
 try {
-  const themeChoice = localStorage.getItem('workshop-theme')
-  document.documentElement.dataset.theme =
-    themeChoice || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
+  document.documentElement.dataset.theme = localStorage.getItem('workshop-theme') === 'dark' ? 'dark' : 'light'
 
   stored = localStorage.getItem(key)
   state = stored === null ? emptyWorkspace() : JSON.parse(stored)

@@ -61,13 +61,6 @@
   gap: 7px;
   color: var(--sub);
 }
-.inspectorHead small:before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  background: var(--dot);
-  border-radius: 50%;
-}
 #graphInspector p {
   font-size: 13px;
   line-height: 1.85;
@@ -171,71 +164,66 @@
   min-width: 0;
 }
 .atlas {
-  --azure: #4d5ace;
-  --copper: #dd8832;
-  --denim: #2879ac;
-  --plum: #965ec9;
-  --ink: #1c3056;
-  --canvas: color-mix(in srgb, var(--page) 98%, var(--azure));
-  --wire: color-mix(in srgb, var(--ink) 30%, var(--canvas));
+  --canvas: var(--page);
+  --wire: color-mix(in srgb, var(--text) 37%, var(--canvas));
   min-width: 0;
   height: clamp(465px, 55dvh, 645px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background-color: var(--canvas);
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--wire) 42%, transparent) 0.72px,
-    transparent 0.85px
-  );
-  background-size: 17px 17px;
-  background-position: 4px 4px;
+  background: var(--canvas);
   border: 1px solid var(--line);
   border-radius: 8px;
   position: relative;
   container-type: inline-size;
   overflow: hidden;
 }
-[data-theme='dark'] .atlas {
-  --wire: #596271;
-  --azure: #939bff;
-  --ink: #8198b9;
-  --denim: #68afe4;
-  --copper: #e39c58;
-  --plum: #b282df;
+/* Shape and pictogram stay consistent at every scale and in both themes. */
+.nodeMark {
+  --size: var(--diam, 17px);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: var(--text);
+  border: 1px solid var(--sub);
+  background: var(--page);
 }
-:is([data-kind], [data-legend]) {
-  --dot: #7387a4;
+.nodeMark svg {
+  stroke-width: 2;
 }
-:is([data-kind='job'], [data-legend='job']) {
-  --dot: var(--ink, #1c3056);
+:is([data-kind='job'], [data-legend='job']) .nodeMark,
+:is([data-kind='roleQuestion'], [data-legend='roleQuestion']) .nodeMark,
+:is([data-kind='known'], [data-legend='known']) .nodeMark,
+:is([data-kind='shared'], [data-legend='shared']) .nodeMark {
+  color: var(--onBrand);
+  background: var(--brand);
+  border-color: var(--brand);
 }
-:is([data-kind='experience'], [data-legend='experience']),
-:is([data-kind='known'], [data-legend='known']),
-:is([data-kind='note'], [data-legend='note']),
-:is([data-kind='shared'], [data-legend='shared']) {
-  --dot: var(--denim, #2879ac);
+:is([data-kind='job'], [data-legend='job']) .nodeMark,
+:is([data-kind='shared'], [data-legend='shared']) .nodeMark {
+  border-radius: 25%;
 }
-:is([data-kind='fuzzy'], [data-legend='fuzzy']),
-:is([data-kind='requirement'], [data-legend='requirement']) {
-  --dot: var(--copper, #dd8832);
+:is([data-kind='experience'], [data-legend='experience']) .nodeMark,
+:is([data-kind='note'], [data-legend='note']) .nodeMark,
+:is([data-kind='story'], [data-legend='story']) .nodeMark,
+:is([data-kind='bank'], [data-legend='bank']) .nodeMark {
+  border-radius: 17%;
 }
-:is([data-kind='fresh'], [data-legend='fresh']),
-:is([data-kind='roleQuestion'], [data-legend='roleQuestion']),
-:is([data-kind='bank'], [data-legend='bank']) {
-  --dot: var(--azure, #4d5ace);
+:is([data-kind='probe'], [data-legend='probe']) .nodeMark,
+:is([data-kind='fuzzy'], [data-legend='fuzzy']) .nodeMark {
+  background: var(--soft);
+  border-color: var(--muted);
 }
-:is([data-kind='forgot'], [data-legend='forgot']),
-:is([data-kind='gap'], [data-legend='gap']) {
-  --dot: #de5f57;
+:is([data-kind='gap'], [data-legend='gap']) .nodeMark,
+:is([data-kind='forgot'], [data-legend='forgot']) .nodeMark {
+  border-style: dashed;
 }
-:is([data-kind='probe'], [data-legend='probe']),
-:is([data-kind='story'], [data-legend='story']),
-:is([data-kind='answer'], [data-legend='answer']) {
-  --dot: var(--plum, #965ec9);
-}
-:is([data-kind='cue'], [data-legend='cue']) {
-  --dot: #db913e;
+:is([data-kind='cue'], [data-legend='cue']) .nodeMark {
+  --size: var(--diam, 11px);
+  background: var(--page);
+  border: 2px solid var(--muted);
 }
 .atlasHead,
 .atlasFoot {
@@ -266,13 +254,6 @@
   gap: 7px;
   white-space: nowrap;
   color: var(--sub);
-}
-.atlasLegend span:before {
-  content: '';
-  border-radius: 50%;
-  background: var(--dot);
-  height: 9px;
-  width: 9px;
 }
 .atlasTools {
   background: var(--page);
@@ -317,7 +298,7 @@
   stroke: var(--wire);
   stroke-width: 1.35;
   vector-effect: non-scaling-stroke;
-  transition: stroke 0.15s;
+  transition: stroke 0.15s, stroke-width 0.15s, opacity 0.15s;
 }
 .wires .uncertain .ink {
   stroke-dasharray: 4 4;
@@ -330,13 +311,16 @@
 .wires [data-act] .hit {
   pointer-events: stroke;
 }
-.wires [data-act]:hover .ink,
 .wires .bright .ink {
-  stroke: color-mix(in srgb, var(--azure), var(--canvas) 30%);
-  stroke-width: 2.1;
+  stroke: var(--sub);
+  stroke-width: 1.8;
 }
 .atlas.highlight g:not(.bright) .ink {
   opacity: 0.4;
+}
+.wires [data-act]:hover .ink {
+  stroke: var(--text);
+  stroke-width: 2.6;
 }
 .atlas .point,
 .atlas .mapEdge {
@@ -357,25 +341,17 @@
   overflow: visible;
 }
 .atlas .orb {
-  display: grid;
-  place-items: center;
-  background: var(--dot);
-  color: #fff;
-  width: var(--diam);
-  height: var(--diam);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 2px var(--canvas),
-    0 0 0 5px color-mix(in srgb, var(--dot) 12%, transparent);
+  box-shadow: 0 0 0 2px var(--canvas);
   transition: box-shadow 0.16s;
 }
-.atlas .center .orb,
-.atlas .point:focus-visible .orb,
-.atlas .point:hover .orb {
+.atlas .center .orb {
+  box-shadow: 0 0 0 3px var(--canvas), 0 0 0 4.5px var(--text);
+}
+.atlas .point:is(:hover, :focus-visible) .orb {
   box-shadow:
     0 0 0 3px var(--canvas),
-    0 0 0 4.5px var(--dot),
-    0 0 0 10px color-mix(in srgb, var(--dot) 10%, transparent);
+    0 0 0 5px var(--text),
+    0 0 0 9px color-mix(in srgb, var(--text) 9%, transparent);
 }
 .pointLabel {
   color: var(--sub);
@@ -392,13 +368,10 @@
   white-space: normal;
   text-wrap: balance;
   overflow-wrap: anywhere;
-  text-shadow:
-    0 0 3px var(--canvas),
-    0 0 3px var(--canvas),
-    0 0 4px var(--canvas);
   padding: 1px 3px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  background: var(--canvas);
+  transition: color 0.15s, background-color 0.15s;
 }
 .pointLabel.strong,
 .point.center .pointLabel {
@@ -407,22 +380,26 @@
   font-size: 14px;
 }
 .point.center .pointLabel {
-  top: calc(50% + var(--diam) / 2 + 11px);
+  top: calc(50% + var(--diam) / 2 + 10px);
+  color: var(--onBrand);
+  background: var(--brand);
+  padding-inline: 6px;
 }
 .pointLabel small {
   display: block;
-  color: var(--orange);
+  color: inherit;
   font-size: 12px;
+  font-weight: 500;
 }
-.atlas .point:hover {
+.atlas .point:is(:hover, :focus-visible) {
   z-index: 4;
 }
-.atlas .point:hover .pointLabel {
+.atlas .point:is(:hover, :focus-visible) .pointLabel {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.atlas.highlight .point:not(.linked) {
-  opacity: 0.44;
+.atlas.highlight .point:not(.linked, .center) {
+  opacity: 0.5;
 }
 .atlas .mapEdge {
   z-index: 2;
@@ -516,14 +493,4 @@ body:has(.atlasLarge) #main {
   .atlas .pointLabel {
     max-width: 90px;
   }
-}
-
-/* When self assessments are present, keep their palette distinct from cue types. */
-.memoryMap:has(.point:is([data-kind='known'], [data-kind='fuzzy'], [data-kind='forgot']))
-  :is([data-kind='shared'], [data-legend='shared']) {
-  --dot: var(--plum);
-}
-.memoryMap:has(.point:is([data-kind='known'], [data-kind='fuzzy'], [data-kind='forgot']))
-  :is([data-kind='cue'], [data-legend='cue']) {
-  --dot: #7989a1;
 }

@@ -31,16 +31,22 @@
   font-weight: 520;
   line-height: 1.45;
   padding: 3px 7px;
-  background: var(--side);
+  background: var(--page);
+  border-color: var(--line);
   text-align: left;
   overflow-wrap: anywhere;
 }
-.memCues button:hover {
-  background: var(--soft);
+.memory .memCues button:is(:hover, :focus-visible) {
+  background: var(--page);
+  border-color: var(--text);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .memCues small {
-  color: var(--positive);
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+  padding-left: 7px;
+  border-left: 1px solid var(--control);
 }
 #recallAnswer {
   border: 0;
@@ -89,11 +95,14 @@
 .recallIndex button:hover {
   background: var(--side);
 }
+.recallIndex button[aria-current='true'] {
+  box-shadow: inset 3px 0 var(--text);
+}
 .recallIndex button span {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.recallIndex button[aria-current='true'] span {
+.recallIndex button:is(:hover, :focus-visible) span {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

@@ -1,4 +1,4 @@
-import { atlas, mountAtlas } from './atlas.js'
+import { atlas, mountAtlas, nodeMark } from './atlas.js'
 // Keep the original text in the inspector. The graph labels only identify each point.
 const kinds = {
   job: '岗位',
@@ -133,7 +133,7 @@ export function graphView({ graph, overviewPanel, btn, e, pop, icon, formField, 
       if (box.parentElement.id === 'analysis') $('#assistantConversation').scrollTop = 0
       return
     }
-    box.innerHTML = `<button type="button" class="returnMap text" data-act="returnMap">${icon('ChevronLeft', 14)}练习清单</button><div class="inspectorHead" data-kind="${focus.type}"><small>${kinds[focus.type]}</small><h2>${e(focus.title)}</h2></div>
+    box.innerHTML = `<button type="button" class="returnMap text" data-act="returnMap">${icon('ChevronLeft', 14)}练习清单</button><div class="inspectorHead" data-kind="${focus.type}"><small>${nodeMark(focus.type)}${kinds[focus.type]}</small><h2>${e(focus.title)}</h2></div>
   ${focus.body ? `<p class="pre">${focus.drill ? '<small>追问　</small>' : ''}${e(focus.body)}</p>` : ''}
   ${focus.need ? `<p class="quote">${e(focus.need.note)}</p>` : ''}
   ${focus.answer ? `<p class="quote"><small>我的作答</small>${e(focus.answer)}</p>` : ''}

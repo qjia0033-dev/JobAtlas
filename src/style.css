@@ -1,44 +1,39 @@
 :root {
   color-scheme: light;
   --page: #fff;
-  --side: #f6f6f4;
-  --bar: #fff;
-  --soft: #f0f0ee;
-  --line: #dededb;
-  --control: #898984;
-  --text: #161615;
-  --sub: #393937;
-  --muted: #686863;
-  --accent: #22221f;
-  --brand: #1d1d1b;
+  --side: #fafafa;
+  --bar: var(--page);
+  --soft: #f2f2f2;
+  --line: #e2e2e2;
+  --control: #aaa;
+  --text: #151515;
+  --sub: #404040;
+  --muted: #636363;
+  --brand: #141414;
   --onBrand: #fff;
-  --tint: #ecece9;
-  --highlight: #ffeb9f;
-  --positive: #2e528e;
-  --orange: #934607;
-  --red: #b3263a;
+  --accent: var(--brand);
+  --tint: #eaeaea;
+  --highlight: #ddd;
+  --positive: var(--text);
+  --orange: var(--sub);
+  --red: var(--text);
   --header: 64px;
-  --ring: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  --ring: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #1d1d1c;
-  --side: #151514;
-  --bar: #1d1d1c;
-  --soft: #30302e;
-  --line: #40403c;
-  --control: #888883;
-  --text: #fafaf7;
-  --sub: #dfdfdc;
-  --muted: #b6b6b0;
-  --brand: #efefec;
-  --onBrand: #111;
-  --accent: #f8f8f3;
-  --tint: #383834;
-  --highlight: #705818;
-  --positive: #b5cbff;
-  --orange: #ffc68f;
-  --red: #ff9baf;
+  --page: #171717;
+  --side: #1f1f1f;
+  --soft: #292929;
+  --line: #393939;
+  --control: #777;
+  --text: #fafafa;
+  --sub: #ddd;
+  --muted: #b9b9b9;
+  --brand: #f5f5f5;
+  --onBrand: #141414;
+  --tint: #373737;
+  --highlight: #505050;
 }
 * {
   box-sizing: border-box;
@@ -63,6 +58,16 @@ body {
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
+  accent-color: var(--brand);
+  -webkit-tap-highlight-color: #80808025;
+}
+::selection {
+  color: var(--onBrand);
+  background: var(--brand);
+}
+a {
+  color: var(--text);
+  text-underline-offset: 3px;
 }
 h1,
 h2,
@@ -133,14 +138,13 @@ button:active {
 button:hover {
   background: var(--soft);
 }
-button:focus-visible,
-summary:focus-visible {
+:is(button, summary, a, input[type=checkbox], input[type=radio]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 button:disabled {
   opacity: 0.55;
-  cursor: wait;
+  cursor: not-allowed;
 }
 .primary,
 .outline,
@@ -196,6 +200,12 @@ textarea {
 input::placeholder,
 textarea::placeholder {
   color: var(--muted);
+  opacity: 1;
+}
+input:not([type='checkbox'], [type='radio']):enabled:hover,
+select:enabled:hover,
+textarea:enabled:hover {
+  border-color: var(--muted);
 }
 input:not([type='checkbox'], [type='radio']):focus,
 select:focus,
@@ -258,12 +268,25 @@ label {
   color: var(--muted);
 }
 .tag {
-  padding: 2px 7px;
+  padding: 2px 6px;
   font-size: 12px;
-  border-radius: 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
   background: var(--soft);
   white-space: nowrap;
   color: var(--sub);
+}
+.tag.positive {
+  color: var(--onBrand);
+  background: var(--brand);
+}
+.tag.orange {
+  background: transparent;
+  border: 1px dashed var(--muted);
+}
+.tag.blue {
+  background: transparent;
+  border-color: var(--control);
 }
 .tag + .tag {
   margin-left: 5px;
@@ -543,6 +566,10 @@ html.ws-split-dragging * {
   font-size: 12px;
   padding: 6px 12px;
   border-radius: 20px;
+}
+/* Keep the browser's built-in clear control visible against both themes. */
+input[type='search']::-webkit-search-cancel-button {
+  filter: grayscale(1);
 }
 #assistantForm {
   display: flex;
@@ -898,8 +925,9 @@ details[open]::details-content {
   gap: 4px;
 }
 button.selected {
-  color: var(--accent);
+  color: var(--brand);
   background: var(--tint);
+  border-color: var(--control);
   font-weight: 600;
 }
 .filters {
@@ -909,7 +937,9 @@ button.selected {
   border: 1px solid var(--line);
 }
 .filters button.selected {
-  border-color: var(--accent);
+  color: var(--onBrand);
+  background: var(--brand);
+  border-color: var(--brand);
 }
 .metrics {
   display: flex;
@@ -1068,13 +1098,13 @@ dialog {
   border-radius: 14px;
   width: min(490px, 94vw);
   max-height: 90dvh;
-  box-shadow: 0 15px 60px #11172926;
+  box-shadow: 0 12px 48px #00000020;
 }
 dialog.wide {
   width: min(660px, 94vw);
 }
 dialog::backdrop {
-  background: #11172960;
+  background: #00000052;
 }
 .dialogHead {
   position: sticky;
@@ -1140,11 +1170,18 @@ dialog::backdrop {
   padding: 5px 8px;
 }
 mark {
-  background: #ffedce;
-  color: #854000;
+  background: var(--highlight);
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .warning {
   color: var(--red);
+  font-weight: 600;
+}
+p.warning:not(:empty) {
+  border-inline-start: 3px solid var(--text);
+  padding-inline-start: 10px;
 }
 #toast,
 #error {
@@ -1308,7 +1345,7 @@ mark {
     inset: var(--header) 0 0 auto;
     width: min(425px, 94%);
     z-index: 10;
-    box-shadow: -100vw 0 0 100vw #11192c42;
+    box-shadow: -100vw 0 0 100vw #00000042;
   }
   .open {
     overflow: hidden;
@@ -1411,8 +1448,7 @@ mark {
   }
 }
 @media (forced-colors: active) {
-  button:focus-visible,
-  textarea:focus,
+  :is(button, summary, a, input, textarea, select):focus-visible,
   #assistantForm:has(textarea:focus) {
     outline: 2px solid Highlight;
   }
@@ -1457,15 +1493,16 @@ mark {
   body,
   .ws-resume-paper {
     --page: white;
-    --text: #161822;
-    --sub: #202331;
-    --muted: #444b56;
+    --text: #111;
+    --sub: #222;
+    --muted: #505050;
     color: var(--text);
     background: white;
   }
   .ws-resume-paper .resume-section.lit li > span,
   .ws-resume-paper li.lit > span {
     background: none;
+    box-shadow: none;
   }
   .resume-section {
     break-inside: avoid;

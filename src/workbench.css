@@ -1,35 +1,7 @@
-/* Workspace surfaces and brand */
+/* Shared workspace sizing. Color tokens live in style.css. */
 :root {
-  --side: #f7f8fb;
-  --bar: #fff;
-  --soft: #eef1f6;
-  --line: #e1e6ee;
-  --text: #172133;
-  --sub: #354258;
-  --muted: #5d6b81;
-  --control: #c5cddc;
-  --brand: #1c3056;
-  --onBrand: #fff;
-  --tint: #eaf0fa;
   --header: 66px;
   --rail: clamp(304px, 23.5vw, 352px);
-  --positive: #2e528e;
-  --orange: #9c501e;
-}
-:root[data-theme='dark'] {
-  --page: #141a26;
-  --bar: #171e2c;
-  --side: #111723;
-  --soft: #222d40;
-  --line: #303c51;
-  --text: #ecf0f8;
-  --sub: #d4dbea;
-  --muted: #a9b6ce;
-  --control: #53627c;
-  --brand: #b5cbff;
-  --onBrand: #112343;
-  --tint: #263853;
-  --positive: #b5cbff;
 }
 @media screen {
   #top {
@@ -116,22 +88,21 @@
     border-bottom: 2px solid;
     font-weight: 650;
   }
-  .top {
-    border-bottom: 1px solid var(--line);
+  #top .steps button:focus-visible,
+  #main > .tabs button:focus-visible,
+  .pinned .application:focus-visible {
+    outline-offset: -3px;
   }
   .primary,
   .outline {
-    border-radius: 8px;
+    border-radius: 6px;
     min-height: 39px;
     gap: 8px;
     font-size: 14px;
   }
-  .primary {
-    box-shadow: 0 1px 2px #172b4d12;
-  }
   .outline {
     background: var(--page);
-    border-color: var(--line);
+    border-color: var(--control);
     color: var(--sub);
   }
   .outline:hover {
@@ -144,12 +115,13 @@
   input:not([type='checkbox'], [type='radio']),
   textarea,
   select {
-    border-radius: 8px;
+    border-radius: 6px;
   }
   .heading h1 {
     font-size: 26px;
     line-height: 1.3;
-    letter-spacing: -0.04em;
+    font-weight: 650;
+    letter-spacing: -0.025em;
   }
   .heading p {
     font-size: 14px;
@@ -227,7 +199,7 @@
   .pinned .application[aria-pressed='true'] {
     background: var(--page);
     border-color: var(--line);
-    box-shadow: 0 1px 3px #162b4f0a;
+    box-shadow: inset 3px 0 var(--brand);
   }
   .companyMark {
     width: 34px;
@@ -239,19 +211,11 @@
     font-size: 16px;
     font-weight: 650;
     font-style: normal;
-    border-radius: 9px;
+    border-radius: 6px;
   }
-  .companyMark.brand0 {
-    background: #deebff;
-    color: #2d5eac;
-  }
-  .companyMark.brand1 {
-    background: #ece6fb;
-    color: #7556b6;
-  }
-  .companyMark.brand2 {
-    background: #fbebdc;
-    color: #b25b24;
+  .pinned .application[aria-pressed='true'] .companyMark {
+    background: var(--brand);
+    color: var(--onBrand);
   }
   .pinned .application .companyInfo {
     margin: 0;
@@ -268,7 +232,7 @@
     margin: 0;
     color: var(--muted);
   }
-  .application[aria-pressed='true'] .jobState {
+  .pinned .application[aria-pressed='true'] .jobState {
     color: var(--brand);
   }
   #advice .roleTools {
@@ -310,10 +274,9 @@
     color: var(--brand);
   }
   #assistantForm {
-    border-radius: 16px;
     background: var(--page);
     padding: 6px 7px 6px 10px;
-    border-color: var(--line);
+    border-color: var(--control);
     gap: 3px;
   }
   #assistantForm textarea {
@@ -521,8 +484,6 @@
   .atlas {
     border-color: var(--line);
     border-radius: 12px;
-    --canvas: color-mix(in srgb, var(--page) 98%, #3f63a7);
-    --wire: color-mix(in srgb, var(--ink) 40%, var(--canvas));
     background-size: 20px 20px;
   }
   .atlas:not(.atlasLarge):not(.memoryMap) {
@@ -646,8 +607,8 @@
     background: var(--page);
   }
   .queueItem i:has(svg) {
-    color: var(--brand);
-    background: var(--tint);
+    color: var(--onBrand);
+    background: var(--brand);
     border-color: transparent;
   }
   .queueItem b,
@@ -734,7 +695,7 @@
   dialog:has(#rolePractice) {
     border: 0;
     width: min(640px, 94vw);
-    box-shadow: 0 12px 72px #081c3040;
+    box-shadow: 0 12px 56px #00000029;
   }
   #rolePractice > h2 {
     font-size: 21px;
@@ -776,7 +737,6 @@
     min-width: 114px;
   }
   dialog::backdrop {
-    background: #14263654;
     backdrop-filter: blur(3px);
   }
   .pocket,
@@ -1172,7 +1132,7 @@
     color: var(--brand);
     font-weight: 600;
     background: var(--page);
-    box-shadow: 0 1px 4px #1424330f;
+    border-color: var(--control);
   }
   #add #newVersion {
     padding: 0;
@@ -1199,6 +1159,10 @@
   .dropTarget:is(.over, :hover, :focus-within) {
     background: var(--tint);
     border-color: var(--brand);
+  }
+  .dropTarget:focus-within {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
   }
   .dropTarget input[type='file'] {
     position: absolute;
@@ -1235,7 +1199,7 @@
     background: var(--page);
     color: var(--text);
     font-weight: 550;
-    border-color: var(--line);
+    border-color: var(--control);
   }
   .board .jobCard {
     border-radius: 10px;
@@ -1430,35 +1394,11 @@
   text-underline-offset: 3px;
 }
 #firstRun {
-  --brand: #121212;
-  --onBrand: #fff;
-  --text: #121212;
-  --sub: #323232;
-  --muted: #626262;
-  --control: #c9c9c9;
-  --side: #fafafa;
-  --soft: #f2f2f2;
-  --line: #dfdfdf;
-  --page: white;
-  --accent: #222;
   color: var(--text);
   background: var(--page);
   min-height: 100dvh;
   padding: 0 max(5vw, 20px) 32px;
   overflow: auto;
-}
-:root[data-theme='dark'] #firstRun {
-  --brand: #f6f6f6;
-  --onBrand: #121212;
-  --text: #fafafa;
-  --sub: #ddd;
-  --muted: #b9b9b9;
-  --control: #515151;
-  --side: #242424;
-  --soft: #303030;
-  --line: #373737;
-  --page: #171717;
-  --accent: #eee;
 }
 #firstRun .introBar,
 #firstRun .introBar > div,
@@ -1476,12 +1416,6 @@
 #firstRun .introBar .word {
   padding: 0;
   color: var(--text);
-}
-#firstRun .word svg {
-  color: currentColor;
-}
-#firstRun .word circle {
-  fill: currentColor;
 }
 #firstRun main {
   max-width: 1024px;

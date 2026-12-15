@@ -83,6 +83,7 @@
   color: var(--text);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  box-shadow: inset 0 -1px var(--sub);
   padding: 3px 0;
 }
 @container (max-width:680px) {
